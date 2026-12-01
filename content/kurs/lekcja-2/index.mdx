@@ -1,0 +1,105 @@
+---
+title: "C++: typy, operatory, cin i cout"
+numer: 2
+description: Pierwszy program w C++ znak po znaku, zmienne i typy, działania, porównania i rozmowa z graczem przez cin i cout. Wszystko na przykładach z gry RPG, z kompilatorem C++ prosto w przeglądarce.
+zrodla:
+  - tytul: "Kod z wykładu W01 (repozytorium WSB_PodstawyProgramowania)"
+    url: "https://github.com/galursa/WSB_PodstawyProgramowania/tree/main/Wyk%C5%82ady/01_coutcin"
+  - tytul: "cppreference: Fundamental types"
+    url: "https://en.cppreference.com/w/cpp/language/types"
+  - tytul: "cppreference: Identifiers"
+    url: "https://en.cppreference.com/w/cpp/language/identifiers"
+  - tytul: "cppreference: C++ keywords"
+    url: "https://en.cppreference.com/w/cpp/keyword"
+  - tytul: "cppreference: Arithmetic operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_arithmetic"
+  - tytul: "cppreference: Increment/decrement operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_incdec"
+  - tytul: "cppreference: Logical operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_logical"
+  - tytul: "cppreference: Assignment operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_assignment"
+  - tytul: "cppreference: Implicit conversions"
+    url: "https://en.cppreference.com/w/cpp/language/implicit_conversion"
+  - tytul: "cppreference: std::cout"
+    url: "https://en.cppreference.com/w/cpp/io/cout"
+  - tytul: "cppreference: std::cin"
+    url: "https://en.cppreference.com/w/cpp/io/cin"
+  - tytul: "cppreference: std::endl"
+    url: "https://en.cppreference.com/w/cpp/io/manip/endl"
+  - tytul: "cppreference: Phases of translation"
+    url: "https://en.cppreference.com/w/cpp/language/translation_phases"
+  - tytul: "cppreference: Order of evaluation"
+    url: "https://en.cppreference.com/w/cpp/language/eval_order"
+  - tytul: "cppreference: History of C++"
+    url: "https://en.cppreference.com/w/cpp/language/history"
+  - tytul: "Bjarne Stroustrup: FAQ"
+    url: "https://www.stroustrup.com/bs_faq.html"
+  - tytul: "cppreference: Main function"
+    url: "https://en.cppreference.com/w/cpp/language/main_function"
+  - tytul: "cppreference: Namespaces"
+    url: "https://en.cppreference.com/w/cpp/language/namespace"
+  - tytul: "cppreference: Escape sequences"
+    url: "https://en.cppreference.com/w/cpp/language/escape"
+  - tytul: "cppreference: std::boolalpha"
+    url: "https://en.cppreference.com/w/cpp/io/manip/boolalpha"
+  - tytul: "Microsoft Learn: Data Type Ranges"
+    url: "https://learn.microsoft.com/en-us/cpp/cpp/data-type-ranges"
+  - tytul: "Learn C++: Object sizes and the sizeof operator"
+    url: "https://www.learncpp.com/cpp-tutorial/object-sizes-and-the-sizeof-operator/"
+  - tytul: "YoWASP: Clang i LLD jako WebAssembly"
+    url: "https://yowasp.org/"
+  - tytul: "OnlineGDB: Online C++ Compiler"
+    url: "https://www.onlinegdb.com/online_c++_compiler"
+---
+
+## W skrócie
+
+Od tej lekcji piszemy w **C++**. To język, w którym powstaje wiele gier i silników gier, m.in. Unreal Engine. Lekcja idzie za pierwszym wykładem (W01): budowa programu, zmienne, typy, działania, porównania oraz `cin` i `cout`.
+
+- **Gdzie piszesz kod:** tutaj, w przeglądarce. Każdy przykład ma edytor z przyciskiem „Uruchom”, a kompilator C++ działa na twoim komputerze. Instalacja nie jest potrzebna.
+- **Jak się uczyć:** najpierw przewiduj, co zrobi program, potem uruchom go i porównaj. Zmieniaj przykłady, psuj je i naprawiaj. Komunikaty kompilatora to część nauki.
+- **Na koniec:** zestaw ćwiczeń z automatycznym sprawdzaniem i projekt „Karta postaci” (boss lekcji).
+- **Ramki „Na wykładzie”** pokazują, jak to samo pojęcie nazywa się na wykładzie i na którym slajdzie było. Dzięki nim rozpoznasz zadanie na egzaminie.
+
+## Jak działa edytor
+
+Wypróbuj go od razu: kliknij „Uruchom” (albo naciśnij Ctrl+Enter w kodzie).
+
+<Program plik="lekcja-2/pierwsza-proba" />
+
+- **Pierwsze uruchomienie** pobiera kompilator (około 21 MB). Przeglądarka go zapamiętuje, więc później startuje od razu.
+- **Kod możesz zmieniać.** Edytor zapamiętuje twoją wersję. Przycisk ze strzałką w kółku przywraca kod startowy.
+- **Gdy program pyta o dane** (`cin`), w czarnej konsoli pojawia się pole. Wpisz odpowiedź i naciśnij Enter.
+- **Błędy kompilacji** pokazują się pod kodem, z numerem linii i podpowiedzią po polsku. Kliknij numer linii, żeby do niej przejść.
+- **Zapasowo** możesz skopiować kod przyciskiem „OnlineGDB”. Otworzy się kompilator online, do którego wklejasz kod skrótem Ctrl+V.
+
+## Rodzaje ćwiczeń
+
+| ćwiczenie | co robisz |
+|---|---|
+| **Przewidź** | czytasz program i wpisujesz, co pojawi się na ekranie, zanim go uruchomisz |
+| **Znajdź błąd** | klikasz linię z błędem, a potem poprawiasz kod tak, żeby przeszedł testy |
+| **Uzupełnij** | dopisujesz brakujący fragment programu |
+| **Napisz** | piszesz program według opisu, a przycisk „Sprawdź” uruchamia testy |
+| **Przerób na grę** | zadanie w stylu wykładu zamieniasz na fragment gry |
+
+Zaliczone ćwiczenia dostają zielony znaczek. Przeglądarka zapamiętuje je razem z twoim kodem.
+
+## Mapa lekcji
+
+| moduł | o czym | wykład |
+|---|---|---|
+| Od kodu do programu | preprocesor, kompilator, linker, rodzaje błędów | W01, slajdy 15–17 |
+| Pierwszy program | Hello World znak po znaku, znaki specjalne | W01, slajdy 18–20 |
+| Zmienne i nazwy | deklaracja, przypisanie, identyfikator | W01, slajdy 21–23 |
+| Typy wbudowane | `bool`, `char`, `int`, `float`, `double`, `sizeof` | W01, slajdy 24–26 |
+| Działania | `+ - * / %`, `++` i `--` | W01, slajdy 27 i 31 |
+| Porównania i logika | `== != < >`, `&&`, `\|\|`, `!` | W01, slajd 28 |
+| Przypisanie i bity | `+=`, `-=`, operatory bitowe | W01, slajdy 29–30 |
+| cin i cout | rozmowa z graczem | W01, slajdy 32–34 |
+| Ćwiczenia, Boss | zestaw końcowy i karta postaci | cały W01 |
+
+<DlaProwadzacego tytul="Kompilator w sali">
+Kompilator (Clang 22 z pakietu YoWASP) pobiera się z CDN jsDelivr, a zapasowo z unpkg. Po kompresji to około 21 MB na komputer. Przy kilkunastu osobach naraz warto, żeby studenci otworzyli lekcję na początku zajęć: pobieranie zacznie się, gdy pierwszy edytor pojawi się na ekranie. Gdyby sieć zawiodła, każdy edytor ma przycisk „OnlineGDB”. Szczegóły są w module „Scenariusz zajęć”.
+</DlaProwadzacego>

@@ -1,0 +1,111 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Trzy programy do zrobienia samodzielnie, z automatycznym sprawdzaniem. Sklep z miksturami, czas wyprawy i portret bohatera.
+czas: 45
+---
+
+<Cel>Samodzielnie napisać trzy programy z `cin`, `cout`, dzieleniem całkowitym i resztą z dzielenia.</Cel>
+
+Każde zadanie ma testy, więc od razu wiesz, czy program działa. Kod zapisuje się w przeglądarce, możesz wracać do niego w kilku podejściach. Jeśli utkniesz, wróć do modułu „Działania” i do ćwiczeń z kantorem i kołczanami. To te same schematy.
+
+## 1. Sklep z miksturami
+
+<Cwiczenie
+  plik="lekcja-2/dom-sklep"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    {
+      wejscie: "100\n",
+      oczekiwane: ["Mikstur: 2", "Reszta: 30", "Stać cię na eliksir: false"],
+      opis: "100 złota",
+    },
+    {
+      wejscie: "250\n",
+      oczekiwane: ["Mikstur: 7", "Reszta: 5", "Stać cię na eliksir: true"],
+      opis: "250 złota",
+    },
+    {
+      wejscie: "34\n",
+      oczekiwane: ["Mikstur: 0", "Reszta: 34", "Stać cię na eliksir: false"],
+      opis: "34 złota",
+    },
+  ]}
+  wymagania={{ zawiera: ["CENA_MIKSTURY", "CENA_ELIKSIRU", "cin"] }}
+>
+Mikstura kosztuje 35 sztuk złota, a legendarny eliksir 250. Program pyta, ile złota ma gracz, i wypisuje, ile mikstur może kupić, ile złota mu zostanie oraz czy stać go na eliksir (zamiast mikstur). Dla 100 sztuk złota:
+
+```text
+Mikstur: 2
+Reszta: 30
+Stać cię na eliksir: false
+```
+
+Ceny są już w programie jako stałe. Użyj ich w obliczeniach, zamiast wpisywać 35 i 250 drugi raz.
+
+<Podpowiedz>
+Porównanie `zloto >= CENA_ELIKSIRU` daje `bool`. W `cout` weź je w nawias i poprzedź `boolalpha`, żeby wypisało `true` albo `false`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Czas wyprawy
+
+<Cwiczenie
+  plik="lekcja-2/dom-wyprawa"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1500\n", oczekiwane: ["Dni: 1", "Godziny: 1", "Minuty: 0"], opis: "1500 minut" },
+    { wejscie: "59\n", oczekiwane: ["Dni: 0", "Godziny: 0", "Minuty: 59"], opis: "59 minut" },
+    { wejscie: "4321\n", oczekiwane: ["Dni: 3", "Godziny: 0", "Minuty: 1"], opis: "4321 minut" },
+    { wejscie: "2000\n", oczekiwane: ["Dni: 1", "Godziny: 9", "Minuty: 20"], opis: "2000 minut" },
+  ]}
+  wymagania={{ zawiera: ["/", "%"] }}
+>
+Kronikarz zapisuje, ile minut trwała wyprawa. Zamień tę liczbę na pełne dni, godziny i minuty. Dla 1500 minut:
+
+```text
+Dni: 1
+Godziny: 1
+Minuty: 0
+```
+
+<JakMyslec>
+Doba ma 24 · 60 = 1440 minut. Najpierw policz pełne dni, potem zajmij się resztą minut, które nie złożyły się w dobę. Z tej reszty policz godziny i minuty. To ten sam schemat co kantor w karczmie, tylko z innymi liczbami.
+</JakMyslec>
+</Cwiczenie>
+
+## 3. Portret bohatera
+
+<Cwiczenie
+  plik="lekcja-2/dom-portret"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "Aria\nM\n", oczekiwane: ["Bohater: Aria", "Klasa: M"], opis: "Aria, mag" },
+    { wejscie: "Borys\nW\n", oczekiwane: ["Bohater: Borys", "Klasa: W"], opis: "Borys, wojownik" },
+  ]}
+  wymagania={{ zawiera: ["cin", "char"] }}
+>
+Program pyta o imię bohatera i literę jego klasy (`W` wojownik, `M` mag, `L` łotrzyk), a potem rysuje portret z liter i znaków. Pod portretem wypisuje:
+
+```text
+Bohater: Aria
+Klasa: M
+```
+
+Portret jest dowolny: twarz, hełm, miecz albo różdżka. Testy sprawdzają tylko dwie linie pod nim.
+
+<Podpowiedz>
+Ukośnik wsteczny `\` w napisie trzeba zapisać podwójnie: `"\\"`. Inaczej C++ potraktuje go jako początek znaku specjalnego, jak w `\n`. Literę klasy wczytaj do zmiennej typu `char`.
+</Podpowiedz>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod każdego programu przyciskiem kopiowania nad edytorem i wklej go do pliku `.cpp` (np. `sklep.cpp`, `wyprawa.cpp`, `portret.cpp`).
+
+<DlaProwadzacego tytul="Ocenianie">
+Zadania 1 i 2 sprawdzają testy. Przy ocenie warto spojrzeć na nazwy zmiennych i na to, czy w zadaniu 1 są użyte stałe zamiast wpisanych liczb. Zadanie 3 jest twórcze: liczy się portret i poprawne wczytanie `char`.
+</DlaProwadzacego>

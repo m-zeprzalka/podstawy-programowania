@@ -1,0 +1,118 @@
+---
+title: Instrukcja if-else
+nav: if-else
+description: Czyja tura? Program wybiera jedną z dwóch dróg. Gałąź else wykonuje się zawsze wtedy, gdy warunek jest fałszywy.
+czas: 10
+---
+
+<Cel>Napisać program, który zawsze wykonuje dokładnie jedną z dwóch gałęzi.</Cel>
+
+<Pojecia
+  lista={[
+    ["instrukcja if-else", "if-else statement"],
+    ["gałąź", "branch"],
+    ["parzystość", "parity"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `if (warunek) { A } else { B }` | prawda: wykonaj A. Fałsz: wykonaj B |
+| zawsze jedna gałąź | nigdy obie naraz i nigdy żadna |
+| `x % 2 == 0` | `x` jest parzyste |
+| `else` | nie ma własnego warunku: to „we wszystkich pozostałych przypadkach” |
+
+</Sciaga>
+
+## Jedna z dwóch dróg
+
+Sam `if` mówi, co zrobić, gdy warunek jest prawdziwy. Często potrzebujemy też planu na sytuację odwrotną. Służy do tego **`else`**, czyli „w przeciwnym razie”:
+
+```cpp
+if (warunek)
+{
+    // blok 1: wykona się, gdy warunek jest prawdziwy
+}
+else
+{
+    // blok 2: wykona się w pozostałych przypadkach
+}
+```
+
+Instrukcja `if-else` zawsze wykonuje **dokładnie jedną** gałąź: albo pierwszą, albo drugą. Nigdy obie i nigdy żadnej. `else` nie ma własnego warunku. Działa wtedy, gdy warunek przy `if` okaże się fałszywy.
+
+W grze turowej gracz i potwór ruszają się na zmianę. Gracz w turach parzystych, potwór w nieparzystych. Parzystość sprawdza reszta z dzielenia przez 2 z lekcji 2: `tura % 2 == 0`.
+
+<SchematBlokowy program="if-else" />
+
+<Program plik="lekcja-3/tura" />
+
+## Liczba jako warunek
+
+Na wykładzie pada zdanie: „wartości całkowite można wykorzystać do testowania prawdy i fałszu”. Liczba 0 to fałsz, każda inna to prawda. Sprawdź to na przykładzie z maną:
+
+<Przewidz
+  plik="lekcja-3/przewidz-mana"
+  wynik={"Brak many!\nRzucasz zaklęcie."}
+  poziom={1}
+>
+Mag dwa razy próbuje rzucić zaklęcie: raz bez many, raz z 15 punktami many. Co wypisze program?
+
+<Dlaczego>
+W pierwszym `if` warunkiem jest `mana`, która wynosi 0. Zero to fałsz, więc wykonuje się gałąź `else`: „Brak many!”. Potem mana zmienia się na 15. Każda liczba różna od zera to prawda, więc za drugim razem wykonuje się gałąź `if`.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W02, slajdy 5–7" pojecie="Instrukcja if-else">
+Na wykładzie instrukcja if-else „pozwala na wykonanie instrukcji, gdy warunek nie zachodzi”. Na schemacie blokowym gałąź T prowadzi do bloku instrukcji 1, a gałąź N do bloku instrukcji 2.
+
+Przykład z wykładu (`main2.cpp`) sprawdza, czy liczba jest parzysta: `if ((number%2)==0)` wypisuje „is even”, a `else` wypisuje „is odd”. Nasza tura gracza i tura potwora to dokładnie to samo zadanie.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-3/trafienie"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "15\n12\n", oczekiwane: "Trafienie!", nieOczekiwane: ["Pudło"], opis: "rzut 15, obrona 12" },
+    { wejscie: "12\n12\n", oczekiwane: "Trafienie!", nieOczekiwane: ["Pudło"], opis: "rzut równy obronie" },
+    { wejscie: "4\n12\n", oczekiwane: "Pudło!", nieOczekiwane: ["Trafienie"], opis: "rzut 4, obrona 12" },
+  ]}
+  wymagania={{ zawiera: ["if", "else"] }}
+>
+Bohater atakuje goblina. Rzuca kością 20-ścienną. Trafia, gdy wynik rzutu jest **co najmniej równy** obronie goblina. Program wypisuje „Trafienie!” albo „Pudło!”, nigdy oba.
+
+<Podpowiedz>
+„Co najmniej równy” to `>=`. Pierwszy komunikat wpisz do bloku `if`, drugi do bloku `else`.
+</Podpowiedz>
+
+<Dlaczego>
+`if-else` gwarantuje, że wykona się dokładnie jedna gałąź, więc program nigdy nie wypisze obu komunikatów. Test z rzutem równym obronie sprawdza granicę: z `>` zamiast `>=` program wypisałby „Pudło!”.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile gałęzi wykona się w instrukcji if-else?"
+    odpowiedzi={["Zawsze dokładnie jedna", "Jedna albo żadna", "Obie, jeśli warunek jest prawdziwy"]}
+    poprawna={0}
+    wyjasnienie="Prawdziwy warunek uruchamia gałąź if, fałszywy gałąź else. Zawsze wykona się dokładnie jedna."
+  />
+  <Pytanie
+    pytanie="Jaki warunek sprawdza, czy liczba x jest nieparzysta?"
+    odpowiedzi={["x / 2 == 0", "x % 2 != 0", "x % 2 == 2"]}
+    poprawna={1}
+    wyjasnienie="Reszta z dzielenia przez 2 jest różna od zera tylko dla liczb nieparzystych."
+  />
+  <Pytanie
+    pytanie="Czy po else można napisać warunek w nawiasie, np. else (x > 5)?"
+    odpowiedzi={[
+      "Tak, to normalna składnia",
+      "Nie, else nie ma własnego warunku. Do kolejnego warunku służy else if",
+    ]}
+    poprawna={1}
+    wyjasnienie="else oznacza „we wszystkich pozostałych przypadkach”. Kolejny warunek zapisuje się jako else if, o czym w następnym module."
+  />
+</Quiz>

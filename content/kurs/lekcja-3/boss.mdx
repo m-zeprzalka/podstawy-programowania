@@ -1,0 +1,126 @@
+---
+title: "Boss: strażnik mostu"
+nav: "Boss: strażnik mostu"
+description: Jedna runda przygodówki z kilkoma zakończeniami. Menu na switch, warunki złożone z poziomu, złota i ekwipunku oraz zagadka rozstrzygnięta operatorem ?:.
+czas: 35
+---
+
+<Cel>Napisać program, który łączy wszystkie instrukcje warunkowe z lekcji: `switch`, `if`, `else if`, warunki złożone i operator `?:`.</Cel>
+
+## Zadanie
+
+Bohater dochodzi do mostu, na którym stoi strażnik. Program wczytuje poziom bohatera, jego złoto i to, czy ma miecz (`1` albo `0`). Potem pokazuje menu z trzema opcjami i wczytuje wybór gracza. Każda opcja ma swoje zasady:
+
+| wybór | co się dzieje |
+|---|---|
+| **1. Zapłać myto** | myto kosztuje 50 złota. Jeśli gracza stać, odejmij 50 i wypisz „Płacisz. Strażnik cię przepuszcza.” oraz „Zostało złota: …”. Jeśli nie, „Masz za mało złota. Strażnik się śmieje.” |
+| **2. Walcz** | poziom co najmniej 5 **i** miecz: „Pokonujesz strażnika!”. Tylko jedno z dwojga: „Walka jest wyrównana. Wycofujesz się.”. Ani jedno, ani drugie: „Strażnik cię pokonuje. Koniec gry.” |
+| **3. Zagadka** | program pyta „Ile nóg ma pająk?” i wczytuje liczbę. 8: „Zgadza się! Przechodzisz przez most.”, inna liczba: „Zła odpowiedź. Most się zapada!”. Użyj operatora `?:` |
+| **inna liczba** | „Strażnik nie rozumie. Stoi dalej na moście.” |
+
+Na samym końcu, niezależnie od wyboru, program wypisuje „Koniec rundy.”.
+
+Przykładowa rozgrywka (poziom 3, 100 złota, bez miecza, wybór 1):
+
+```text
+Twój poziom, złoto i czy masz miecz (1/0): 3 100 0
+Strażnik mostu zagradza ci drogę.
+1. Zapłać myto (50 złota)
+2. Walcz
+3. Odpowiedz na zagadkę
+Co robisz? 1
+Płacisz. Strażnik cię przepuszcza.
+Zostało złota: 50
+Koniec rundy.
+```
+
+<Cwiczenie
+  plik="lekcja-3/straznik-mostu"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "3 100 0\n1\n",
+      oczekiwane: ["Płacisz. Strażnik cię przepuszcza.", "Zostało złota: 50", "Koniec rundy."],
+      opis: "myto, złota wystarczy",
+    },
+    {
+      wejscie: "3 20 0\n1\n",
+      oczekiwane: ["Masz za mało złota. Strażnik się śmieje.", "Koniec rundy."],
+      nieOczekiwane: ["Płacisz", "Zostało złota"],
+      opis: "myto, za mało złota",
+    },
+    {
+      wejscie: "6 0 1\n2\n",
+      oczekiwane: ["Pokonujesz strażnika!", "Koniec rundy."],
+      nieOczekiwane: ["wyrównana", "pokonuje"],
+      opis: "walka: poziom 6 i miecz",
+    },
+    {
+      wejscie: "6 0 0\n2\n",
+      oczekiwane: ["Walka jest wyrównana. Wycofujesz się.", "Koniec rundy."],
+      opis: "walka: poziom 6 bez miecza",
+    },
+    {
+      wejscie: "2 0 1\n2\n",
+      oczekiwane: ["Walka jest wyrównana. Wycofujesz się.", "Koniec rundy."],
+      opis: "walka: poziom 2 z mieczem",
+    },
+    {
+      wejscie: "2 0 0\n2\n",
+      oczekiwane: ["Strażnik cię pokonuje. Koniec gry.", "Koniec rundy."],
+      nieOczekiwane: ["wyrównana", "Pokonujesz"],
+      opis: "walka: poziom 2 bez miecza",
+    },
+    {
+      wejscie: "1 0 0\n3\n8\n",
+      oczekiwane: ["Zgadza się! Przechodzisz przez most.", "Koniec rundy."],
+      opis: "zagadka: dobra odpowiedź",
+    },
+    {
+      wejscie: "1 0 0\n3\n6\n",
+      oczekiwane: ["Zła odpowiedź. Most się zapada!", "Koniec rundy."],
+      opis: "zagadka: zła odpowiedź",
+    },
+    {
+      wejscie: "1 0 0\n7\n",
+      oczekiwane: ["Strażnik nie rozumie. Stoi dalej na moście.", "Koniec rundy."],
+      opis: "wybór spoza menu",
+    },
+  ]}
+  wymagania={{ zawiera: ["switch", "case", "break", "default", "&&", "||", "?"] }}
+>
+Kod startowy wczytuje już dane i wypisuje menu. Uzupełnij obsługę wyboru. Pracuj po jednej opcji: najpierw `case 1`, uruchom, sprawdź, potem `case 2` i tak dalej.
+
+<JakMyslec>
+1. Wybór z menu to `switch (wybor)` z trzema `case` i `default`.
+2. W `case 1` jest jedno pytanie: czy złota jest co najmniej 50? To `if-else`.
+3. `case 2` ma trzy zakończenia, więc potrzebuje łańcucha `if` / `else if` / `else`. Najpierw sprawdź najbardziej wymagający warunek (oba naraz), potem „jedno z dwojga”, na końcu resztę.
+4. W `case 3` wczytaj odpowiedź i wybierz komunikat operatorem `?:`. Zmienną na odpowiedź zadeklaruj przed `switch`.
+5. „Koniec rundy.” jest już na końcu programu, za `switch`.
+</JakMyslec>
+
+<Podpowiedz tytul="Podpowiedź 1: kolejność w walce">
+„Oba warunki” to `poziom >= 5 && maMiecz`. „Tylko jedno z dwojga” po sprawdzeniu „obu” to po prostu `poziom >= 5 || maMiecz`. Skoro program doszedł do `else if`, wiadomo już, że oba naraz nie są spełnione.
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 2: zagadka">
+```cpp
+cout << (odpowiedz == 8 ? "Zgadza się! Przechodzisz przez most." : "Zła odpowiedź. Most się zapada!") << endl;
+```
+</Podpowiedz>
+
+<Dlaczego>
+Każde narzędzie z lekcji robi tu to, w czym jest najlepsze. `switch` rozdziela menu na opcje, bo porównuje jedną zmienną z kilkoma liczbami. `if-else` decyduje o zapłacie myta, bo pyta „tak czy nie”. Łańcuch `else if` obsługuje walkę z trzema zakończeniami, a kolejność warunków (od najbardziej wymagającego) sprawia, że „jedno z dwojga” nie łapie przypadku „oba”. `?:` wybiera jeden z dwóch napisów w zagadce. Testy przechodzą przez każdą gałąź programu, w sumie dziewięć dróg.
+</Dlaczego>
+</Cwiczenie>
+
+## Dla chętnych
+
+- dodaj czwartą opcję: „Przekup strażnika miksturą”, dostępną tylko wtedy, gdy bohater ma co najmniej jedną miksturę (nowa zmienna wczytywana na początku),
+- po zapłaceniu myta pokaż, ile mikstur po 35 złota bohater może kupić za resztę,
+- narysuj most z liter i znaków nad menu.
+
+<NaWykladzie slajd="W02, całość" pojecie="Instrukcje warunkowe">
+Strażnik mostu zawiera wszystkie instrukcje z drugiego wykładu: `if`, `if-else`, `if-elseif-else`, instrukcje zagnieżdżone (`if` wewnątrz `case`), `switch` z `break` i `default`, operator `?:` oraz warunki złożone z `&&` i `||`. Na egzaminie każda z nich może pojawić się osobno, ale reguły są te same co tutaj.
+</NaWykladzie>

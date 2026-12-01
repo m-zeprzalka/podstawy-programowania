@@ -1,0 +1,133 @@
+---
+title: Warunki złożone i przedziały
+nav: Warunki złożone
+description: Zasięg łuku i dziura w moście. Jak zamienić przedział z osi liczbowej na warunek w C++ i odwrotnie, kiedy użyć && a kiedy ||.
+czas: 14
+---
+
+<Cel>Zapisywać przedziały liczbowe jako warunki w C++ i odczytywać z warunku, jakie wartości go spełniają.</Cel>
+
+<Pojecia
+  lista={[
+    ["warunek złożony", "compound condition"],
+    ["przedział", "interval"],
+    ["przedział domknięty", "closed interval"],
+    ["przedział otwarty", "open interval"],
+    ["koniunkcja, iloczyn logiczny („i”)", "conjunction (AND)"],
+    ["alternatywa, suma logiczna („lub”)", "disjunction (OR)"],
+  ]}
+/>
+
+<Sciaga>
+
+| przedział | warunek w C++ | kiedy |
+|---|---|---|
+| `x ∈ <3, 5)` | `x >= 3 && x < 5` | x **między** 3 a 5: oba warunki naraz |
+| `x ∈ (-∞, 5) ∪ <7, +∞)` | `x < 5 \|\| x >= 7` | x **poza** odcinkiem: wystarczy jeden warunek |
+| `<` przy liczbie | koniec domknięty, liczba należy | `>=`, `<=` |
+| `(` przy liczbie | koniec otwarty, liczba nie należy | `>`, `<` |
+| `3 <= x <= 5` | **źle** w C++, zawsze piszemy dwa porównania z `&&` | `3 <= x && x <= 5` |
+
+</Sciaga>
+
+## Przedział to dwa porównania
+
+W grze ciągle pytamy o zakresy: czy cel jest w zasięgu łuku, czy bohater stoi na bezpiecznym polu, czy liczba punktów mieści się w przedziale danej rangi. Matematyka zapisuje to przedziałem, a C++ dwoma porównaniami połączonymi operatorem logicznym z lekcji 2.
+
+Polski zapis przedziałów:
+
+- **`<` albo `>`** przy liczbie: koniec **domknięty**, liczba należy do przedziału. W C++ to `>=` albo `<=`. Na osi rysujemy pełne kółko,
+- **`(` albo `)`**: koniec **otwarty**, liczba nie należy. W C++ to `>` albo `<`. Na osi rysujemy puste kółko.
+
+Łuk bohatera trafia cele w odległości od 3 pól do 5 pól, ale 5 to już za daleko. Matematycznie: `x ∈ <3, 5)`. W C++: `x >= 3 && x < 5`. Ustawiaj końce przedziału, przełączaj kółka i sprawdzaj punkty na osi:
+
+<OsLiczbowa opis="Łuk trafia cele w odległości od 3 do 5 pól (5 już za daleko)." zmienna="odleglosc" />
+
+## Między czy poza?
+
+- **Między** dwiema liczbami: x musi spełniać **oba** warunki naraz, więc łączymy je `&&`. `x >= 3 && x < 5`,
+- **poza** odcinkiem, czyli na jednym z dwóch kawałków osi: wystarczy **jeden** warunek, więc łączymy je `||`. `x < 5 || x >= 7`.
+
+Most nad przepaścią ma dziurę na polach 5 i 6. Bezpiecznie jest przed dziurą albo za nią: `x ∈ (-∞, 5) ∪ <7, +∞)`, czyli w C++ `pole < 5 || pole >= 7`.
+
+<Uwaga tytul="3 <= x <= 5 nie działa">
+W matematyce `3 ≤ x ≤ 5` to jeden zapis. W C++ `3 <= x <= 5` się skompiluje, ale zrobi coś innego: najpierw policzy `3 <= x` (prawda albo fałsz, czyli 1 albo 0), a potem porówna ten wynik z 5. Jedynka i zero zawsze są mniejsze od 5, więc warunek będzie prawdziwy dla **każdego** x. Zawsze rozpisuj przedział na dwa porównania: `3 <= x && x <= 5`.
+</Uwaga>
+
+<Program plik="lekcja-3/zasieg-luku" />
+
+<Przewidz
+  plik="lekcja-3/przewidz-zlozone"
+  wynik={"0\n1\n0\n1"}
+  poziom={2}
+>
+Zmienna `x` ma wartość 6. Które warunki są prawdziwe? Wpisz w kolejnych liniach 1 albo 0.
+
+<Dlaczego>
+`x > 2 && x < 6`: 6 nie jest mniejsze od 6, więc całość to fałsz (0). `x < 2 || x >= 6`: drugi warunek jest prawdziwy, a `||` potrzebuje tylko jednego (1). `!(x == 6)`: x równa się 6, a zaprzeczenie odwraca prawdę w fałsz (0). `x != 6 || x % 2 == 0`: pierwszy warunek fałszywy, ale 6 jest parzyste, więc całość prawdziwa (1).
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W02, slajd 18 i notatka „Warunki do operatora if”" pojecie="Operacje logiczne">
+Na wykładzie operacje logiczne to AND (I), OR (LUB) i NOT (zaprzeczenie), pokazane na diagramach zbiorów. Notatka do wykładu pokazuje dwa przedziały na osi liczbowej: `x ∈ <3, 5)` oraz `x ∈ (-∞, 5) ∪ <7, +∞)`. Ich warunki w C++:
+
+- `x ∈ <3, 5)`: część wspólna dwóch półprostych, więc `(x >= 3) && (x < 5)`,
+- `x ∈ (-∞, 5) ∪ <7, +∞)`: dwie rozłączne półproste, więc `(x < 5) || (x >= 7)`.
+
+Zasada z notatki: pełne kółko na osi oznacza `>=` albo `<=`, a puste `>` albo `<`. Część wspólna („między”) to `&&`, a suma dwóch kawałków („poza”) to `||`. Pamiętaj też, że OR jest prawdziwe, gdy prawdziwy jest którykolwiek warunek, także gdy oba naraz.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-3/most"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "2\n", oczekiwane: "Stoisz na moście.", nieOczekiwane: ["Spadasz"], opis: "pole 2" },
+    { wejscie: "4\n", oczekiwane: "Stoisz na moście.", nieOczekiwane: ["Spadasz"], opis: "pole 4, tuż przed dziurą" },
+    { wejscie: "5\n", oczekiwane: "Spadasz w przepaść!", nieOczekiwane: ["Stoisz"], opis: "pole 5" },
+    { wejscie: "6\n", oczekiwane: "Spadasz w przepaść!", nieOczekiwane: ["Stoisz"], opis: "pole 6" },
+    { wejscie: "7\n", oczekiwane: "Stoisz na moście.", nieOczekiwane: ["Spadasz"], opis: "pole 7, tuż za dziurą" },
+    { wejscie: "12\n", oczekiwane: "Stoisz na moście.", nieOczekiwane: ["Spadasz"], opis: "pole 12" },
+  ]}
+  wymagania={{ zawiera: ["if", "||"] }}
+>
+Most ma dziurę na polach 5 i 6. Program pyta, na które pole bohater stawia stopę, i wypisuje „Stoisz na moście.” albo „Spadasz w przepaść!”. Warunek bezpiecznego pola zapisz jednym `if` z operatorem `||`.
+
+<JakMyslec>
+Narysuj oś od 0 do 10 i zaznacz dziurę. Bezpieczne pola leżą na dwóch kawałkach: przed dziurą (mniejsze od 5) i za nią (od 7 w górę). Dwa kawałki osi to „lub”. Sprawdź końce: czy 5 i 7 są bezpieczne?
+</JakMyslec>
+
+<Dlaczego>
+Bezpieczne pola to `x ∈ (-∞, 5) ∪ <7, +∞)`. Pole 5 nie należy do pierwszego kawałka (koniec otwarty), a 7 należy do drugiego (koniec domknięty). Stąd `pole < 5 || pole >= 7`. Testy sprawdzają właśnie pola przy granicach: 4, 5, 6 i 7. Błąd na granicy to najczęstszy błąd w warunkach z przedziałami.
+</Dlaczego>
+</Cwiczenie>
+
+<Dociekliwi tytul="Prawa De Morgana: jak zaprzeczyć warunkowi złożonemu">
+„Bohater **nie** stoi w strefie dziury” można zapisać na dwa sposoby: `!(pole >= 5 && pole < 7)` albo `pole < 5 || pole >= 7`. To nie przypadek. Zaprzeczenie zamienia `&&` na `||` (i odwrotnie) oraz zamienia każde porównanie na przeciwne (`>=` na `<`, `<` na `>=`):
+
+- `!(A && B)` to to samo co `!A || !B`,
+- `!(A || B)` to to samo co `!A && !B`.
+
+To **prawa De Morgana**. Przydają się, gdy warunek z `!` przed nawiasem trudno przeczytać.
+</Dociekliwi>
+
+<Quiz>
+  <Pytanie
+    pytanie="Jak w C++ zapisać x ∈ <10, 20>?"
+    odpowiedzi={["x > 10 && x < 20", "x >= 10 && x <= 20", "x >= 10 || x <= 20", "10 <= x <= 20"]}
+    poprawna={1}
+    wyjasnienie="Oba końce są domknięte, więc >= i <=. „Między” to oba warunki naraz, czyli &&."
+  />
+  <Pytanie
+    pytanie="Który warunek opisuje liczby spoza odcinka od 1 do 9 (same liczby 1 i 9 należą do odcinka)?"
+    odpowiedzi={["x < 1 && x > 9", "x < 1 || x > 9", "x <= 1 || x >= 9"]}
+    poprawna={1}
+    wyjasnienie="„Poza” to dwa kawałki osi, więc ||. Skoro 1 i 9 należą do odcinka, poza nim są liczby mniejsze od 1 i większe od 9."
+  />
+  <Pytanie
+    pytanie="Dla jakich x prawdziwy jest warunek x < 3 && x > 8?"
+    odpowiedzi={["Dla x między 3 a 8", "Dla żadnego x", "Dla każdego x"]}
+    poprawna={1}
+    wyjasnienie="Żadna liczba nie jest naraz mniejsza od 3 i większa od 8. Taki warunek jest zawsze fałszywy. To typowa pomyłka: tu miało być ||."
+  />
+</Quiz>

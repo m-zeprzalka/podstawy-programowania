@@ -1,0 +1,108 @@
+---
+title: Priorytet operatorów i łączność
+nav: Priorytet operatorów
+description: Co liczy się pierwsze w warunku z wieloma operatorami. Tabela priorytetów, łączność lewostronna i prawostronna oraz pułapka !punkty > 90.
+czas: 10
+---
+
+<Cel>Ustalać, w jakiej kolejności C++ liczy wyrażenie z wieloma operatorami, i stawiać nawiasy tam, gdzie zmieniają wynik.</Cel>
+
+<Pojecia
+  lista={[
+    ["priorytet operatora", "operator precedence"],
+    ["łączność", "associativity"],
+    ["operator jednoargumentowy", "unary operator"],
+    ["operator dwuargumentowy (binarny)", "binary operator"],
+  ]}
+/>
+
+<Sciaga>
+
+| zasada | przykład |
+|---|---|
+| wyższy priorytet liczy się pierwszy | `2 + 3 * 4` to `2 + 12` |
+| `!` ma bardzo wysoki priorytet | `!a > 5` to `(!a) > 5` |
+| porównania przed `&&`, `&&` przed `\|\|` | `a \|\| b && c` to `a \|\| (b && c)` |
+| przypisanie ma prawie najniższy priorytet | `x = 2 + 3` najpierw dodaje |
+| łączność lewostronna | `10 - 4 - 3` to `(10 - 4) - 3` |
+| łączność prawostronna | `a = b = 5` to `a = (b = 5)` |
+| masz wątpliwości? | dopisz nawias |
+
+</Sciaga>
+
+## Kolejność działań
+
+W matematyce mnożenie idzie przed dodawaniem. W C++ każdy operator ma swój **priorytet**, czyli miejsce w kolejce. Operatory o wyższym priorytecie liczą się pierwsze. Najważniejsze, od najwyższego:
+
+| priorytet | operatory | przykład |
+|---|---|---|
+| 1 | `x++`, `x--` (forma postfiksowa), `static_cast<typ>(x)` | `tura++` |
+| 2 | `++x`, `--x` (forma prefiksowa), `!`, jednoargumentowy minus `-x` | `!maKlucz` |
+| 3 | `*`, `/`, `%` | `sila * 2` |
+| 4 | `+`, `-` | `zloto + 25` |
+| 5 | `<<`, `>>` | `cout << x` |
+| 6 | `<`, `<=`, `>`, `>=` | `poziom >= 5` |
+| 7 | `==`, `!=` | `zycie == 0` |
+| 8 | `&&` | `a && b` |
+| 9 | `\|\|` | `a \|\| b` |
+| 10 | `?:`, `=`, `+=`, `-=`, `*=`, `/=`, `%=` | `x = a ? 1 : 2` |
+
+Dzięki tej kolejności warunek `zloto + 25 >= cena && poziom > 3` działa bez nawiasów: najpierw dodawanie, potem porównania, na końcu `&&`. Operatory bitowe `&`, `^`, `|` stoją w pełnej tabeli między `==` a `&&`.<Zrodlo n={5} />
+
+## Łączność
+
+Gdy obok siebie stoją operatory o tym samym priorytecie, o kolejności decyduje **łączność**:
+
+- **lewostronna** (od lewej do prawej) mają prawie wszystkie operatory dwuargumentowe: `10 - 4 - 3` to `(10 - 4) - 3`, czyli 3, a nie 9,
+- **prawostronna** (od prawej do lewej) mają operatory przypisania: `a = b = 5` to `a = (b = 5)`. Najpierw 5 trafia do `b`, potem ta sama wartość do `a`.
+
+## Pułapka: !punkty > 90
+
+`!` ma wyższy priorytet niż `>`. Dlatego `!punkty > 90` nie znaczy „punkty nie są większe od 90”, tylko `(!punkty) > 90`:
+
+1. `!punkty` zamienia liczbę na prawdę albo fałsz i odwraca: dla 30 punktów daje `false`, czyli 0,
+2. potem `0 > 90`: zawsze fałsz, dla każdej liczby punktów.
+
+Poprawnie: `!(punkty > 90)` albo po prostu `punkty <= 90`. Kompilator ostrzega przed takim zapisem: *logical not is only applied to the left hand side of this comparison*.
+
+<Przewidz
+  plik="lekcja-3/przewidz-priorytet"
+  wynik={"1\n0\n0\n1"}
+  poziom={3}
+>
+Cztery wyrażenia, cztery linie z 1 albo 0. Ustal kolejność działań w każdym, zanim policzysz wynik.
+
+<Dlaczego>
+1. `2 + 3 * 4 > 10 && punkty < 50`: najpierw `3 * 4 = 12`, potem `2 + 12 = 14`, potem porównania: `14 > 10` i `30 < 50` to dwie prawdy, a `&&` daje 1.
+2. `!punkty > 10`: `!30` to fałsz (0), a `0 > 10` to fałsz: 0.
+3. `!(punkty > 10)`: nawias pierwszy. `30 > 10` to prawda, a `!` odwraca ją na fałsz: 0.
+4. `a || b && false`: `&&` ma wyższy priorytet, więc to `a || (b && false)`. W nawiasie fałsz, ale `a` jest prawdą, więc całość: 1.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W02, slajdy 26–27" pojecie="Priorytet operatorów i łączność">
+Na wykładzie: „priorytet pokazuje, które działania są wykonywane najpierw, czyli jest to kolejność wykonywania działań”. „Jeśli operatory obok siebie mają ten sam priorytet, to ich łączność decyduje o porządku wykonywania”. „Operatory binarne z wyjątkiem operatorów przypisania są lewostronnie łączne”, a „operatory przypisania są prawostronnie łączne”. „Można używać nawiasów (), żeby wymusić własny porządek”.
+
+Slajd 27 podaje listę od najwyższego priorytetu: na górze operatory jednoargumentowe (formy postfiksowe i prefiksowe `++` i `--`, rzutowanie typów, `!`), potem `*`, `/`, `%`, następnie dwuargumentowe `+` i `-`, relacje (`<`, `<=`, `>`, `>=`), porównania (`==`, `!=`), `&&`, `||`, a na samym dole przypisania. Ta sama kolejność jest w tabeli powyżej. Przykład z pułapką `!points > 90` jest na slajdzie 17, w części o najczęstszych błędach.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile wynosi 10 - 4 - 3 w C++?"
+    odpowiedzi={["3", "9", "-3"]}
+    poprawna={0}
+    wyjasnienie="Odejmowanie jest lewostronnie łączne: (10 - 4) - 3 = 6 - 3 = 3."
+  />
+  <Pytanie
+    pytanie="Jak C++ odczyta a || b && c?"
+    odpowiedzi={["(a || b) && c", "a || (b && c)", "To błąd kompilacji"]}
+    poprawna={1}
+    wyjasnienie="&& ma wyższy priorytet niż ||, więc liczy się pierwsze. Gdy chodzi o (a || b) && c, trzeba dopisać nawias."
+  />
+  <Pytanie
+    pytanie="Jaką wartość ma warunek !zycie > 50, gdy zycie = 80?"
+    odpowiedzi={["false, bo (!zycie) to 0, a 0 > 50 to fałsz", "true, bo 80 nie jest mniejsze od 50", "true, bo 80 > 50"]}
+    poprawna={0}
+    wyjasnienie="! liczy się przed >. !80 to fałsz, czyli 0, a 0 > 50 to fałsz. Poprawny zapis to !(zycie > 50)."
+  />
+</Quiz>

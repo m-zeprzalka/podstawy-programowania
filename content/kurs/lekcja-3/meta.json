@@ -1,0 +1,21 @@
+{
+  "title": "Instrukcje warunkowe",
+  "pages": [
+    "index",
+    "if",
+    "if-else",
+    "else-if",
+    "zagniezdzone-if",
+    "warunki-zlozone",
+    "switch",
+    "operator-warunkowy",
+    "priorytet-operatorow",
+    "najczestsze-bledy",
+    "cwiczenia",
+    "boss",
+    "sciaga",
+    "slowniczek",
+    "zadanie-domowe",
+    "scenariusz-zajec"
+  ]
+}

@@ -1,0 +1,116 @@
+---
+title: "Operator warunkowy ?:"
+nav: "Operator ?:"
+description: Trafiony czy pudło w jednej linii. Operator trójargumentowy wybiera jedną z dwóch wartości i jest skróconą wersją prostego if-else.
+czas: 8
+---
+
+<Cel>Zapisywać wybór jednej z dwóch wartości operatorem `?:` i zamieniać go na `if-else` (i odwrotnie).</Cel>
+
+<Pojecia
+  lista={[
+    ["operator warunkowy", "conditional operator"],
+    ["operator trójargumentowy", "ternary operator"],
+    ["wyrażenie", "expression"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `warunek ? A : B` | jeśli warunek prawdziwy, wartością jest A, w przeciwnym razie B |
+| `cout << (x > 0 ? "tak" : "nie");` | w `cout` całość w nawiasie |
+| `int obr = (krytyk ? 10 : 5);` | wynik można zapisać w zmiennej |
+| A i B | powinny być tego samego rodzaju: dwa napisy albo dwie liczby |
+
+</Sciaga>
+
+## Wybór wartości w jednej linii
+
+Często `if-else` służy tylko do wybrania jednej z dwóch wartości: „Trafiony!” albo „Pudło!”, 10 albo 5 obrażeń. Na taki wybór C++ ma skrót, **operator warunkowy** `?:`:
+
+```cpp
+warunek ? wartośćGdyPrawda : wartośćGdyFałsz
+```
+
+Czytaj: „czy warunek jest prawdziwy? Jeśli tak, weź to, co przed dwukropkiem, a jeśli nie, to, co po nim”. Operator ma trzy części (warunek i dwie wartości), dlatego nazywa się też **trójargumentowym**.
+
+<Program plik="lekcja-3/trafiony-czy-pudlo" />
+
+Różnica między `?:` a `if-else`: `if-else` **wykonuje** jedną z dwóch gałęzi instrukcji, a `?:` **daje wartość**, którą można wypisać albo zapisać w zmiennej. Dlatego `?:` może stać w środku `cout` albo po prawej stronie `=`, a `if` nie.
+
+<Uwaga tytul="Nawias w cout">
+W `cout` całe wyrażenie z `?:` bierzemy w nawias: `cout << (rzut >= 10 ? "Trafiony!" : "Pudło!");`. Bez nawiasu `<<` „zabierze” część wyrażenia dla siebie, bo ma wyższy priorytet niż `?:`. Kod się nie skompiluje albo zrobi co innego, niż chcesz.
+</Uwaga>
+
+## Kiedy ?:, a kiedy if-else?
+
+| sytuacja | lepiej |
+|---|---|
+| wybór jednej z dwóch krótkich wartości | `?:` |
+| w gałęziach jest kilka instrukcji | `if-else` |
+| więcej niż dwie drogi | `if` / `else if` albo `switch` |
+| warunek albo wartości są długie | `if-else`, bo jest czytelniejszy |
+
+`?:` da się zagnieżdżać (`a ? x : b ? y : z`), ale taki kod szybko robi się nieczytelny. W takich sytuacjach wybierz `if` / `else if`.
+
+<NaWykladzie slajd="W02, slajdy 23–25" pojecie="Operator ? (warunkowy, trójargumentowy)">
+Na wykładzie operator `?` jest „znany jako operator warunkowy lub operator trójargumentowy”. Składnia: `warunek ? zrobJesliPrawdziwy : zrobJesliFalszywy`.
+
+Przykład z wykładu (`TernaryOperatorExample.cpp`) wypisuje „Your number is greater than 50” albo „Your number is less than or equal to 50” jednym `cout` z operatorem `?:`. Slajd 25 pokazuje **równoważność z instrukcją if**: ten sam program zapisany przez `if-else`. Zamiana w obie strony to dobre ćwiczenie przed egzaminem.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-3/na-terner"
+  typ="przerob"
+  poziom={1}
+  testy={[
+    { wejscie: "4\n", oczekiwane: "Ruch gracza.", nieOczekiwane: ["potwora"], opis: "tura 4" },
+    { wejscie: "7\n", oczekiwane: "Ruch potwora.", nieOczekiwane: ["gracza"], opis: "tura 7" },
+    { wejscie: "0\n", oczekiwane: "Ruch gracza.", opis: "tura 0" },
+  ]}
+  wymagania={{ zawiera: ["?"], nieZawiera: ["if", "else"] }}
+>
+Program z modułu o `if-else` sprawdza, czyja jest tura. Zamień instrukcję `if-else` na jedną linię z operatorem `?:`. Program ma działać tak samo, a w kodzie nie może zostać ani `if`, ani `else`.
+
+<Podpowiedz>
+```cpp
+cout << (warunek ? "pierwszy napis" : "drugi napis") << endl;
+```
+Warunek to ten sam `tura % 2 == 0`.
+</Podpowiedz>
+
+<Dlaczego>
+Obie gałęzie `if-else` robiły to samo (`cout` z napisem), różniły się tylko napisem. Taki wybór wartości to dokładnie zadanie dla `?:`. Ten sam schemat działa w drugą stronę: każde `?:` da się rozpisać na `if-else`.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile wynosi x po int x = (5 > 3) ? 10 : 20;?"
+    odpowiedzi={["10", "20", "1"]}
+    poprawna={0}
+    wyjasnienie="5 > 3 to prawda, więc wartością całego wyrażenia jest to, co stoi przed dwukropkiem: 10."
+  />
+  <Pytanie
+    pytanie="Dlaczego operator ?: nazywa się trójargumentowym?"
+    odpowiedzi={[
+      "Bo można go użyć tylko trzy razy",
+      "Bo ma trzy części: warunek i dwie wartości",
+      "Bo działa tylko na trzech zmiennych",
+    ]}
+    poprawna={1}
+    wyjasnienie="Większość operatorów ma jeden albo dwa argumenty (np. a + b). ?: ma trzy: warunek, wartość dla prawdy i wartość dla fałszu."
+  />
+  <Pytanie
+    pytanie="Co jest prawdą o ?: i if-else?"
+    odpowiedzi={[
+      "?: daje wartość, którą można wypisać albo zapisać, a if-else wykonuje instrukcje",
+      "To dokładnie to samo, można je stosować zamiennie zawsze",
+      "?: działa tylko w pętlach",
+    ]}
+    poprawna={0}
+    wyjasnienie="?: jest wyrażeniem, więc może stać w cout albo po prawej stronie =. if-else to instrukcja i tam nie pasuje."
+  />
+</Quiz>

@@ -1,0 +1,63 @@
+---
+title: Scenariusz zajęć
+nav: Scenariusz zajęć
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu. Najważniejszy punkt zajęć to testowanie wszystkich przypadków na przykładzie podium.
+czas: 5
+dlaProwadzacego: true
+---
+
+<Ramka tytul="Dla prowadzącego">
+Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
+</Ramka>
+
+Materiału jest więcej, niż zmieści się w jednym bloku. Na sali pokazujemy schematy blokowe na żywo i podium, bo to najtrudniejsze i najbardziej egzaminacyjne. Resztę ćwiczeń studenci robią w swoim tempie albo w domu.
+
+## Przed zajęciami
+
+- **Kompilator** jest ten sam co w lekcji 2. Jeśli studenci otwierali lekcję 2 w tej samej przeglądarce, zadziała od razu.
+- **Plan B:** przycisk „OnlineGDB” przy każdym edytorze.
+- **Kartka i długopis** przy podium: zadanie „przejdź schemat palcem” robi się szybciej na papierze niż na ekranie.
+
+## Na sali
+
+| część | co robimy | gdzie |
+|---|---|---|
+| if | schemat z pułapką na rzutniku: sala podaje zręczność, wszyscy patrzą, którą drogą pójdzie program | if |
+| if-else | tura gracza i potwora, liczba jako warunek (mana) | if-else |
+| else if | stan zdrowia: czemu przy 85 wypisuje się tylko „Zdrowy”, ćwiczenie z kolejnością rang | else if |
+| Podium | najważniejszy punkt zajęć, opisany niżej | Zagnieżdżone if |
+| Przedziały | oś liczbowa: zasięg łuku, potem most z dziurą | Warunki złożone |
+| switch | menu walki, „Usuń break w case 2”, WASD | switch |
+| Najczęstsze błędy | średnik po `if` i `=` zamiast `==` na żywo, reszta do domu | Najczęstsze błędy |
+| Ćwiczenia | 1–6 z zestawu końcowego | Ćwiczenia |
+
+### Podium krok po kroku
+
+1. Pokaż program podium i uruchom go dla `10 20 30`. Działa.
+2. Zapytaj salę: „czy to wystarczy, żeby uznać, że program jest dobry?”.
+3. Kliknij „Sprawdź wszystkie 6 ułożeń”. Wszystko na zielono.
+4. Włącz „Wersję z błędem” i powtórz. Część ułożeń zawodzi, a jedna gałąź staje się nieosiągalna. Wróć z salą do pytania z punktu 2.
+5. Wniosek do zapisania: program z warunkami testujemy na każdej drodze przez schemat i na wartościach granicznych.
+
+Zadanie „posortuj trzy liczby” to typowe zadanie na kartce. Warto, żeby każda osoba raz przeszła wszystkie sześć ułożeń ręcznie.
+
+## Do domu
+
+- ćwiczenia 7–12 z zestawu końcowego,
+- boss „Strażnik mostu”,
+- zadanie domowe: rzadkość łupu, kalkulator alchemika, zejście do podziemi,
+- moduły „Operator ?:” i „Priorytet operatorów” do doczytania, jeśli zabrakło czasu.
+
+## Zgodność z wykładem
+
+| wykład W02 | moduł lekcji |
+|---|---|
+| slajdy 2–4: instrukcja if, schemat blokowy | if |
+| slajdy 5–7: instrukcja if-else, parzystość | if-else |
+| slajdy 8–10: instrukcja if-elseif-else, signum | else if |
+| slajdy 11–12: zagnieżdżone instrukcje if, sortowanie 3 liczb | Zagnieżdżone if |
+| slajdy 13–17: najczęstsze błędy | Najczęstsze błędy (wiszące else w module Zagnieżdżone if) |
+| slajd 18 i notatka o przedziałach: operacje logiczne | Warunki złożone |
+| slajdy 19–22: switch, dni tygodnia, switch kontra if | switch |
+| slajdy 23–25: operator `?` | Operator ?: |
+| slajdy 26–27: priorytet operatorów i łączność | Priorytet operatorów |

@@ -1,4 +1,9 @@
 {
   "title": "Program kursu",
-  "pages": ["lekcja-0", "lekcja-1"]
+  "pages": [
+    "lekcja-0",
+    "lekcja-1",
+    "lekcja-2",
+    "lekcja-3"
+  ]
 }

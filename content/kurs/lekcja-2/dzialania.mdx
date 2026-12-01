@@ -1,0 +1,209 @@
+---
+title: "Działania: + - * / % ++ --"
+nav: Działania
+description: Obrażenia, łup i strzały w kołczanie. Kolejność działań, dzielenie całkowite, reszta z dzielenia oraz inkrementacja w formie prefiksowej i postfiksowej.
+czas: 18
+---
+
+<Cel>Liczyć w C++, unikać pułapki dzielenia całkowitego i wiedzieć, czym różni się `x++` od `++x`.</Cel>
+
+<Pojecia
+  lista={[
+    ["operator arytmetyczny", "arithmetic operator"],
+    ["dzielenie całkowite", "integer division"],
+    ["dzielenie modulo, reszta z dzielenia", "modulo, remainder"],
+    ["inkrementacja", "increment"],
+    ["dekrementacja", "decrement"],
+    ["forma prefiksowa", "prefix"],
+    ["forma postfiksowa", "postfix"],
+    ["rzutowanie typów", "type cast"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy | przykład |
+|---|---|---|
+| `+ - *` | dodawanie, odejmowanie, mnożenie | `atak * 2 - obrona` |
+| `/` na liczbach całkowitych | dzielenie **bez** reszty | `7 / 2` daje `3` |
+| `/` gdy jest ułamek | zwykłe dzielenie | `7.0 / 2` daje `3.5` |
+| `%` | reszta z dzielenia (tylko liczby całkowite) | `7 % 2` daje `1` |
+| `( )` | najpierw to, co w nawiasie | `(2 + 3) * 4` daje `20` |
+| `x++`, `++x` | zwiększ `x` o 1 | `tura++;` |
+| `x--`, `--x` | zmniejsz `x` o 1 | `strzaly--;` |
+| `static_cast<double>(x)` | potraktuj `x` jak `double` | `static_cast<double>(suma) / 3` |
+
+</Sciaga>
+
+## Pięć działań
+
+| operator | działanie | przykład z gry |
+|---|---|---|
+| `+` | dodawanie | `zloto + 25` |
+| `-` | odejmowanie | `zycie - obrazenia` |
+| `*` | mnożenie | `sila * 2` |
+| `/` | dzielenie | `monety / gracze` |
+| `%` | reszta z dzielenia | `monety % gracze` |
+
+**Kolejność działań** jest taka jak w matematyce: najpierw `*`, `/` i `%`, potem `+` i `-`. Działania o tym samym priorytecie liczą się od lewej do prawej. Nawiasy okrągłe zmieniają kolejność: `2 + 3 * 4` to 14, a `(2 + 3) * 4` to 20. Gdy nie masz pewności, dopisz nawias. Nie zaszkodzi, a ułatwi czytanie.
+
+## Pułapka: dzielenie całkowite
+
+Gdy obie liczby są całkowite (`int`), wynik dzielenia też jest całkowity. Część ułamkowa jest **ucinana**: `7 / 2` daje 3, a nie 3,5. C++ nie zaokrągla, tylko obcina. Nawet `9 / 10` daje 0.
+
+Żeby dostać ułamek, przynajmniej jedna liczba musi mieć typ z ułamkiem:
+
+- liczba zapisana z kropką: `7.0 / 2` daje 3.5,
+- zmienna typu `double`,
+- **rzutowanie typu**, czyli polecenie „potraktuj tę wartość jak inny typ”: `static_cast<double>(suma) / 3`. Krótsza, starsza wersja to `(double)suma / 3`.
+
+`double srednia = (10 + 7 + 8) / 3;` daje 8, a nie 8.33333. Dzielenie wykonuje się na liczbach całkowitych, zanim wynik trafi do zmiennej typu `double`, a ucięta część już nie wraca.
+
+## Reszta z dzielenia: %
+
+Operator `%` (czytaj: „modulo”) podaje resztę z dzielenia liczb całkowitych. W grze przydaje się na każdym kroku:
+
+- **podział łupu**: 17 monet na 5 graczy. `17 / 5` daje 3 monety na gracza, a `17 % 5` daje 2 monety reszty dla karczmarza,
+- **parzystość**: `tura % 2` daje 0 dla tur parzystych i 1 dla nieparzystych,
+- **przeliczanie jednostek**: 135 minut to `135 / 60` godzin i `135 % 60` minut.
+
+<Uwaga tytul="Dzielenie przez zero">
+`x / 0` i `x % 0` na liczbach całkowitych to błąd. Gdy dzielnik jest znany od razu, kompilator ostrzeże. Gdy przychodzi z klawiatury, program przerwie działanie dopiero w trakcie gry. To przykład **błędu wykonania** z modułu „Od kodu do programu”.
+</Uwaga>
+
+<Przewidz
+  plik="lekcja-2/przewidz-dzielenie"
+  wynik={"3\n1\n3.5\n14\n20"}
+  poziom={1}
+>
+Pięć działań, pięć linii wyniku. Wpisz każdy wynik w osobnej linii.
+
+<Dlaczego>
+`7 / 2` to dzielenie całkowite: 3. `7 % 2` to reszta: 1. W `7.0 / 2` jest ułamek, więc wynik to 3.5. W `2 + 3 * 4` najpierw mnożenie (12), potem dodawanie: 14. Nawias w `(2 + 3) * 4` każe najpierw dodać: 5 · 4 = 20.
+</Dlaczego>
+</Przewidz>
+
+<Cwiczenie
+  plik="lekcja-2/dzielenie-lupu"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    {
+      wejscie: "17\n5\n",
+      oczekiwane: ["Każdy gracz dostaje: 3", "Karczmarz dostaje: 2"],
+      opis: "17 monet, 5 graczy",
+    },
+    {
+      wejscie: "100\n4\n",
+      oczekiwane: ["Każdy gracz dostaje: 25", "Karczmarz dostaje: 0"],
+      opis: "100 monet, 4 graczy",
+    },
+    {
+      wejscie: "7\n10\n",
+      oczekiwane: ["Każdy gracz dostaje: 0", "Karczmarz dostaje: 7"],
+      opis: "7 monet, 10 graczy",
+    },
+  ]}
+  wymagania={{ zawiera: ["/", "%"] }}
+>
+Drużyna otworzyła skrzynię. Monety dzielimy po równo, a to, czego nie da się podzielić, zabiera karczmarz. Program wczytuje już liczbę monet i graczy. Dopisz obliczenia i wypisz wynik w dwóch liniach, np. dla 17 monet i 5 graczy:
+
+```text
+Każdy gracz dostaje: 3
+Karczmarz dostaje: 2
+```
+
+<JakMyslec>
+Ile razy 5 mieści się w 17? To dzielenie całkowite: `monety / gracze`. Co zostaje? To reszta: `monety % gracze`. Wyniki zapisz w dwóch zmiennych typu `int` i wypisz je.
+</JakMyslec>
+
+<Podpowiedz>
+```cpp
+int naGracza = monety / gracze;
+```
+Drugą zmienną policz tak samo, tylko operatorem `%`.
+</Podpowiedz>
+
+<Dlaczego>
+Dzielenie liczb całkowitych odcina część ułamkową, więc `17 / 5` daje dokładnie tyle całych monet, ile dostaje każdy gracz. `%` zwraca resztę, czyli monety, których nie da się rozdać po równo. Razem zawsze zgadza się bilans: `3 * 5 + 2 = 17`.
+</Dlaczego>
+</Cwiczenie>
+
+## Inkrementacja i dekrementacja: ++ i --
+
+W grach ciągle coś zwiększamy albo zmniejszamy o jeden: numer tury, liczbę strzał, licznik pokonanych goblinów. Dlatego C++ ma do tego osobne operatory:
+
+- `tura++;` zwiększa `tura` o 1, tak samo jak `tura = tura + 1;`. To **inkrementacja**,
+- `strzaly--;` zmniejsza `strzaly` o 1, tak samo jak `strzaly = strzaly - 1;`. To **dekrementacja**.
+
+Każdy z nich ma dwie formy: **prefiksową** (`++tura`, operator przed nazwą) i **postfiksową** (`tura++`, operator po nazwie). Gdy stoją w osobnej linii, robią dokładnie to samo. Różnica pojawia się dopiero wtedy, gdy ich wynik od razu do czegoś trafia, np. do innej zmiennej:
+
+- `tura++` najpierw **oddaje starą wartość**, a potem zwiększa zmienną,
+- `++tura` najpierw **zwiększa zmienną**, a potem oddaje nową wartość.
+
+Prześledź to krok po kroku:
+
+<PrePost />
+
+<Przewidz
+  plik="lekcja-2/przewidz-inkrementacja"
+  wynik={"5 7 7"}
+  poziom={2}
+>
+Łucznik ma 5 strzał. Program zapisuje liczbę strzał w dwóch miejscach. Co wypisze?
+
+<Dlaczego>
+`int a = strzaly++;` to forma postfiksowa: `a` dostaje starą wartość 5, a potem `strzaly` rośnie do 6. `int b = ++strzaly;` to forma prefiksowa: najpierw `strzaly` rośnie do 7, potem `b` dostaje 7. Na końcu w `strzaly` jest 7.
+</Dlaczego>
+</Przewidz>
+
+<Wskazowka tytul="Jedna zmiana w jednej linii">
+Nie zmieniaj zmiennej w tym samym `cout`, w którym ją odczytujesz, np. `cout << tura++ << " " << tura;`. W starszych wersjach C++ wynik takiej linii zależał od kompilatora. Od C++17 kolejność jest ustalona, ale taki kod i tak łatwo źle przeczytać. Najpierw zmień, potem wypisz, w osobnych liniach.<Zrodlo n={14} />
+</Wskazowka>
+
+<NaWykladzie slajd="W01, slajdy 27 i 31" pojecie="Operatory arytmetyczne">
+Na wykładzie operatory arytmetyczne to: dodawanie, odejmowanie, mnożenie, dzielenie i **dzielenie modulo, czyli reszta z dzielenia** (przykład `5%2=1`). Do tego **inkrementacja** (`++`) i **dekrementacja** (`--`), każda w dwóch formach: **prefiksowej** (`++a`, `--a`) i **postfiksowej** (`a++`, `a--`). Obie formy zmieniają zmienną: po `a++` w `a` jest o jeden więcej, tak jak po `a = a + 1`.
+
+Program `someOperators.cpp` z wykładu pokazuje obie formy na dwóch zmiennych (3 i 4), a potem liczy `%`, `+` i `*`. U nas to samo robią strzały łucznika z ćwiczenia wyżej. Zadania „co wypisze program” z `++` i `--` warto przećwiczyć na kilku przykładach: kolejne są w zestawie ćwiczeń na końcu lekcji.
+</NaWykladzie>
+
+<Dociekliwi tytul="Dzielenie liczb ujemnych">
+Dzielenie całkowite w C++ zawsze ucina wynik w stronę zera: `-7 / 2` daje −3, a nie −4. Reszta ma taki sam znak jak dzielna: `-7 % 2` daje −1. Dlatego test nieparzystości lepiej pisać jako `x % 2 != 0`, a nie `x % 2 == 1`. Dla liczby −7 drugi warunek byłby fałszywy.
+</Dociekliwi>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile wynosi 9 / 10 w C++, gdy obie liczby są typu int?"
+    odpowiedzi={["0.9", "1", "0", "9"]}
+    poprawna={2}
+    wyjasnienie="Dzielenie liczb całkowitych ucina część ułamkową. 0,9 po ucięciu to 0."
+  />
+  <Pytanie
+    pytanie="Jak policzyć, ile minut zostanie po pełnych godzinach z 135 minut?"
+    odpowiedzi={["135 / 60", "135 % 60", "135 - 60"]}
+    poprawna={1}
+    wyjasnienie="Reszta z dzielenia przez 60 to minuty, które nie złożyły się w pełną godzinę: 15."
+  />
+  <Pytanie
+    pytanie="int x = 4; int y = x++; Ile wynoszą x i y?"
+    odpowiedzi={["x = 5, y = 4", "x = 5, y = 5", "x = 4, y = 4"]}
+    poprawna={0}
+    wyjasnienie="Forma postfiksowa najpierw oddaje starą wartość (y dostaje 4), a potem zwiększa x do 5."
+  />
+  <Pytanie
+    pytanie="Która wersja da średnią z ułamkiem dla int suma = 25?"
+    odpowiedzi={[
+      "double s = suma / 3;",
+      "double s = suma / 3.0;",
+      "int s = suma / 3.0;",
+    ]}
+    poprawna={1}
+    wyjasnienie="3.0 to liczba z ułamkiem, więc dzielenie nie ucina wyniku. W pierwszej wersji ułamek ginie przy dzieleniu, w trzeciej przy zapisie do int."
+  />
+  <Pytanie
+    pytanie="Ile wynosi 2 + 6 / 2 * 3?"
+    odpowiedzi={["11", "3", "12"]}
+    poprawna={0}
+    wyjasnienie="Najpierw dzielenie i mnożenie od lewej: 6 / 2 = 3, potem 3 * 3 = 9. Na końcu dodawanie: 2 + 9 = 11."
+  />
+</Quiz>

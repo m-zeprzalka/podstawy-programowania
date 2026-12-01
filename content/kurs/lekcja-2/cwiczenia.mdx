@@ -1,0 +1,345 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Czternaście zadań z automatycznym sprawdzaniem. Przewidujesz wyniki, szukasz błędów, uzupełniasz i piszesz programy od zera, wszystko w świecie gry.
+czas: 60
+---
+
+<Cel>Przećwiczyć całą lekcję: typy, działania, porównania, `cin` i `cout`.</Cel>
+
+Zadania idą od najłatwiejszych do najtrudniejszych. Kropki przy nazwie ćwiczenia pokazują poziom trudności. Przy każdym zadaniu:
+
+1. przeczytaj treść i zastanów się nad rozwiązaniem, zanim zaczniesz pisać,
+2. jeśli utkniesz, otwórz „Jak o tym myśleć”, a dopiero potem „Podpowiedź”,
+3. kliknij „Sprawdź”. Testy uruchomią program z przygotowanymi danymi i porównają wynik z oczekiwanym,
+4. po pierwszym sprawdzeniu odblokuje się przykładowe rozwiązanie z wyjaśnieniem. Twoje może wyglądać inaczej i też być dobre.
+
+Testy porównują tekst znak po znaku, więc trzymaj się formatu z treści zadania: tych samych słów, dwukropków i spacji. Pytania do gracza (np. „Podaj liczbę: ”) możesz napisać po swojemu, bo testy ich nie sprawdzają.
+
+## Rozgrzewka: przewidź wynik
+
+### 1. Podział złota
+
+<Przewidz
+  plik="lekcja-2/cw-przewidz-lup"
+  wynik={"4 3\n4.6\n-3 -1"}
+  poziom={1}
+>
+Trzy linie, trzy rodzaje dzielenia. Ostatnia linia jest podchwytliwa.
+
+<Dlaczego>
+`23 / 5` to dzielenie całkowite: 4, a reszta `23 % 5` to 3. W `23 / 5.0` jest liczba z ułamkiem, więc wynik to 4.6. Dzielenie całkowite ucina wynik w stronę zera: z −3,5 zostaje −3. Reszta ma znak dzielnej, więc `-7 % 2` daje −1.
+</Dlaczego>
+</Przewidz>
+
+### 2. Licznik tur
+
+<Przewidz
+  plik="lekcja-2/cw-przewidz-tury"
+  wynik={"2 3\n12"}
+  poziom={2}
+>
+Licznik tur zmienia się kilka razy. Śledź wartość `tura` po każdej linii.
+
+<Dlaczego>
+`tura` rośnie z 1 do 2 (`tura++`), potem do 3 (`++tura`). `int zapis = tura--;` to forma postfiksowa: `zapis` dostaje starą wartość 3, a `tura` spada do 2. Pierwsza linia to więc `2 3`. Potem `tura += 10` daje 12.
+</Dlaczego>
+</Przewidz>
+
+### 3. Prawda, fałsz i znak
+
+<Przewidz
+  plik="lekcja-2/cw-przewidz-bool"
+  wynik={"01G\n1\n1 1"}
+  poziom={2}
+>
+Uważaj: między wartościami w pierwszej linii nie ma spacji.
+
+<Dlaczego>
+`bool zyje = 0;` to fałsz, więc `cout` wypisuje 0. `bool maMiecz = -1;` to prawda, bo każda liczba różna od zera zamienia się na `true`: wypisze 1. `char` wypisuje się jako znak: `G`. Razem `01G`. `zyje || maMiecz` jest prawdziwe, bo prawdziwy jest drugi warunek. `char` i `bool` zajmują po jednym bajcie.
+</Dlaczego>
+</Przewidz>
+
+## Znajdź błąd
+
+### 4. Pomylone strzałki
+
+<ZnajdzBlad
+  plik="lekcja-2/cw-strzalki"
+  zlaLinia={7}
+  wyjasnienie="Przy cout strzałki muszą wskazywać w stronę cout: <<. Zapis >> jest dla cin."
+  poziom={1}
+  testy={[{ oczekiwane: "Rozstaje dróg.\nWybierz: lewo albo prawo.", tryb: "dokladnie" }]}
+>
+Bohater stoi na rozstajach dróg, ale program się nie kompiluje.
+
+<Dlaczego>
+`<<` wysyła dane do strumienia wyjściowego, czyli na ekran. `>>` wyciąga dane ze strumienia wejściowego, więc ma sens tylko przy `cin`. Kompilator nie wie, jak „wyciągnąć” napis z `cout`, dlatego zgłasza błąd.
+</Dlaczego>
+</ZnajdzBlad>
+
+### 5. Wielka litera
+
+<ZnajdzBlad
+  plik="lekcja-2/cw-wielka-litera"
+  zlaLinia={7}
+  wyjasnienie="Cout i cout to dla C++ dwie różne nazwy. Nazwy z biblioteki standardowej piszemy małymi literami: cout."
+  poziom={1}
+  testy={[{ oczekiwane: "Mikstury w plecaku: 3", tryb: "dokladnie" }]}
+>
+Program miał policzyć mikstury, ale kompilator zgłasza nieznaną nazwę.
+
+<Dlaczego>
+C++ rozróżnia wielkie i małe litery. Kompilator zna `cout`, ale nie zna `Cout`, więc zgłasza „use of undeclared identifier” i często od razu podpowiada właściwą nazwę.
+</Dlaczego>
+</ZnajdzBlad>
+
+### 6. Bohater, który nie chce umrzeć
+
+<ZnajdzBlad
+  plik="lekcja-2/cw-napis-w-bool"
+  zlaLinia={7}
+  wyjasnienie={'Napis "false" w cudzysłowie to nie wartość logiczna. Zamienia się na true, więc bohater „żyje”. Wartość logiczną piszemy bez cudzysłowu: false.'}
+  poziom={2}
+  testy={[{ oczekiwane: "Życie: 0\nBohater żyje: 0", tryb: "dokladnie" }]}
+>
+Bohater ma 0 punktów życia, a program twierdzi, że nadal żyje. Program się kompiluje, więc to błąd logiczny. Uruchom go i porównaj wynik z oczekiwanym.
+
+<Dlaczego>
+Dla C++ tekst w cudzysłowie to adres miejsca w pamięci, w którym leżą litery. Adres nie jest zerem, więc zamienia się na `true`. Poprawnie: `bool zyje = false;`. Jeszcze lepiej: `bool zyje = zycie > 0;`. Wtedy wartość zawsze zgadza się z życiem.
+</Dlaczego>
+</ZnajdzBlad>
+
+### 7. Średnia, która gubi ułamek
+
+<ZnajdzBlad
+  plik="lekcja-2/cw-srednia"
+  zlaLinia={9}
+  wyjasnienie="Suma i 3 są typu int, więc dzielenie jest całkowite i ucina ułamek, zanim wynik trafi do double. Wystarczy dzielić przez 3.0."
+  poziom={2}
+  testy={[{ oczekiwane: "Średnie obrażenia: 8.33333", tryb: "dokladnie" }]}
+>
+Trzy ciosy zadały 10, 7 i 8 punktów obrażeń. Średnia to 8,33…, a program pokazuje 8.
+
+<Dlaczego>
+`(cios1 + cios2 + cios3) / 3` to dzielenie dwóch liczb całkowitych: 25 / 3 = 8. Ucięta część już nie wraca, nawet gdy wynik trafia do zmiennej `double`. Po zmianie na `/ 3.0` dzielenie odbywa się na liczbach z ułamkiem: 8.33333 (`cout` pokazuje domyślnie 6 cyfr znaczących).
+</Dlaczego>
+</ZnajdzBlad>
+
+## Uzupełnij i napisz
+
+### 8. Kalkulator obrażeń
+
+<Cwiczenie
+  plik="lekcja-2/cw-obrazenia"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[
+    { wejscie: "10\n5\n", oczekiwane: "Obrażenia: 15", opis: "atak 10, obrona 5" },
+    { wejscie: "7\n4\n", oczekiwane: "Obrażenia: 10", opis: "atak 7, obrona 4" },
+    { wejscie: "12\n0\n", oczekiwane: "Obrażenia: 24", opis: "atak 12, bez obrony" },
+  ]}
+>
+Obrażenia zadane goblinowi to atak bohatera razy 2 minus obrona goblina. Zamień `0` w linii z `obrazenia` na właściwy wzór.
+
+<Dlaczego>
+`atak * 2 - obrona` liczy się w dobrej kolejności bez nawiasów, bo mnożenie ma pierwszeństwo przed odejmowaniem. Dla ataku 10 i obrony 5: 10 · 2 = 20, potem 20 − 5 = 15.
+</Dlaczego>
+</Cwiczenie>
+
+### 9. Kołczany
+
+<Cwiczenie
+  plik="lekcja-2/cw-kolczany"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "47\n12\n", oczekiwane: ["Pełne kołczany: 3", "Luźne strzały: 11"], opis: "47 strzał, kołczan na 12" },
+    { wejscie: "24\n12\n", oczekiwane: ["Pełne kołczany: 2", "Luźne strzały: 0"], opis: "24 strzały, kołczan na 12" },
+    { wejscie: "5\n12\n", oczekiwane: ["Pełne kołczany: 0", "Luźne strzały: 5"], opis: "5 strzał, kołczan na 12" },
+  ]}
+  wymagania={{ zawiera: ["cin", "/", "%"] }}
+>
+Łucznik pakuje strzały do kołczanów. Program wczytuje liczbę strzał i pojemność jednego kołczanu, a potem wypisuje, ile kołczanów będzie pełnych i ile strzał zostanie luzem, np. dla 47 strzał i kołczanu na 12:
+
+```text
+Pełne kołczany: 3
+Luźne strzały: 11
+```
+
+<JakMyslec>
+To ten sam schemat co podział łupu: ile razy pojemność mieści się w liczbie strzał (`/`) i ile zostaje (`%`). Potrzebujesz dwóch zmiennych typu `int` i dwóch `cin`.
+</JakMyslec>
+
+<Dlaczego>
+`strzaly / pojemnosc` liczy pełne kołczany, bo dzielenie liczb całkowitych odrzuca resztę. `strzaly % pojemnosc` podaje właśnie tę resztę, czyli strzały, które nie wypełniły kolejnego kołczanu.
+</Dlaczego>
+</Cwiczenie>
+
+### 10. Kantor w karczmie
+
+<Cwiczenie
+  plik="lekcja-2/cw-wymiana"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1234\n", oczekiwane: ["Złote: 12", "Srebrne: 3", "Miedziane: 4"], opis: "1234 miedziaki" },
+    { wejscie: "99\n", oczekiwane: ["Złote: 0", "Srebrne: 9", "Miedziane: 9"], opis: "99 miedziaków" },
+    { wejscie: "500\n", oczekiwane: ["Złote: 5", "Srebrne: 0", "Miedziane: 0"], opis: "500 miedziaków" },
+    { wejscie: "7\n", oczekiwane: ["Złote: 0", "Srebrne: 0", "Miedziane: 7"], opis: "7 miedziaków" },
+  ]}
+  wymagania={{ zawiera: ["/", "%"] }}
+>
+Karczmarz wymienia miedziaki na większe monety. Jedna złota moneta to 100 miedziaków, a jedna srebrna to 10 miedziaków. Program ma wydać jak najwięcej złotych, potem srebrnych, a resztę w miedziakach, np. dla 1234 miedziaków:
+
+```text
+Złote: 12
+Srebrne: 3
+Miedziane: 4
+```
+
+<JakMyslec>
+Najpierw złote: ile pełnych setek jest w kwocie? Potem zajmij się tylko tym, co zostało po złotych (reszta z dzielenia przez 100). Z tej reszty policz srebrne (pełne dziesiątki) i miedziane (reszta z dzielenia przez 10).
+</JakMyslec>
+
+<Podpowiedz>
+```cpp
+int zlote = miedziaki / 100;
+int reszta = miedziaki % 100;
+```
+Teraz zrób to samo z `reszta` i liczbą 10.
+</Podpowiedz>
+
+<Dlaczego>
+Każdy krok odcina część, którą już wypłacono. `1234 / 100` to 12 złotych. Zostaje `1234 % 100`, czyli 34. Z tego `34 / 10` to 3 srebrne, a `34 % 10` to 4 miedziaki. Ten sam schemat zamienia sekundy na minuty i godziny albo klatki filmu na kod czasowy.
+</Dlaczego>
+</Cwiczenie>
+
+### 11. Oddech smoka
+
+<Cwiczenie
+  plik="lekcja-2/cw-temperatura"
+  typ="przerob"
+  poziom={2}
+  testy={[
+    { wejscie: "1000\n", oczekiwane: ["Fahrenheit: 1832", "Kelwiny: 1273.15"], opis: "1000 °C" },
+    { wejscie: "36.6\n", oczekiwane: ["Fahrenheit: 97.88", "Kelwiny: 309.75"], opis: "36,6 °C" },
+    { wejscie: "-40\n", oczekiwane: ["Fahrenheit: -40", "Kelwiny: 233.15"], opis: "−40 °C" },
+  ]}
+>
+Klasyczne zadanie: program pobiera temperaturę w stopniach Celsjusza i wyświetla ją w stopniach Fahrenheita i w kelwinach. W naszej grze to termometr do mierzenia oddechu smoka. Wzory:
+
+- stopnie Fahrenheita = stopnie Celsjusza · 9 / 5 + 32,
+- kelwiny = stopnie Celsjusza + 273,15.
+
+Temperatura może mieć ułamek. Wynik dla 1000 °C:
+
+```text
+Fahrenheit: 1832
+Kelwiny: 1273.15
+```
+
+<JakMyslec>
+Skoro temperatura może mieć ułamek, wszystkie trzy zmienne powinny być typu `double`. W kodzie ułamki zapisujemy z kropką: `273.15`. Uważaj na kolejność we wzorze: `9 / 5` na samych liczbach całkowitych daje 1, a nie 1,8.
+</JakMyslec>
+
+<Podpowiedz>
+Bezpiecznie jest zacząć od zmiennej: `celsjusz * 9 / 5 + 32`. `celsjusz` jest typu `double`, więc każde kolejne działanie też ma ułamek. Możesz też napisać `9.0 / 5`.
+</Podpowiedz>
+
+<Dlaczego>
+Działania liczą się od lewej: `celsjusz * 9` to już `double`, więc dzielenie przez 5 zachowuje ułamek. Gdyby wzór zaczynał się od `9 / 5 * celsjusz`, najpierw policzyłoby się dzielenie całkowite 9 / 5 = 1 i wynik byłby błędny. To typowa pułapka w tym zadaniu.
+</Dlaczego>
+</Cwiczenie>
+
+### 12. Wejście do lochu
+
+<Cwiczenie
+  plik="lekcja-2/cw-loch"
+  typ="uzupelnij"
+  poziom={2}
+  testy={[
+    { wejscie: "5\n1\n0\n", oczekiwane: "Wejście do lochu: 1", opis: "poziom 5, klucz, brak złota" },
+    { wejscie: "5\n0\n150\n", oczekiwane: "Wejście do lochu: 1", opis: "poziom 5, bez klucza, 150 złota" },
+    { wejscie: "4\n1\n500\n", oczekiwane: "Wejście do lochu: 0", opis: "poziom 4, klucz i złoto" },
+    { wejscie: "7\n0\n99\n", oczekiwane: "Wejście do lochu: 0", opis: "poziom 7, bez klucza, 99 złota" },
+    { wejscie: "10\n0\n100\n", oczekiwane: "Wejście do lochu: 1", opis: "poziom 10, bez klucza, 100 złota" },
+    { wejscie: "6\n1\n200\n", oczekiwane: "Wejście do lochu: 1", opis: "poziom 6, klucz i złoto" },
+  ]}
+  wymagania={{ zawiera: ["&&", "||"] }}
+>
+Strażnik wpuszcza do lochu bohatera, który ma co najmniej 5. poziom **i** do tego ma klucz **lub** da co najmniej 100 sztuk złota łapówki (może też mieć jedno i drugie). Zapisz ten warunek w zmiennej typu `bool` i wypisz go:
+
+```text
+Wejście do lochu: 1
+```
+
+<JakMyslec>
+Rozbij zdanie na części: „poziom co najmniej 5” to `poziom >= 5`. „Ma klucz lub co najmniej 100 złota” to `maKlucz || zloto >= 100`. Obie części muszą być spełnione naraz, więc łączy je `&&`.
+</JakMyslec>
+
+<Podpowiedz>
+`&&` ma wyższy priorytet niż `||`. Bez nawiasu C++ policzy najpierw `poziom >= 5 && maKlucz`, a dopiero potem dołączy `|| zloto >= 100`. Wtedy bohater z 1. poziomu wszedłby za łapówkę. Weź część z „lub” w nawias.
+</Podpowiedz>
+
+<Dlaczego>
+`poziom >= 5 && (maKlucz || zloto >= 100)`: nawias sprawia, że najpierw liczy się „klucz lub łapówka”, a dopiero potem wynik łączy się z warunkiem poziomu. Test z poziomem 4 sprawdza właśnie to: mimo klucza i złota strażnik nie wpuści.
+</Dlaczego>
+</Cwiczenie>
+
+### 13. Rozmiary typów
+
+<Cwiczenie
+  plik="lekcja-2/cw-rozmiary"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[
+    {
+      oczekiwane: "bool: 1\nchar: 1\nshort: 2\nint: 4\nfloat: 4\ndouble: 8",
+      tryb: "dokladnie",
+      opis: "cała tabelka",
+    },
+  ]}
+  wymagania={{ zawiera: ["sizeof"] }}
+>
+Dopisz do programu kolejne linie tak, żeby wypisał rozmiary sześciu typów, każdy w osobnej linii. Nie wpisuj liczb ręcznie: niech poda je `sizeof`.
+
+```text
+bool: 1
+char: 1
+short: 2
+int: 4
+float: 4
+double: 8
+```
+
+<Dlaczego>
+`sizeof(typ)` zwraca liczbę bajtów, którą typ zajmuje na danym komputerze. Program, który pyta o rozmiar, zamiast mieć go wpisany na sztywno, poda prawdziwe wartości także na innym systemie. Na przykład `sizeof(long)` dałoby 4 na Windowsie, a 8 na Linuksie.
+</Dlaczego>
+</Cwiczenie>
+
+### 14. Moc zaklęcia
+
+<Cwiczenie
+  plik="lekcja-2/cw-zaklecie"
+  typ="przerob"
+  poziom={1}
+  testy={[
+    { wejscie: "3 4 5\n", oczekiwane: "Moc zaklęcia: 60", opis: "3, 4 i 5" },
+    { wejscie: "10 1 1\n", oczekiwane: "Moc zaklęcia: 10", opis: "10, 1 i 1" },
+    { wejscie: "7 0 9\n", oczekiwane: "Moc zaklęcia: 0", opis: "bez poziomu maga" },
+  ]}
+  wymagania={{ zawiera: ["cin"] }}
+>
+W przykładach do wykładu jest zadanie: „pobierz od użytkownika trzy liczby, pomnóż je przez siebie i wyświetl wynik”. Zamień je na grę: moc zaklęcia to moc różdżki razy poziom maga razy liczba run. Program wczytuje trzy liczby całkowite (mogą być w jednej linii, oddzielone spacjami) i wypisuje:
+
+```text
+Moc zaklęcia: 60
+```
+
+<Dlaczego>
+`cin >> a >> b >> c;` wczytuje trzy liczby po kolei, niezależnie od tego, czy gracz oddzieli je spacjami, czy Enterem. To dokładnie to samo zadanie co w przykładach do wykładu, tylko z innymi nazwami zmiennych. Rozpoznasz je po treści: „pobierz trzy liczby i wyświetl ich iloczyn”.
+</Dlaczego>
+</Cwiczenie>
+
+Wszystko zaliczone? Czas na bossa: kartę postaci, która łączy całą lekcję w jednym programie.

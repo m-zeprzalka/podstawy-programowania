@@ -1,0 +1,142 @@
+---
+title: Od kodu do programu
+nav: Od kodu do programu
+description: Co się dzieje między wpisaniem kodu a uruchomieniem gry. Preprocesor, kompilator i linker oraz cztery rodzaje błędów, które możesz spotkać po drodze.
+czas: 12
+---
+
+<Cel>Wiedzieć, jak kod źródłowy zamienia się w działający program, i po komunikacie rozpoznać, na którym etapie powstał błąd.</Cel>
+
+<Pojecia
+  lista={[
+    ["kod źródłowy", "source code"],
+    ["preprocesor", "preprocessor"],
+    ["dyrektywa preprocesora", "preprocessor directive"],
+    ["kompilator", "compiler"],
+    ["kod maszynowy", "machine code"],
+    ["linker", "linker"],
+    ["plik wykonywalny", "executable"],
+    ["błąd kompilacji", "compile error"],
+    ["błąd wykonania", "runtime error"],
+    ["błąd logiczny", "logic error"],
+  ]}
+/>
+
+<Sciaga>
+
+| etap | co robi | co powstaje |
+|---|---|---|
+| kod źródłowy | tekst programu, który piszesz | plik `gra.cpp` |
+| preprocesor | wykonuje linie zaczynające się od `#`, np. wkleja treść `<iostream>` | zmodyfikowany kod źródłowy |
+| kompilator | sprawdza kod i tłumaczy go na rozkazy procesora | kod maszynowy, plik `gra.o` albo `gra.obj` |
+| linker | dokleja kod bibliotek (np. ten, który obsługuje `cout`) | plik wykonywalny `gra.exe` |
+| uruchomienie | system wykonuje program | wynik na ekranie |
+
+</Sciaga>
+
+## Procesor nie zna C++
+
+Procesor wykonuje tylko **kod maszynowy**: ciągi liczb, z których każda oznacza prosty rozkaz, np. „dodaj”, „skopiuj”, „skocz w inne miejsce”. Kod w C++ jest pisany dla ludzi. Zanim gra ruszy, kod źródłowy przechodzi przez trzy narzędzia: preprocesor, kompilator i linker. Na wykładzie cała ta droga nazywa się **cyklem rozwoju programu**.
+
+Przepuść przez nie mały program i zobacz, co powstaje na każdym etapie. Potem wprowadź do niego błąd i sprawdź, który etap go zatrzyma.
+
+<CyklKompilacji />
+
+### Preprocesor
+
+Linie zaczynające się od `#` to **dyrektywy preprocesora**, czyli polecenia dla niego, a nie dla kompilatora. Najczęstsza to `#include <iostream>`. Preprocesor znajduje plik `iostream` i wkleja całą jego treść w miejsce tej linii. To tysiące linii z opisem `cout`, `cin` i innych narzędzi. Nie widzisz ich, ale kompilator dostaje je razem z twoim kodem.
+
+### Kompilator
+
+Kompilator czyta kod linia po linii i sprawdza, czy jest zgodny z regułami języka: czy są średniki, czy nawiasy tworzą pary, czy każda nazwa jest znana. Jeśli wszystko się zgadza, tłumaczy kod na kod maszynowy. Jeśli nie, przerywa pracę i wypisuje **błąd kompilacji** z numerem linii. Pliku z programem wtedy nie ma, więc nie ma czego uruchomić.
+
+### Linker
+
+Twój program korzysta z cudzego kodu. Ktoś musiał napisać to, co robi `cout`: zamienia liczby na znaki i wysyła je na ekran. Ten kod leży w **bibliotece standardowej**. **Linker** łączy twój kod maszynowy z kodem bibliotek i tworzy jeden **plik wykonywalny**, na Windowsie z rozszerzeniem `.exe`.
+
+### Uruchomienie
+
+Dopiero teraz program działa. Nadal może się okazać, że działa źle. Kompilator sprawdza zapis, a nie sens.
+
+<Wskazowka tytul="Po każdej zmianie kompilujemy od nowa">
+Plik wykonywalny to zdjęcie kodu z chwili kompilacji. Gdy zmienisz choćby jeden znak w kodzie, trzeba skompilować go jeszcze raz. W naszym edytorze robi to przycisk „Uruchom”: za każdym razem kompiluje i uruchamia.
+</Wskazowka>
+
+## Cztery rodzaje błędów
+
+| rodzaj | kiedy wychodzi | przykład z gry | kto go zauważy |
+|---|---|---|---|
+| **błąd kompilacji** | podczas kompilacji | brak średnika, literówka `Cout` zamiast `cout` | kompilator, z numerem linii |
+| **błąd linkera** | podczas łączenia | wywołanie funkcji, która nie ma treści (wrócimy do tego przy funkcjach) | linker |
+| **błąd wykonania** | w trakcie działania | dzielenie łupu przez 0 graczy | program przerywa działanie |
+| **błąd logiczny** | w trakcie działania, po cichu | `zycie = zycie + obrazenia;` i bohater leczy się od ciosów | tylko ty, gdy porównasz wynik z oczekiwanym |
+
+Najbardziej podstępny jest **błąd logiczny**. Kompilator go nie widzi, bo kod jest poprawny, tylko robi coś innego, niż chcesz. Dlatego ćwiczenia w tym kursie mają **testy**. Program dostaje przygotowane dane, a jego wynik jest porównywany z oczekiwanym.
+
+<Program plik="lekcja-2/zepsuj-mnie" />
+
+<NaZajeciach tytul="Zepsuj na trzy sposoby" czas="5 min">
+Uruchom program powyżej. Potem zepsuj go na trzy sposoby, za każdym razem naprawiając poprzedni błąd, i zapisz, który etap zgłosił problem:
+
+1. w pierwszej linii zmień `iostream` na `iostrem`,
+2. usuń średnik po `int obrazenia = 30`,
+3. zamień `zycie - obrazenia` na `zycie + obrazenia`.
+
+Pierwszy błąd zatrzyma preprocesor, drugi kompilator. Trzeci przejdzie przez wszystkie etapy, a program wypisze „Zostało życia: 130”. To błąd logiczny.
+</NaZajeciach>
+
+## Skąd się wziął C++
+
+- **Na początku lat 70.** Dennis Ritchie w Bell Labs stworzył język **C**, rozwijając język B Kena Thompsona (który z kolei wywodził się z BCPL). W C przepisano system UNIX, który wcześniej był napisany w asemblerze.
+- **Od 1979 roku** Bjarne Stroustrup rozbudowywał C o klasy. Najpierw język nazywał się „C z klasami”, a w 1983 roku dostał nazwę **C++**. `++` to w C operator „zwiększ o jeden”, więc nazwa znaczy żartobliwie „C, tylko o krok dalej”.
+- **1998:** pierwszy międzynarodowy standard ISO, C++98. Potem przyszły kolejne: C++11, C++14, C++17, C++20 i C++23. W tym kursie używamy **C++17**.<Zrodlo n={[15, 16]} />
+
+C++ zachował większość języka C, więc wiele programów z lekcji 1 skompiluje się także jako C++. Nie wszystkie, bo to dwa osobne języki.
+
+## Kompilator w tym kursie
+
+W edytorach tej lekcji działają kompilator **Clang** i linker **LLD**, przerobione tak, żeby działały w przeglądarce.<Zrodlo n={23} /> Etapy są dokładnie te same. Różnica jest jedna: zamiast pliku `.exe` dla Windowsa powstaje plik `.wasm`, który uruchamia przeglądarka.
+
+Na wykładzie programy powstają w Dev-C++, który korzysta z kompilatora GCC. Clang i GCC opisują błędy trochę innymi słowami, ale reguły języka są wspólne. Program zgodny ze standardem C++ skompiluje się w obu.
+
+<NaWykladzie slajd="W01, slajdy 15–17" pojecie="Cykl rozwoju programu w C++">
+Schemat z wykładu ma te same etapy: kod źródłowy (`*.c`, `*.cpp`) → Preprocesor → Zmodyfikowany kod źródłowy → Kompilator → Kod maszynowy (`*.obj`, `*.o`) → Linker razem z kodem bibliotek → Plik wykonywalny (`*.exe`) → Uruchom → Wynik.
+
+Ze schematu wychodzą dwie strzałki z powrotem do kodu źródłowego: „jeśli były błędy kompilacji” oraz „jeżeli były błędy przy uruchomieniu lub pojawiły się nieprawidłowe wyniki”. Pierwsza to błędy kompilacji. Druga to błędy wykonania i błędy logiczne z tabeli wyżej.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co preprocesor robi z linią #include <iostream>?"
+    odpowiedzi={[
+      "Tłumaczy ją na kod maszynowy",
+      "Wkleja w jej miejsce treść pliku iostream",
+      "Uruchamia program",
+      "Usuwa ją, bo to komentarz",
+    ]}
+    poprawna={1}
+    wyjasnienie="Linie zaczynające się od # to dyrektywy preprocesora. #include wkleja w swoje miejsce treść wskazanego pliku."
+  />
+  <Pytanie
+    pytanie="Program się kompiluje i działa, ale po ciosie goblina bohater ma więcej życia niż przed nim. Jaki to błąd?"
+    odpowiedzi={["Błąd kompilacji", "Błąd linkera", "Błąd logiczny"]}
+    poprawna={2}
+    wyjasnienie="Kod jest poprawny, więc kompilator i linker nic nie zgłoszą. Program po prostu liczy co innego, niż chcemy. To błąd logiczny."
+  />
+  <Pytanie
+    pytanie="Który etap dołącza do programu kod biblioteki, np. ten, który obsługuje cout?"
+    odpowiedzi={["Preprocesor", "Kompilator", "Linker"]}
+    poprawna={2}
+    wyjasnienie="Linker łączy twój kod maszynowy z kodem bibliotek i tworzy plik wykonywalny."
+  />
+  <Pytanie
+    pytanie="Kompilator zgłosił błąd. Co jest prawdą?"
+    odpowiedzi={[
+      "Plik wykonywalny powstał, ale ma błąd",
+      "Pliku wykonywalnego nie ma, trzeba poprawić kod i skompilować go jeszcze raz",
+      "Program uruchomi się, tylko wolniej",
+    ]}
+    poprawna={1}
+    wyjasnienie="Przy błędzie kompilacji kompilator przerywa pracę. Programu do uruchomienia nie ma."
+  />
+</Quiz>

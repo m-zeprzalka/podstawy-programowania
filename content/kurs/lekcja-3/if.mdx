@@ -1,0 +1,171 @@
+---
+title: Instrukcja if
+nav: if
+description: Pułapka w korytarzu lochu. Program wykonuje blok instrukcji tylko wtedy, gdy warunek jest prawdziwy, a w przeciwnym razie go pomija.
+czas: 12
+---
+
+<Cel>Sprawić, żeby fragment programu wykonywał się tylko wtedy, gdy warunek jest spełniony.</Cel>
+
+<Pojecia
+  lista={[
+    ["instrukcja warunkowa", "conditional statement"],
+    ["warunek", "condition"],
+    ["blok instrukcji", "block"],
+    ["schemat blokowy", "flowchart"],
+    ["gałąź", "branch"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `if (warunek) { … }` | jeśli warunek jest prawdziwy, wykonaj blok w klamrach |
+| warunek fałszywy | blok jest pomijany, program idzie dalej |
+| `if (zycie <= 0)` | warunek to porównanie z lekcji 2 |
+| `if (maKlucz)` | warunek to zmienna typu `bool` |
+| `if (mana)` | liczba też może być warunkiem: 0 to fałsz, reszta to prawda |
+| `{ }` | otaczają blok. Bez nich `if` obejmuje tylko jedną instrukcję |
+
+</Sciaga>
+
+## Program wybiera drogę
+
+Wszystkie programy z lekcji 2 wykonywały się zawsze tak samo: linia po linii, od góry do dołu. **Instrukcja warunkowa `if`** pozwala ten porządek zmienić. Mówi: „wykonaj ten blok **tylko wtedy**, gdy warunek jest prawdziwy”. Gdy warunek jest fałszywy, program przeskakuje cały blok i idzie dalej.
+
+```cpp
+if (warunek)
+{
+    // blok instrukcji, który wykona się,
+    // gdy warunek jest prawdziwy
+}
+```
+
+- **`if`** to po angielsku „jeśli”,
+- **warunek** stoi w nawiasach okrągłych. To dowolne wyrażenie, które daje prawdę albo fałsz,
+- **blok instrukcji** stoi w klamrach. Może mieć jedną albo wiele instrukcji.
+
+Po nawiasie z warunkiem **nie ma średnika**. Średnik zakończyłby `if` od razu i blok wykonywałby się zawsze. To jeden z najczęstszych błędów, wrócimy do niego na końcu lekcji.
+
+## Schemat blokowy
+
+Na wykładzie każdą instrukcję warunkową pokazuje **schemat blokowy**: rysunek drogi programu. Romb to warunek, z którego wychodzą dwie strzałki: **T** (tak, warunek prawdziwy) i **N** (nie). Prostokąt to blok instrukcji.
+
+Bohater idzie korytarzem z pułapką. Uniknie jej tylko wtedy, gdy ma zręczność co najmniej 7. Ustaw zręczność i zobacz, którą drogą pójdzie program:
+
+<SchematBlokowy program="if" />
+
+Przy zręczności 7 i więcej program wchodzi do bloku i wypisuje „Unikasz pułapki!”. Przy mniejszej przeskakuje blok. Linia „Idziesz dalej.” stoi poza `if`, więc wykonuje się zawsze. Ten sam program do uruchomienia:
+
+<Program plik="lekcja-3/pulapka" />
+
+## Co może być warunkiem
+
+Warunek to każde wyrażenie, które da się potraktować jako prawdę albo fałsz:
+
+| warunek | prawdziwy, gdy… |
+|---|---|
+| `zycie <= 0` | życie spadło do zera lub niżej |
+| `zloto >= cena && poziom >= 3` | oba porównania są prawdziwe |
+| `maKlucz` | zmienna `bool` ma wartość `true` |
+| `!maKlucz` | zmienna `bool` ma wartość `false` |
+| `mana` | liczba jest różna od zera |
+
+Ostatni wiersz wymaga wyjaśnienia. W C++ liczba też może być warunkiem: **0 oznacza fałsz, a każda inna liczba prawdę**. `if (mana)` znaczy więc to samo co `if (mana != 0)`. To skrót, który spotkasz w cudzym kodzie, ale wersja z `!= 0` jest czytelniejsza.
+
+## Klamry i wcięcia
+
+Gdy blok ma tylko jedną instrukcję, klamry można pominąć:
+
+```cpp
+if (zycie <= 0)
+    cout << "Koniec gry." << endl;
+```
+
+Tak zapisane są przykłady na wykładzie i to poprawny kod. Trzeba tylko pamiętać, że bez klamer `if` obejmuje **tylko jedną, najbliższą instrukcję**. Gdy dopiszesz drugą linię z takim samym wcięciem, nie będzie ona częścią `if`, choć na to wygląda. Dlatego w tym kursie radzimy pisać klamry zawsze, nawet przy jednej instrukcji. Wyjątkiem jest kilka krótkich przykładów, np. podium trzech graczy, w których każda gałąź to jedna linia, a kod musi zmieścić się obok schematu blokowego.
+
+Wcięcia (spacje na początku linii) kompilator ignoruje. Są dla ludzi: pokazują, co jest w środku bloku. Kod bez wcięć działa tak samo, ale czyta się go dużo trudniej.
+
+<Przewidz
+  plik="lekcja-3/przewidz-dwa-if"
+  wynik={"Kupujesz miksturę.\nZostało złota: 10"}
+  poziom={2}
+>
+Bohater ma 40 sztuk złota, a mikstura kosztuje 30. Program dwa razy sprawdza, czy stać go na miksturę. Co wypisze?
+
+<Dlaczego>
+Pierwszy `if`: 40 ≥ 30, więc bohater kupuje miksturę i złota zostaje 10. Drugi `if` sprawdza warunek **od nowa**, już dla nowej wartości: 10 ≥ 30 to fałsz, więc blok jest pomijany. Dwa osobne `if` są od siebie niezależne. Każdy sprawdza swój warunek w chwili, gdy program do niego dojdzie.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W02, slajdy 2–4" pojecie="Instrukcja If">
+Na wykładzie: instrukcja `if` „pozwala na wybranie alternatywnych dróg wykonania programu”. Składnia to `if (warunek)`, a pod nim „blok instrukcji, który się wykonuje, gdy warunek jest prawdziwy”. Schemat blokowy ma romb „warunek” z gałęziami T i N oraz prostokąt „Blok kodu”.
+
+Przykład z wykładu (`main1.cpp`) wczytuje liczbę i tylko dla liczby dodatniej wypisuje „Your number … is positive”. To ten sam schemat co nasza pułapka: blok wykonuje się albo jest pomijany.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-3/mikstura"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "20\n", oczekiwane: ["Pijesz miksturę!", "Życie: 70"], opis: "20 punktów życia" },
+    { wejscie: "29\n", oczekiwane: ["Pijesz miksturę!", "Życie: 79"], opis: "29 punktów życia" },
+    { wejscie: "30\n", oczekiwane: "Życie: 30", nieOczekiwane: ["Pijesz"], opis: "30 punktów życia" },
+    { wejscie: "85\n", oczekiwane: "Życie: 85", nieOczekiwane: ["Pijesz"], opis: "85 punktów życia" },
+  ]}
+  wymagania={{ zawiera: ["if"] }}
+>
+Bohater sam pije miksturę, gdy ma mniej niż 30 punktów życia. Wtedy program wypisuje „Pijesz miksturę!” i dodaje 50 punktów. Przy 30 punktach i więcej mikstura zostaje w plecaku. Na końcu program zawsze wypisuje stan życia. Dla 20 punktów:
+
+```text
+Pijesz miksturę!
+Życie: 70
+```
+
+Dla 85 punktów tylko:
+
+```text
+Życie: 85
+```
+
+<Podpowiedz>
+W bloku `if` są dwie instrukcje: `cout` z komunikatem i `zycie += 50;`. Weź je obie w klamry. Linia z „Życie:” jest już w kodzie, poza `if`.
+</Podpowiedz>
+
+<Dlaczego>
+„Mniej niż 30” to `zycie < 30`. Przy dokładnie 30 warunek jest fałszywy i mikstura zostaje w plecaku. Sprawdza to trzeci test. Obie instrukcje w klamrach wykonują się razem albo wcale. Gdyby nie było klamer, `zycie += 50;` wykonywałoby się zawsze, także przy 85 punktach.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co zrobi program, gdy warunek w if jest fałszywy?"
+    odpowiedzi={[
+      "Zakończy działanie",
+      "Pominie blok w klamrach i wykona dalszy kod",
+      "Zgłosi błąd",
+    ]}
+    poprawna={1}
+    wyjasnienie="Fałszywy warunek oznacza, że blok jest pomijany. Program idzie dalej, do instrukcji za klamrą."
+  />
+  <Pytanie
+    pytanie="Kiedy wykona się blok w if (mana) { … }?"
+    odpowiedzi={["Gdy mana jest równa 0", "Gdy mana jest różna od 0", "Zawsze"]}
+    poprawna={1}
+    wyjasnienie="Liczba w warunku: 0 to fałsz, każda inna liczba to prawda. if (mana) znaczy to samo co if (mana != 0)."
+  />
+  <Pytanie
+    pytanie="Ile instrukcji obejmuje if bez klamer?"
+    odpowiedzi={["Jedną, najbliższą", "Wszystkie z takim samym wcięciem", "Wszystkie do końca programu"]}
+    poprawna={0}
+    wyjasnienie="Bez klamer if obejmuje tylko jedną instrukcję. Wcięcia nie mają dla kompilatora znaczenia."
+  />
+  <Pytanie
+    pytanie="Co oznacza strzałka N w schemacie blokowym?"
+    odpowiedzi={["Następny krok", "Nie: warunek jest fałszywy", "Nowa zmienna"]}
+    poprawna={1}
+    wyjasnienie="Z rombu z warunkiem wychodzą dwie strzałki: T (tak, prawda) i N (nie, fałsz)."
+  />
+</Quiz>

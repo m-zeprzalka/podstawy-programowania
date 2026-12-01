@@ -37,6 +37,13 @@
   --color-amber-ink: var(--amber-ink);
   --color-amber-soft: var(--amber-soft);
 
+  /* Konsola programów C++: ciemna w obu motywach, jak okno terminala. */
+  --color-konsola: var(--konsola);
+  --color-konsola-tekst: var(--konsola-tekst);
+  --color-konsola-wejscie: var(--konsola-wejscie);
+  --color-konsola-blad: var(--konsola-blad);
+  --color-konsola-info: var(--konsola-info);
+
   /* Kategorie bloków Scratcha (oficjalne kolory Scratch 3.0). */
   --color-scratch-ruch: #4c97ff;
   --color-scratch-wyglad: #9966ff;
@@ -155,6 +162,12 @@
 
   --grid-line: oklch(0.2 0.006 160 / 5%);
   --header-height: 3.5rem;
+
+  --konsola: oklch(0.21 0.008 160);
+  --konsola-tekst: oklch(0.94 0.006 150);
+  --konsola-wejscie: oklch(0.84 0.19 148);
+  --konsola-blad: oklch(0.74 0.16 27);
+  --konsola-info: oklch(0.7 0.012 150);
 }
 
 .dark {
@@ -199,6 +212,8 @@
   --sidebar-accent-foreground: oklch(0.9 0.11 150);
   --sidebar-border: oklch(1 0 0 / 9%);
   --sidebar-ring: oklch(0.84 0.19 148);
+
+  --konsola: oklch(0.12 0.006 160);
 
   --grid-line: oklch(1 0 0 / 4.5%);
 }

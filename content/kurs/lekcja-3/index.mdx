@@ -1,0 +1,71 @@
+---
+title: Instrukcje warunkowe
+numer: 3
+description: "Program wybiera drogę. if, else, else if, zagnieżdżone warunki, switch i operator ?: na przykładach z gry, ze schematami blokowymi krok po kroku i listą najczęstszych błędów."
+zrodla:
+  - tytul: "Kod z wykładu W02 (repozytorium WSB_PodstawyProgramowania)"
+    url: "https://github.com/galursa/WSB_PodstawyProgramowania/tree/main/Wyk%C5%82ady/02_instrukcjeWarunkowe"
+  - tytul: "cppreference: if statement"
+    url: "https://en.cppreference.com/w/cpp/language/if"
+  - tytul: "cppreference: switch statement"
+    url: "https://en.cppreference.com/w/cpp/language/switch"
+  - tytul: "cppreference: Conditional operator"
+    url: "https://en.cppreference.com/w/cpp/language/operator_other"
+  - tytul: "cppreference: C++ Operator Precedence"
+    url: "https://en.cppreference.com/w/cpp/language/operator_precedence"
+  - tytul: "cppreference: Logical operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_logical"
+  - tytul: "cppreference: Comparison operators"
+    url: "https://en.cppreference.com/w/cpp/language/operator_comparison"
+  - tytul: "cppreference: std::fabs"
+    url: "https://en.cppreference.com/w/cpp/numeric/math/fabs"
+  - tytul: "The Floating-Point Guide: Comparison"
+    url: "https://floating-point-gui.de/errors/comparison/"
+  - tytul: "GCC: Warning Options"
+    url: "https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html"
+  - tytul: "Clang: Diagnostics Reference"
+    url: "https://clang.llvm.org/docs/DiagnosticsReference.html"
+  - tytul: "Flowchart – Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Flowchart"
+  - tytul: "Dangling else – Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Dangling_else"
+  - tytul: "Learn C++: Introduction to if statements"
+    url: "https://www.learncpp.com/cpp-tutorial/introduction-to-if-statements/"
+  - tytul: "Learn C++: Switch statement basics"
+    url: "https://www.learncpp.com/cpp-tutorial/switch-statement-basics/"
+  - tytul: "Learn C++: Switch fallthrough and scoping"
+    url: "https://www.learncpp.com/cpp-tutorial/switch-fallthrough-and-scoping/"
+  - tytul: "Learn C++: Relational operators and floating point comparisons"
+    url: "https://www.learncpp.com/cpp-tutorial/relational-operators-and-floating-point-comparisons/"
+  - tytul: "Learn C++: Operator precedence and associativity"
+    url: "https://www.learncpp.com/cpp-tutorial/operator-precedence-and-associativity/"
+  - tytul: "Interval (mathematics) – Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Interval_(mathematics)"
+  - tytul: "De Morgan's laws – Wikipedia"
+    url: "https://en.wikipedia.org/wiki/De_Morgan%27s_laws"
+---
+
+## W skrócie
+
+Do tej pory programy wykonywały się zawsze tak samo, od góry do dołu. Gra tak nie działa: pułapka rani tylko nieuważnych, drzwi otwierają się tylko przed bohaterem z kluczem, a menu walki reaguje na wybór gracza. Ta lekcja uczy programy **podejmować decyzje**. Idzie za drugim wykładem (W02, „Instrukcje warunkowe”).
+
+- **Schematy blokowe** są tu interaktywne. Ustawiasz wartości zmiennych i patrzysz, którą drogą pójdzie program, a obok podświetla się odpowiednia linia kodu.
+- **Najważniejsza umiejętność tej lekcji to testowanie wszystkich przypadków.** Program z warunkami może działać dla trzech par danych i psuć się dla czwartej. W module o zagnieżdżonych `if` zobaczysz, jak sprawdzić każde ułożenie.
+- **Na koniec:** zestaw ćwiczeń z testami i boss „Strażnik mostu”, czyli jedna runda przygodówki z kilkoma zakończeniami.
+
+## Mapa lekcji
+
+| moduł | o czym | wykład |
+|---|---|---|
+| if | wykonaj blok albo go pomiń | W02, slajdy 2–4 |
+| if-else | jedna z dwóch dróg | W02, slajdy 5–7 |
+| else if | jedna z wielu dróg | W02, slajdy 8–10 |
+| Zagnieżdżone if | podium trzech graczy | W02, slajdy 11–12 i 15 |
+| Warunki złożone | przedziały, `&&` i `\|\|` na osi liczbowej | W02, slajd 18 i notatka o przedziałach |
+| switch | menu walki, `case`, `break`, `default` | W02, slajdy 19–22 |
+| Operator ?: | trafiony albo pudło w jednej linii | W02, slajdy 23–25 |
+| Priorytet operatorów | kolejność działań i łączność | W02, slajdy 26–27 |
+| Najczęstsze błędy | średnik po `if`, `=` zamiast `==` i inne | W02, slajdy 13–17 |
+| Ćwiczenia, Boss | zestaw końcowy i strażnik mostu | cały W02 |
+
+Przyda się lekcja 2, zwłaszcza moduł „Porównania i logika”: każdy warunek w `if` to właśnie takie wyrażenie z prawdą albo fałszem.

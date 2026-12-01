@@ -40,3 +40,6 @@ next-env.d.ts
 
 # fumadocs-mdx (generowane)
 .source
+
+# Materiały prowadzącej i plan kursu C++ (repo jest publiczne, nie publikujemy cudzych materiałów)
+/docs/

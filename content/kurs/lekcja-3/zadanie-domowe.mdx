@@ -1,0 +1,93 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Trzy programy z automatycznym sprawdzaniem. Rzadkość łupu, kalkulator alchemika na switch i zejście do podziemi z zagnieżdżonymi warunkami.
+czas: 45
+---
+
+<Cel>Samodzielnie napisać trzy programy z łańcuchem `else if`, instrukcją `switch` i zagnieżdżonymi warunkami.</Cel>
+
+Każde zadanie ma testy. Zanim klikniesz „Sprawdź”, uruchom program samodzielnie dla wartości na granicach warunków.
+
+## 1. Rzadkość łupu
+
+<Cwiczenie
+  plik="lekcja-3/dom-ocena-lupu"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "50\n", oczekiwane: "Zwykły", nieOczekiwane: ["Rzadki"], opis: "50 złota" },
+    { wejscie: "100\n", oczekiwane: "Rzadki", nieOczekiwane: ["Zwykły", "Epicki"], opis: "100 złota" },
+    { wejscie: "299\n", oczekiwane: "Rzadki", nieOczekiwane: ["Epicki"], opis: "299 złota" },
+    { wejscie: "300\n", oczekiwane: "Epicki", nieOczekiwane: ["Rzadki"], opis: "300 złota" },
+    { wejscie: "1000\n", oczekiwane: "Legendarny", nieOczekiwane: ["Epicki"], opis: "1000 złota" },
+    { wejscie: "-5\n", oczekiwane: "Błędna wartość.", nieOczekiwane: ["Zwykły"], opis: "−5 złota" },
+  ]}
+  wymagania={{ zawiera: ["else if"] }}
+>
+Gra ocenia znaleziony przedmiot po jego wartości w złocie: poniżej 100 to „Zwykły”, od 100 „Rzadki”, od 300 „Epicki”, a od 1000 „Legendarny”. Wartość ujemna to „Błędna wartość.”. Program wczytuje wartość i wypisuje jedno słowo (albo komunikat o błędzie).
+
+<Podpowiedz>
+Najpierw odrzuć wartość ujemną. Potem ułóż progi od najwyższego: 1000, 300, 100. To, co zostanie, jest zwykłe.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Kalkulator alchemika
+
+<Cwiczenie
+  plik="lekcja-3/dom-kalkulator"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "6 * 7\n", oczekiwane: "Wynik: 42", opis: "6 * 7" },
+    { wejscie: "7 / 2\n", oczekiwane: "Wynik: 3.5", opis: "7 / 2" },
+    { wejscie: "10 - 12\n", oczekiwane: "Wynik: -2", opis: "10 - 12" },
+    { wejscie: "1.5 + 2.25\n", oczekiwane: "Wynik: 3.75", opis: "1.5 + 2.25" },
+    { wejscie: "5 / 0\n", oczekiwane: "Nie dziel przez zero!", nieOczekiwane: ["Wynik"], opis: "5 / 0" },
+    { wejscie: "3 % 2\n", oczekiwane: "Nieznane działanie.", nieOczekiwane: ["Wynik"], opis: "3 % 2" },
+  ]}
+  wymagania={{ zawiera: ["switch", "case", "default"] }}
+>
+Alchemik liczy proporcje składników. Program wczytuje działanie w jednej linii, np. `6 * 7`: liczbę, znak działania i drugą liczbę. Liczby mogą mieć ułamek. Program wypisuje „Wynik: …” dla `+`, `-`, `*` i `/`. Przy dzieleniu przez zero wypisuje „Nie dziel przez zero!”, a dla innego znaku „Nieznane działanie.”.
+
+<Podpowiedz>
+Znak działania jest typu `char`, więc pasuje do `switch`. Etykiety zapisz w apostrofach: `case '+':`. W `case '/':` potrzebny jest jeszcze `if`, który sprawdzi dzielnik.
+</Podpowiedz>
+</Cwiczenie>
+
+## 3. Zejście do podziemi
+
+<Cwiczenie
+  plik="lekcja-3/dom-podziemia"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    { wejscie: "0 0\n", oczekiwane: "Jesteś na powierzchni.", opis: "piętro 0" },
+    { wejscie: "-2 1\n", oczekiwane: "Widzisz drogę w ciemności.", opis: "piętro −2 z pochodnią" },
+    { wejscie: "-1 0\n", oczekiwane: "Jest ciemno, ale przez kraty wpada trochę światła.", opis: "piętro −1 bez pochodni" },
+    { wejscie: "-3 0\n", oczekiwane: "Jest zupełnie ciemno. Wracasz na górę.", opis: "piętro −3 bez pochodni" },
+    { wejscie: "-5 1\n", oczekiwane: "Nie ma takiego piętra.", nieOczekiwane: ["Widzisz"], opis: "piętro −5" },
+    { wejscie: "1 0\n", oczekiwane: "Nie ma takiego piętra.", nieOczekiwane: ["powierzchni"], opis: "piętro 1" },
+  ]}
+  wymagania={{ zawiera: ["if", "else"] }}
+>
+Podziemia zamku mają trzy piętra: −1, −2 i −3. Program wczytuje numer piętra i to, czy bohater ma pochodnię (`1` albo `0`). Zasady:
+
+- piętro spoza zakresu od −3 do 0: „Nie ma takiego piętra.”,
+- piętro 0: „Jesteś na powierzchni.”,
+- pod ziemią z pochodnią: „Widzisz drogę w ciemności.”,
+- pod ziemią bez pochodni, na piętrze −1: „Jest ciemno, ale przez kraty wpada trochę światła.”,
+- pod ziemią bez pochodni, głębiej: „Jest zupełnie ciemno. Wracasz na górę.”.
+
+<JakMyslec>
+Najpierw rozstrzygnij, gdzie jest bohater: poza zakresem, na powierzchni czy pod ziemią. Pochodnia ma znaczenie tylko pod ziemią, więc pytanie o nią to zagnieżdżony `if` w gałęzi „pod ziemią”.
+</JakMyslec>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod każdego programu przyciskiem kopiowania nad edytorem i zapisz w osobnych plikach `.cpp`.
+
+<DlaProwadzacego tytul="Ocenianie">
+Wszystkie trzy zadania sprawdzają testy, także pod kątem komunikatów, które nie powinny się pojawić. Przy ocenie warto zajrzeć do kodu: czy warunki są ułożone w sensownej kolejności, czy w zadaniu 3 pytanie o pochodnię jest zagnieżdżone, a nie powtórzone w każdej gałęzi, i czy zmienne mają czytelne nazwy.
+</DlaProwadzacego>

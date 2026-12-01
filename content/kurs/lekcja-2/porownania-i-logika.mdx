@@ -1,0 +1,137 @@
+---
+title: Porównania i logika
+nav: Porównania i logika
+description: Czy bohater wejdzie do lochu? Operatory porównania, które dają prawdę albo fałsz, i operatory logiczne „i”, „lub”, „nie”.
+czas: 14
+---
+
+<Cel>Zadawać programowi pytania typu tak/nie i łączyć je operatorami `&&`, `||` i `!`.</Cel>
+
+<Pojecia
+  lista={[
+    ["operator relacyjny (porównania)", "relational operator"],
+    ["operator logiczny", "logical operator"],
+    ["koniunkcja, „i”", "AND"],
+    ["alternatywa, „lub”", "OR"],
+    ["zaprzeczenie, „nie”", "NOT"],
+    ["wyrażenie logiczne", "Boolean expression"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | znaczenie | przykład |
+|---|---|---|
+| `==` | równe | `zycie == 0` |
+| `!=` | różne | `zycie != 100` |
+| `<`, `<=` | mniejsze, mniejsze lub równe | `zloto < cena` |
+| `>`, `>=` | większe, większe lub równe | `poziom >= 5` |
+| `&&` | i: oba warunki muszą być prawdziwe | `poziom >= 5 && maKlucz` |
+| `\|\|` | lub: wystarczy jeden prawdziwy (albo oba) | `maKlucz \|\| maWytrych` |
+| `!` | nie: odwraca prawdę i fałsz | `!zyje` |
+| `cout << (a > b);` | wynik porównania wypisuj w nawiasie | wypisze `1` albo `0` |
+
+</Sciaga>
+
+## Porównanie daje prawdę albo fałsz
+
+Wynikiem porównania nie jest liczba, tylko odpowiedź na pytanie: **prawda** (`true`) albo **fałsz** (`false`). To wartość typu `bool`, więc można ją zapisać w zmiennej:
+
+```cpp
+bool stacMnie = zloto >= cena;   // true, gdy złota wystarczy
+```
+
+| operator | czytamy | przykład z gry |
+|---|---|---|
+| `==` | jest równe | `zycie == 0`: bohater poległ |
+| `!=` | nie jest równe | `wybor != 4`: gracz nie wybrał ucieczki |
+| `<` | jest mniejsze | `zloto < 50`: za mało na miksturę |
+| `<=` | jest mniejsze lub równe | `waga <= udzwig`: plecak nie jest za ciężki |
+| `>` | jest większe | `atak > obrona`: cios przebija pancerz |
+| `>=` | jest większe lub równe | `poziom >= 5`: wolno wejść do lochu |
+
+<Uwaga tytul="= i == to dwa różne operatory">
+Jeden znak `=` **wpisuje** wartość do zmiennej. Dwa znaki `==` **pytają**, czy wartości są równe. Pomyłka `zycie = 0` zamiast `zycie == 0` zwykle nie zatrzyma kompilatora (najwyżej pojawi się ostrzeżenie), za to zabije bohatera. W lekcji o warunkach wrócimy do tego błędu.
+</Uwaga>
+
+## I, lub, nie
+
+Pojedyncze pytania łączymy operatorami logicznymi:
+
+- **`&&` (i)**: całość jest prawdziwa tylko wtedy, gdy **oba** warunki są prawdziwe. Do lochu wejdzie bohater, który ma co najmniej 5. poziom **i** klucz,
+- **`||` (lub)**: wystarczy, że **co najmniej jeden** warunek jest prawdziwy. Drzwi otworzy klucz **lub** wytrych. Gdy bohater ma oba, drzwi też się otworzą,
+- **`!` (nie)**: odwraca wartość. `!zyje` jest prawdziwe, gdy bohater nie żyje.
+
+Przełączaj A i B i obserwuj, kiedy drzwi się otwierają:
+
+<TabelaPrawdy />
+
+| A | B | `A && B` | `A \|\| B` | `!A` |
+|---|---|---|---|---|
+| fałsz | fałsz | fałsz | fałsz | prawda |
+| fałsz | prawda | fałsz | prawda | prawda |
+| prawda | fałsz | fałsz | prawda | fałsz |
+| prawda | prawda | **prawda** | **prawda** | fałsz |
+
+Zwróć uwagę na ostatni wiersz. W mowie potocznej „lub” często znaczy „jedno albo drugie, ale nie oba”. W programowaniu `||` jest prawdziwe także wtedy, gdy oba warunki są prawdziwe.
+
+<Program plik="lekcja-2/wejscie-do-lochu" />
+
+Uruchom program kilka razy z różnymi danymi. Na pytanie o klucz odpowiedz `1` (tak) albo `0` (nie). `cin` wczytuje `bool` właśnie jako liczbę.
+
+### Nawiasy przy cout
+
+Porównanie wysyłane do `cout` trzeba wziąć w nawias: `cout << (zycie > 50);`. Bez nawiasu kompilator najpierw połączy `cout << zycie`, a dopiero potem spróbuje porównać wynik z liczbą 50, co nie ma sensu, i zgłosi błąd. Dzieje się tak, bo `<<` ma wyższy priorytet niż `>`. Kolejność wszystkich operatorów poznasz w lekcji o warunkach. Na razie zapamiętaj: **porównanie w `cout` zawsze w nawiasie**.
+
+<Przewidz
+  plik="lekcja-2/przewidz-logika"
+  wynik={"0\n1\n0\n1\n1"}
+  poziom={2}
+>
+Bohater ma 40 punktów życia i zero many. Co program wypisze w kolejnych liniach?
+
+<Dlaczego>
+40 nie jest większe od 50, więc pierwsza linia to 0 (fałsz). 40 jest różne od 100: 1. `&&` wymaga dwóch prawdziwych warunków, a many jest 0, więc `mana > 0` to fałsz i całość daje 0. `||` wystarczy jeden: życie jest większe od 0, więc 1. W ostatniej linii `mana > 0` to fałsz, a `!` odwraca go na prawdę: 1.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W01, slajd 28" pojecie="Operatory relacyjne i logiczne">
+Na wykładzie operatory porównania nazywają się **relacyjne**: „są równe” (`==`), „nie są równe” (`!=`), „jest mniejsze od” (`<`), „jest mniejsze lub równe od” (`<=`), „jest większe od” (`>`) i „jest większe lub równe od” (`>=`). Operatory **logiczne** to `&&` („I, coś i coś”), `||` („Lub, coś lub coś”) i `!` („Zaprzeczenie, nieprawda, że”).
+
+Te same operatory wracają na wykładzie W02 (slajd 18, „Operacje logiczne”) z diagramami zbiorów. W lekcji 3 użyjemy ich w warunkach `if`.
+</NaWykladzie>
+
+<Dociekliwi tytul="Program liczy tylko tyle, ile musi">
+`&&` i `||` sprawdzają warunki od lewej i przerywają, gdy wynik jest już przesądzony. W `poziom >= 5 && maKlucz` przy poziomie 3 program nie sprawdza już klucza, bo fałsz „i” cokolwiek daje fałsz. W `maKlucz || maWytrych` przy znalezionym kluczu nie sprawdza wytrycha. To tak zwane **obliczanie skrócone**. Przyda się później, np. w warunku `gracze != 0 && monety / gracze > 10`: gdy graczy jest 0, dzielenie się w ogóle nie wykona.
+</Dociekliwi>
+
+<Quiz>
+  <Pytanie
+    pytanie="Jaką wartość ma wyrażenie 5 >= 5?"
+    odpowiedzi={["true", "false", "5"]}
+    poprawna={0}
+    wyjasnienie=">= znaczy „większe lub równe”. 5 jest równe 5, więc warunek jest prawdziwy."
+  />
+  <Pytanie
+    pytanie="Bohater ma klucz i wytrych. Ile wynosi maKlucz || maWytrych?"
+    odpowiedzi={["true", "false", "Błąd, bo prawdziwe są oba"]}
+    poprawna={0}
+    wyjasnienie="|| jest prawdziwe, gdy co najmniej jeden warunek jest prawdziwy, także gdy oba."
+  />
+  <Pytanie
+    pytanie="Kiedy wyrażenie poziom >= 5 && maKlucz jest prawdziwe?"
+    odpowiedzi={[
+      "Gdy poziom to co najmniej 5 albo bohater ma klucz",
+      "Tylko gdy poziom to co najmniej 5 i bohater ma klucz",
+      "Gdy poziom jest mniejszy niż 5",
+    ]}
+    poprawna={1}
+    wyjasnienie="&& wymaga, żeby oba warunki były prawdziwe naraz."
+  />
+  <Pytanie
+    pytanie="Co wypisze cout << (3 == 4);?"
+    odpowiedzi={["0", "1", "false", "3 == 4"]}
+    poprawna={0}
+    wyjasnienie="3 nie równa się 4, więc wynik to false, a cout wypisuje go jako 0."
+  />
+</Quiz>

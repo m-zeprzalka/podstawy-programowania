@@ -1,5 +1,6 @@
 import * as React from "react"
 import {
+  ChalkboardSimpleIcon,
   ChalkboardTeacherIcon,
   ClipboardTextIcon,
   InfoIcon,
@@ -175,6 +176,38 @@ export function DlaProwadzacego({
         {tytul}
       </Eyebrow>
       <div className="mt-2 text-[0.9375rem]/relaxed md:text-base/relaxed [&>*+*]:mt-2">
+        {children}
+      </div>
+    </aside>
+  )
+}
+
+/**
+ * 🎓 Na wykładzie: to samo pojęcie w nazewnictwie i przykładach z wykładu.
+ * Pomaga rozpoznać pytanie egzaminacyjne.
+ *
+ * @example <NaWykladzie slajd="W02, slajdy 11–12" pojecie="Zagnieżdżone instrukcje if">…</NaWykladzie>
+ */
+export function NaWykladzie({
+  slajd,
+  pojecie,
+  children,
+}: {
+  /** Np. „W01, slajd 21”. */
+  slajd?: string
+  /** Nazwa pojęcia dokładnie tak, jak na wykładzie. */
+  pojecie?: string
+  children: React.ReactNode
+}) {
+  return (
+    <aside className="my-6 border-l-2 border-chart-3 bg-chart-3/7 px-4 py-3.5 md:px-5">
+      <Eyebrow icon={ChalkboardSimpleIcon} className="text-chart-3">
+        Na wykładzie{slajd ? ` · ${slajd}` : ""}
+      </Eyebrow>
+      {pojecie ? (
+        <p className="mt-1.5 font-medium">„{pojecie}”</p>
+      ) : null}
+      <div className="mt-1.5 text-[0.9375rem]/relaxed md:text-base/relaxed [&>*+*]:mt-2">
         {children}
       </div>
     </aside>

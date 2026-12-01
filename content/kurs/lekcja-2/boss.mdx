@@ -1,0 +1,145 @@
+---
+title: "Boss: karta postaci"
+nav: "Boss: karta postaci"
+description: Projekt na zakończenie lekcji. Kreator postaci, który wczytuje statystyki, liczy życie, atak i punkty umiejętności, sprawdza warunek i drukuje kartę w ramce.
+czas: 30
+---
+
+<Cel>Napisać od początku do końca program, który łączy całą lekcję: zmienne różnych typów, działania, `/` i `%`, warunek logiczny oraz `cin` i `cout`.</Cel>
+
+## Zadanie
+
+Każda gra RPG zaczyna się od stworzenia postaci. Napisz kreator, który pyta gracza o imię bohatera, a potem o trzy liczby: siłę, zręczność i poziom. Na tej podstawie program liczy statystyki i drukuje kartę postaci.
+
+| statystyka | wzór | typ |
+|---|---|---|
+| życie (HP) | 50 + poziom · 10 | `int` |
+| atak | siła · 2 + zręczność / 2 (dzielenie całkowite) | `int` |
+| obrona | zręczność + poziom | `int` |
+| szansa na cios krytyczny | zręczność · 1,5 (w procentach) | `double` |
+| punkty umiejętności | poziom · 7 | `int` |
+| punkty na każdą z 3 cech | punkty umiejętności / 3 | `int` |
+| punkty w zapasie | to, czego nie da się podzielić na 3 | `int` |
+| ciężka zbroja | siła co najmniej 12 **i** poziom co najmniej 3 | `bool` |
+
+Dla bohaterki Arii z siłą 12, zręcznością 7 i poziomem 4 karta wygląda tak:
+
+```text
+==============================
+        KARTA POSTACI
+==============================
+Imię: Aria
+Poziom: 4
+Życie (HP): 90
+Atak: 27
+Obrona: 11
+Szansa na cios krytyczny: 10.5%
+------------------------------
+Punkty umiejętności: 28
+Na każdą cechę: 9
+W zapasie: 1
+------------------------------
+Ciężka zbroja: true
+==============================
+```
+
+Testy sprawdzają wszystkie linie od „Imię:” do „Ciężka zbroja:”, w tej kolejności. Pytania do gracza i wygląd ramki możesz zmienić po swojemu.
+
+<Cwiczenie
+  plik="lekcja-2/karta-postaci"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "Aria\n12 7 4\n",
+      oczekiwane: [
+        "Imię: Aria",
+        "Poziom: 4",
+        "Życie (HP): 90",
+        "Atak: 27",
+        "Obrona: 11",
+        "Szansa na cios krytyczny: 10.5%",
+        "Punkty umiejętności: 28",
+        "Na każdą cechę: 9",
+        "W zapasie: 1",
+        "Ciężka zbroja: true",
+      ],
+      opis: "Aria: siła 12, zręczność 7, poziom 4",
+    },
+    {
+      wejscie: "Borys\n18 4 2\n",
+      oczekiwane: [
+        "Imię: Borys",
+        "Poziom: 2",
+        "Życie (HP): 70",
+        "Atak: 38",
+        "Obrona: 6",
+        "Szansa na cios krytyczny: 6%",
+        "Punkty umiejętności: 14",
+        "Na każdą cechę: 4",
+        "W zapasie: 2",
+        "Ciężka zbroja: false",
+      ],
+      opis: "Borys: silny, ale na niskim poziomie",
+    },
+    {
+      wejscie: "Cyra\n5 15 10\n",
+      oczekiwane: [
+        "Imię: Cyra",
+        "Poziom: 10",
+        "Życie (HP): 150",
+        "Atak: 17",
+        "Obrona: 25",
+        "Szansa na cios krytyczny: 22.5%",
+        "Punkty umiejętności: 70",
+        "Na każdą cechę: 23",
+        "W zapasie: 1",
+        "Ciężka zbroja: false",
+      ],
+      opis: "Cyra: zwinna, ale słaba",
+    },
+  ]}
+  wymagania={{ zawiera: ["cin", "/", "%", "&&", "double", "bool"] }}
+>
+Kod startowy wczytuje już dane i drukuje nagłówek karty. Uzupełnij resztę według tabeli powyżej. Dopisuj po jednej statystyce i po każdej zmianie uruchamiaj program, zanim przejdziesz do kolejnej.
+
+<JakMyslec>
+1. Dla każdej statystyki z tabeli utwórz zmienną właściwego typu i przepisz wzór na C++.
+2. Punkty w zapasie to reszta z dzielenia punktów przez 3, czyli operator `%`.
+3. Warunek zbroi zapisz w zmiennej `bool`. Słowo „i” to `&&`.
+4. Na końcu wypisz każdą linię karty osobnym `cout`. Żeby `bool` wypisał się jako `true`/`false`, a nie 1/0, wyślij przed nim `boolalpha`.
+</JakMyslec>
+
+<Podpowiedz tytul="Podpowiedź 1: szansa na cios krytyczny">
+Szansa ma część ułamkową, więc potrzebuje typu `double`. Liczba `1.5` ma ułamek, więc `zrecznosc * 1.5` też go zachowa. Znak procentu dopisz w `cout` jako zwykły napis: `<< "%"`.
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 2: atak">
+`zrecznosc / 2` na liczbach całkowitych ucina ułamek. Przy zręczności 7 daje 3, a nie 3,5. To zamierzone: atak jest liczbą całkowitą. Mnożenie i dzielenie liczą się przed dodawaniem, więc nawiasy nie są potrzebne.
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 3: ostatnia linia">
+```cpp
+bool ciezkaZbroja = sila >= 12 && poziom >= 3;
+cout << "Ciężka zbroja: " << boolalpha << ciezkaZbroja << endl;
+```
+</Podpowiedz>
+
+<Dlaczego>
+Program ma trzy części, jak większość programów: **wejście** (cin), **przetwarzanie** (obliczenia w zmiennych) i **wyjście** (cout). Każda statystyka ma typ dobrany do wartości: życie i punkty to liczby całkowite, szansa ma ułamek, więc jest `double`, a warunek zbroi to tak/nie, czyli `bool`. Dzielenie całkowite `/` i reszta `%` rozdzielają punkty bez ułamków. Przy 28 punktach każda cecha dostaje 9, a jeden punkt zostaje w zapasie.
+</Dlaczego>
+</Cwiczenie>
+
+## Dla chętnych
+
+Gdy testy przejdą, rozbuduj kartę:
+
+- dodaj klasę postaci jako jeden znak (`char klasa`), np. `W` dla wojownika, `M` dla maga, i wypisz ją na karcie,
+- dodaj ekwipunek: liczbę mikstur i złoto, a potem policz, ile mikstur po 35 sztuk złota bohater może jeszcze kupić,
+- narysuj nad kartą portret bohatera z liter i znaków.
+
+Testy nadal przejdą, jeśli dopiszesz nowe linie, a nie zmienisz tych, które sprawdzają.
+
+<NaWykladzie slajd="W01, całość" pojecie="Typy, operatory, cout i cin">
+Karta postaci używa wszystkiego z pierwszego wykładu: deklaracji zmiennych różnych typów wbudowanych, operatorów arytmetycznych (z dzieleniem modulo), operatorów relacyjnych i logicznych oraz `cout` i `cin`. Zadanie egzaminacyjne może mieć zupełnie inną treść, np. przeliczanie walut albo temperatur, ale będzie zbudowane z tych samych klocków.
+</NaWykladzie>

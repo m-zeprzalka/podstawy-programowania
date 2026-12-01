@@ -3,6 +3,7 @@ import type { MDXComponents } from "mdx/types"
 import {
   Cel,
   DlaProwadzacego,
+  NaWykladzie,
   Pojecia,
   Ramka,
   Sciaga,
@@ -14,6 +15,15 @@ import { Pytanie, Quiz } from "@/components/kurs/quiz"
 import { Dociekliwi, NaZajeciach } from "@/components/kurs/rozwijane"
 import { ListaZrodel, Zrodlo } from "@/components/kurs/zrodla"
 import { interaktywne } from "@/components/interaktywne"
+import {
+  Cwiczenie,
+  Dlaczego,
+  JakMyslec,
+  Podpowiedz,
+  Program,
+  Przewidz,
+  ZnajdzBlad,
+} from "@/components/cpp/mdx"
 
 /**
  * Komponenty dostępne w plikach .mdx bez importu.
@@ -34,12 +44,21 @@ export function getMDXComponents(components?: MDXComponents) {
     Uwaga,
     Wskazowka,
     DlaProwadzacego,
+    NaWykladzie,
     NaZajeciach,
     Dociekliwi,
     Quiz,
     Pytanie,
     Zrodlo,
     ListaZrodel,
+    // C++: programy do uruchomienia i ćwiczenia ze sprawdzaniem
+    Program,
+    Cwiczenie,
+    Przewidz,
+    ZnajdzBlad,
+    JakMyslec,
+    Podpowiedz,
+    Dlaczego,
     ...interaktywne,
     ...components,
   } satisfies MDXComponents

@@ -1,0 +1,151 @@
+---
+title: "cin i cout: rozmowa z graczem"
+nav: cin i cout
+description: Kreator postaci, który pyta gracza o imię i statystyki. Strumienie wyjścia i wejścia, kierunek strzałek << i >> oraz wersja bez using namespace std.
+czas: 15
+---
+
+<Cel>Wypisywać tekst razem z wartościami zmiennych i wczytywać dane od gracza.</Cel>
+
+<Pojecia
+  lista={[
+    ["strumień", "stream"],
+    ["wyjście na konsolę", "console output"],
+    ["wejście z klawiatury", "keyboard input"],
+    ["operator strumienia wyjściowego", "insertion operator <<"],
+    ["operator strumienia wejściowego", "extraction operator >>"],
+    ["przestrzeń nazw", "namespace"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `cout << "Życie: " << zycie << endl;` | wypisz napis, potem wartość zmiennej, potem nową linię |
+| `cin >> sila;` | poczekaj, aż gracz wpisze liczbę, i włóż ją do `sila` |
+| `cin >> sila >> zrecznosc;` | wczytaj dwie wartości po kolei |
+| `string imie; cin >> imie;` | wczytaj jedno słowo (do spacji) |
+| `<<` | dane płyną **do** `cout`, czyli na ekran |
+| `>>` | dane płyną **z** `cin` do zmiennej |
+| `std::cout`, `std::cin` | pełne nazwy, gdy nie ma `using namespace std;` |
+
+</Sciaga>
+
+## Strumienie, czyli rury z danymi
+
+**Strumień** to rura, którą płyną znaki. `cout` to rura prowadząca na ekran (wyjście na konsolę), a `cin` to rura z klawiatury (wejście z klawiatury). Strzałki pokazują, w którą stronę płyną dane:
+
+- `cout << zycie;` dane płyną **w stronę `cout`**, czyli na ekran,
+- `cin >> zycie;` dane płyną **z `cin` w stronę zmiennej**, czyli z klawiatury do pudełka.
+
+Jeśli pomylisz kierunek, np. napiszesz `cout >> zycie;`, program się nie skompiluje.
+
+## cout: wypisywanie
+
+Do jednego `cout` możesz dokleić wiele elementów kolejnymi `<<`. Wypisują się po kolei, w tej samej linii:
+
+```cpp
+cout << "Bohater " << imie << " ma " << zycie << " HP." << endl;
+```
+
+`cout` nie dodaje niczego od siebie. Spacje między słowami i liczbami musisz wpisać w napisach, inaczej wyjdzie `Bohater Aria ma100HP.`. Przed wypisaniem C++ oblicza wyrażenia, więc `cout << sila * 2;` wypisze od razu wynik mnożenia.
+
+## cin: wczytywanie
+
+`cin >> zmienna;` zatrzymuje program i czeka, aż gracz coś wpisze i naciśnie Enter. Wpisane znaki zamieniają się na wartość zgodną z typem zmiennej: dla `int` na liczbę całkowitą, dla `double` na liczbę z ułamkiem.
+
+Zanim wczytasz dane, wypisz pytanie. Inaczej gracz zobaczy pusty ekran i nie będzie wiedział, że program na niego czeka. Pytanie zwykle kończy się dwukropkiem i spacją, bez `endl`. Wtedy odpowiedź pojawia się w tej samej linii.
+
+<Program plik="lekcja-2/kreator-postaci" />
+
+Kilka rzeczy, które widać w tym programie:
+
+- **jedno `cin` może wczytać kilka wartości**: `cin >> sila >> zrecznosc;`. Gracz może wpisać obie liczby w jednej linii, oddzielone spacją (`8 5`), albo w dwóch liniach,
+- **`string` to typ dla napisów**, np. imion. Potrzebuje `#include <string>`. Napisom poświęcimy osobną lekcję,
+- **`cin >> imie` czyta jedno słowo**, do pierwszej spacji. Imię „Aria Mroczna” wczyta jako „Aria”, a „Mroczna” zostanie w kolejce do następnego `cin`. Całą linię razem ze spacjami wczytuje `getline`, które poznasz w lekcji o napisach.
+
+Teraz rozbierz program na części. Kliknij elementy, których jeszcze nie znasz: `int sila;`, `cin` i `>>`.
+
+<RozbiorProgramu program="kreator" />
+
+<Dociekliwi tytul="Co, jeśli gracz wpisze litery zamiast liczby?">
+Gdy `cin` czeka na liczbę, a dostanie np. `abc`, nie potrafi jej odczytać. Do zmiennej trafia wtedy 0, a `cin` przechodzi w stan błędu: kolejne wczytania nic już nie wczytają, dopóki program go nie wyczyści. Sprawdzanie poprawności danych poznasz przy pętlach. Na razie zakładamy, że gracz wpisuje to, o co go prosimy.
+</Dociekliwi>
+
+## Bez using namespace std
+
+Linia `using namespace std;` pozwala pisać `cout` zamiast `std::cout`. Bez niej każde `cout`, `cin` i `endl` musi mieć przedrostek `std::`, czyli „z biblioteki standardowej”:
+
+<Program plik="lekcja-2/bez-using" />
+
+Oba sposoby są poprawne. W dużych projektach programiści często piszą `std::` przy każdej nazwie, żeby nie pomylić nazw z biblioteki z własnymi. W tym kursie, tak jak na wykładzie, używamy `using namespace std;`. Programy są wtedy krótsze.
+
+<NaWykladzie slajd="W01, slajdy 32–34" pojecie="cout, cin">
+Na wykładzie: „cout wyświetla na konsoli”, „cin pobiera informacje wpisane za pomocą klawiatury”. `<<` to **operator strumienia wyjściowego**, `>>` to **operator dla strumienia wejściowego**, a tekst w cudzysłowie to „String – czyli łańcuch znaków”.
+
+Przykład `cinCoutExample.cpp` wczytuje dwie liczby i wypisuje je w jednym zdaniu. Na slajdzie 34 jest wersja bez `using namespace std;`: wtedy przed `cin` i `cout` piszemy `std::`, np. `std::cout << "Podaj liczbę: ";` oraz `std::cin >> liczba;`.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-2/powitanie-w-karczmie"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    {
+      wejscie: "Aria\n3\n",
+      oczekiwane: ["Witaj, Aria!", "Czas podróży w godzinach: 72"],
+      opis: "Aria, 3 dni",
+    },
+    {
+      wejscie: "Borys\n1\n",
+      oczekiwane: ["Witaj, Borys!", "Czas podróży w godzinach: 24"],
+      opis: "Borys, 1 dzień",
+    },
+  ]}
+  wymagania={{ zawiera: ["cin", "cout"] }}
+>
+Karczmarz wita podróżnych. Program ma zapytać o imię i o liczbę dni podróży, a potem wypisać dwie linie, np. dla imienia Aria i 3 dni:
+
+```text
+Witaj, Aria!
+Czas podróży w godzinach: 72
+```
+
+Pytania możesz sformułować po swojemu. Testy sprawdzają tylko te dwie linie.
+
+<Podpowiedz>
+Zmienne `imie` i `dni` są już zadeklarowane. Potrzebujesz dwóch par: `cout` z pytaniem, potem `cin >>`. Godziny to `dni * 24`, policzone od razu w `cout`.
+</Podpowiedz>
+
+<Dlaczego>
+`cin >> imie` wczytuje słowo do zmiennej typu `string`, a `cin >> dni` liczbę do `int`. W `cout` łączymy napisy ze zmiennymi kolejnymi `<<`. Wyrażenie `dni * 24` oblicza się przed wypisaniem, więc na ekranie pojawia się gotowa liczba godzin.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Który zapis wczytuje liczbę z klawiatury do zmiennej poziom?"
+    odpowiedzi={["cin << poziom;", "cin >> poziom;", "cout >> poziom;", "poziom >> cin;"]}
+    poprawna={1}
+    wyjasnienie="Strzałki pokazują kierunek danych: z cin do zmiennej, czyli cin >> poziom."
+  />
+  <Pytanie
+    pytanie={'Co wypisze: int hp = 30; cout << "HP:" << hp << "!";'}
+    odpowiedzi={["HP: 30 !", "HP:30!", "HP:hp!"]}
+    poprawna={1}
+    wyjasnienie="cout nie dodaje spacji. Wypisze dokładnie HP:, potem wartość hp, czyli 30, i wykrzyknik."
+  />
+  <Pytanie
+    pytanie="Gracz wpisał „Aria Mroczna”. Co trafi do zmiennej imie po cin >> imie;?"
+    odpowiedzi={["Aria Mroczna", "Aria", "Mroczna"]}
+    poprawna={1}
+    wyjasnienie="cin >> czyta do pierwszej spacji, a „Mroczna” czeka na następne wczytanie. Całą linię ze spacjami wczytuje getline."
+  />
+  <Pytanie
+    pytanie="Program nie ma linii using namespace std;. Jak wypisać tekst?"
+    odpowiedzi={['std::cout << "Hej";', 'cout::std << "Hej";', 'cout << std "Hej";']}
+    poprawna={0}
+    wyjasnienie="Pełna nazwa to std::cout, czyli cout z przestrzeni nazw std."
+  />
+</Quiz>
