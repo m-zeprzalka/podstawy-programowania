@@ -1,13 +1,13 @@
 ---
-title: Ściąga z lekcji 3
+title: Ściąga i słowniczek
 nav: Ściąga
-description: Wszystkie instrukcje warunkowe na jednej stronie, do wydrukowania. if, else, else if, switch, ?:, przedziały, priorytety i najczęstsze błędy.
+description: Wszystkie instrukcje warunkowe na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
 czas: 5
 ---
 
 <Cel>Mieć pod ręką wszystkie zapisy z lekcji o instrukcjach warunkowych.</Cel>
 
-<Sciaga tytul="if, else, else if">
+<Sciaga tytul="if, else, switch, ?:">
 
 | zapis | co znaczy |
 |---|---|
@@ -15,54 +15,49 @@ czas: 5
 | `if (w) { A } else { B }` | dokładnie jedna z dwóch gałęzi |
 | `if (w1) { A } else if (w2) { B } else { C }` | pierwsza prawdziwa gałąź, reszta pominięta |
 | `if (x)` dla liczby | 0 to fałsz, każda inna liczba to prawda |
-| `if (a) { if (b) { … } }` | zagnieżdżony `if`: `b` sprawdzane tylko, gdy `a` prawdziwe |
 | `else` bez klamer | należy do najbliższego wolnego `if` |
-| klamry `{ }` | najlepiej zawsze, nawet przy jednej instrukcji |
-
-</Sciaga>
-
-<Sciaga tytul="switch i ?:">
-
-| zapis | co znaczy |
-|---|---|
-| `switch (x) { case 1: … break; default: … }` | wybór według wartości `x` |
-| `case 'w': case 'W':` | dwie wartości, ta sama reakcja |
+| `switch (x) { case 1: … break; default: … }` | wybór według wartości `x` (tylko `int` i `char`) |
 | brak `break` | program przechodzi do następnego `case` |
-| `switch` | tylko `int`, `char` i podobne. Nie `string`, nie `double`, nie przedziały |
 | `w ? A : B` | wartość A, gdy warunek prawdziwy, w przeciwnym razie B |
-| `cout << (w ? "tak" : "nie");` | `?:` w `cout` zawsze w nawiasie |
 
 </Sciaga>
 
-<Sciaga tytul="Przedziały i priorytety">
+<Sciaga tytul="Przedziały, kolejność, błędy">
 
 | zapis | co znaczy |
 |---|---|
 | `x ∈ <3, 5)` | `x >= 3 && x < 5` (między: `&&`) |
 | `x ∈ (-∞, 5) ∪ <7, +∞)` | `x < 5 \|\| x >= 7` (poza: `\|\|`) |
-| `<`, `>` przy liczbie, pełne kółko | koniec domknięty: `>=`, `<=` |
-| `(`, `)`, puste kółko | koniec otwarty: `>`, `<` |
-| `3 <= x <= 5` | **źle**. Pisz `3 <= x && x <= 5` |
-| kolejność | `++` `--` `!`, potem `* / %`, `+ -`, `<< >>`, `< > <= >=`, `== !=`, `&&`, `\|\|`, `?:` i `=` |
-| łączność | prawie wszystko od lewej. Przypisania od prawej: `a = b = 5` |
+| kolejność | `!`, potem `* / %`, `+ -`, porównania, `&&`, `\|\|`, `?:` i `=` |
 | `!a > 5` | to `(!a) > 5`. Chodzi o `!(a > 5)` |
+| `if (x > 0);` | **błąd**: średnik kończy `if` |
+| `if (x = 3)` | **błąd**: przypisanie zamiast `==` |
+| `if (a == 0.3)` dla `double` | lepiej `fabs(a - 0.3) < 0.0001` |
+| testy | każda gałąź i każda granica warunku |
 
 </Sciaga>
 
-<Sciaga tytul="Najczęstsze błędy">
-
-| ✗ | ✓ |
-|---|---|
-| `if (x > 0);` | `if (x > 0)` (bez średnika) |
-| `if (x = 3)` | `if (x == 3)` |
-| `if (x) a; b;` (b wykona się zawsze) | `if (x) { a; b; }` |
-| `if (maKlucz == true)` | `if (maKlucz)` |
-| `if (a == 0.3)` dla `double` | `if (fabs(a - 0.3) < 0.0001)`, potrzebne `#include <cmath>` |
-| progi w złej kolejności | od najwyższego (albo od najniższego) |
-| testy tylko dla 2–3 przypadków | każda gałąź i każda granica warunku |
-
-</Sciaga>
-
-<Wskazowka tytul="Do druku">
 Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
-</Wskazowka>
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["blok instrukcji", "block"],
+    ["gałąź", "branch"],
+    ["instrukcja warunkowa", "conditional statement"],
+    ["instrukcja wyboru", "switch statement"],
+    ["łączność", "associativity"],
+    ["operator warunkowy (trójargumentowy)", "conditional (ternary) operator"],
+    ["priorytet operatorów", "operator precedence"],
+    ["przedział", "interval"],
+    ["przypadek", "case"],
+    ["przypadek domyślny", "default"],
+    ["schemat blokowy", "flowchart"],
+    ["sortowanie", "sorting"],
+    ["warunek", "condition"],
+    ["warunek złożony", "compound condition"],
+    ["wiszące else", "dangling else"],
+    ["zagnieżdżona instrukcja if", "nested if"],
+  ]}
+/>

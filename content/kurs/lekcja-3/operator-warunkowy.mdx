@@ -1,17 +1,17 @@
 ---
-title: "Operator warunkowy ?:"
-nav: "Operator ?:"
-description: Trafiony czy pudło w jednej linii. Operator trójargumentowy wybiera jedną z dwóch wartości i jest skróconą wersją prostego if-else.
-czas: 8
+title: "Operator ?: i kolejność działań"
+nav: "?: i kolejność działań"
+description: Trafiony czy pudło w jednej linii. Operator trójargumentowy oraz priorytet i łączność operatorów, z pułapką !punkty > 90.
+czas: 10
 ---
 
-<Cel>Zapisywać wybór jednej z dwóch wartości operatorem `?:` i zamieniać go na `if-else` (i odwrotnie).</Cel>
+<Cel>Zapisywać wybór jednej z dwóch wartości operatorem `?:` i wiedzieć, w jakiej kolejności C++ liczy złożone wyrażenia.</Cel>
 
 <Pojecia
   lista={[
-    ["operator warunkowy", "conditional operator"],
-    ["operator trójargumentowy", "ternary operator"],
-    ["wyrażenie", "expression"],
+    ["operator warunkowy (trójargumentowy)", "conditional (ternary) operator"],
+    ["priorytet operatorów", "operator precedence"],
+    ["łączność", "associativity"],
   ]}
 />
 
@@ -21,45 +21,24 @@ czas: 8
 |---|---|
 | `warunek ? A : B` | jeśli warunek prawdziwy, wartością jest A, w przeciwnym razie B |
 | `cout << (x > 0 ? "tak" : "nie");` | w `cout` całość w nawiasie |
-| `int obr = (krytyk ? 10 : 5);` | wynik można zapisać w zmiennej |
-| A i B | powinny być tego samego rodzaju: dwa napisy albo dwie liczby |
+| najpierw | `!`, potem `* / %`, `+ -`, porównania, `&&`, `\|\|`, na końcu `?:` i `=` |
+| `!a > 5` | to `(!a) > 5`. Chodzi o `!(a > 5)` |
 
 </Sciaga>
 
-## Wybór wartości w jednej linii
+## Operator ?:
 
-Często `if-else` służy tylko do wybrania jednej z dwóch wartości: „Trafiony!” albo „Pudło!”, 10 albo 5 obrażeń. Na taki wybór C++ ma skrót, **operator warunkowy** `?:`:
+Często `if-else` służy tylko do wybrania jednej z dwóch wartości: „Trafiony!” albo „Pudło!”. Na to jest skrót, **operator warunkowy**:
 
 ```cpp
 warunek ? wartośćGdyPrawda : wartośćGdyFałsz
 ```
 
-Czytaj: „czy warunek jest prawdziwy? Jeśli tak, weź to, co przed dwukropkiem, a jeśli nie, to, co po nim”. Operator ma trzy części (warunek i dwie wartości), dlatego nazywa się też **trójargumentowym**.
+Ma trzy części, dlatego nazywa się też **trójargumentowym**. W przeciwieństwie do `if` daje **wartość**, więc może stać w `cout` albo po prawej stronie `=`.
 
 <Program plik="lekcja-3/trafiony-czy-pudlo" />
 
-Różnica między `?:` a `if-else`: `if-else` **wykonuje** jedną z dwóch gałęzi instrukcji, a `?:` **daje wartość**, którą można wypisać albo zapisać w zmiennej. Dlatego `?:` może stać w środku `cout` albo po prawej stronie `=`, a `if` nie.
-
-<Uwaga tytul="Nawias w cout">
-W `cout` całe wyrażenie z `?:` bierzemy w nawias: `cout << (rzut >= 10 ? "Trafiony!" : "Pudło!");`. Bez nawiasu `<<` „zabierze” część wyrażenia dla siebie, bo ma wyższy priorytet niż `?:`. Kod się nie skompiluje albo zrobi co innego, niż chcesz.
-</Uwaga>
-
-## Kiedy ?:, a kiedy if-else?
-
-| sytuacja | lepiej |
-|---|---|
-| wybór jednej z dwóch krótkich wartości | `?:` |
-| w gałęziach jest kilka instrukcji | `if-else` |
-| więcej niż dwie drogi | `if` / `else if` albo `switch` |
-| warunek albo wartości są długie | `if-else`, bo jest czytelniejszy |
-
-`?:` da się zagnieżdżać (`a ? x : b ? y : z`), ale taki kod szybko robi się nieczytelny. W takich sytuacjach wybierz `if` / `else if`.
-
-<NaWykladzie slajd="W02, slajdy 23–25" pojecie="Operator ? (warunkowy, trójargumentowy)">
-Na wykładzie operator `?` jest „znany jako operator warunkowy lub operator trójargumentowy”. Składnia: `warunek ? zrobJesliPrawdziwy : zrobJesliFalszywy`.
-
-Przykład z wykładu (`TernaryOperatorExample.cpp`) wypisuje „Your number is greater than 50” albo „Your number is less than or equal to 50” jednym `cout` z operatorem `?:`. Slajd 25 pokazuje **równoważność z instrukcją if**: ten sam program zapisany przez `if-else`. Zamiana w obie strony to dobre ćwiczenie przed egzaminem.
-</NaWykladzie>
+W `cout` całe wyrażenie z `?:` bierzemy w nawias. Gdy w gałęziach ma być kilka instrukcji albo dróg jest więcej niż dwie, wybierz `if`.
 
 <Cwiczenie
   plik="lekcja-3/na-terner"
@@ -68,49 +47,63 @@ Przykład z wykładu (`TernaryOperatorExample.cpp`) wypisuje „Your number is g
   testy={[
     { wejscie: "4\n", oczekiwane: "Ruch gracza.", nieOczekiwane: ["potwora"], opis: "tura 4" },
     { wejscie: "7\n", oczekiwane: "Ruch potwora.", nieOczekiwane: ["gracza"], opis: "tura 7" },
-    { wejscie: "0\n", oczekiwane: "Ruch gracza.", opis: "tura 0" },
   ]}
   wymagania={{ zawiera: ["?"], nieZawiera: ["if", "else"] }}
 >
-Program z modułu o `if-else` sprawdza, czyja jest tura. Zamień instrukcję `if-else` na jedną linię z operatorem `?:`. Program ma działać tak samo, a w kodzie nie może zostać ani `if`, ani `else`.
+Zamień `if-else` w programie na jedną linię z operatorem `?:`. Program ma działać tak samo, a w kodzie nie może zostać `if` ani `else`.
 
 <Podpowiedz>
 ```cpp
 cout << (warunek ? "pierwszy napis" : "drugi napis") << endl;
 ```
-Warunek to ten sam `tura % 2 == 0`.
 </Podpowiedz>
 
 <Dlaczego>
-Obie gałęzie `if-else` robiły to samo (`cout` z napisem), różniły się tylko napisem. Taki wybór wartości to dokładnie zadanie dla `?:`. Ten sam schemat działa w drugą stronę: każde `?:` da się rozpisać na `if-else`.
+Obie gałęzie `if-else` różniły się tylko napisem, a taki wybór wartości to zadanie dla `?:`. Każde `?:` da się też rozpisać z powrotem na `if-else`.
 </Dlaczego>
 </Cwiczenie>
+
+## Kolejność działań
+
+Każdy operator ma **priorytet**, czyli miejsce w kolejce. Od najwyższego:
+
+| kolejność | operatory |
+|---|---|
+| 1 | `x++`, `x--`, potem `++x`, `--x`, `!`, jednoargumentowy minus |
+| 2 | `*`, `/`, `%` |
+| 3 | `+`, `-` |
+| 4 | `<<`, `>>` |
+| 5 | `<`, `<=`, `>`, `>=` |
+| 6 | `==`, `!=` |
+| 7 | `&&` |
+| 8 | `\|\|` |
+| 9 | `?:`, `=`, `+=`, `-=` i pozostałe przypisania |
+
+Dzięki temu `zloto + 25 >= cena && poziom > 3` działa bez nawiasów. Gdy operatory mają ten sam priorytet, decyduje **łączność**: większość liczy się od lewej (`10 - 4 - 3` to 3), a przypisania od prawej (`a = b = 5`). Gdy masz wątpliwości, dopisz nawias.
+
+**Pułapka:** `!` liczy się przed `>`. Dlatego `!punkty > 90` to `(!punkty) > 90`, czyli 0 albo 1 porównane z 90, co zawsze daje fałsz. Poprawnie: `!(punkty > 90)`.
+
+<NaWykladzie slajd="W02, slajdy 23–27" pojecie="Operator ?, priorytet operatorów i łączność">
+Na wykładzie operator `?` jest „znany jako operator warunkowy lub operator trójargumentowy”, a składnia to `warunek ? zrobJesliPrawdziwy : zrobJesliFalszywy`. Slajd 25 pokazuje jego **równoważność** z instrukcją `if`. Priorytet „pokazuje, które działania są wykonywane najpierw”, a gdy operatory mają ten sam priorytet, „ich łączność decyduje o porządku wykonywania”. Pułapka `!points > 90` jest na slajdzie 17.
+</NaWykladzie>
 
 <Quiz>
   <Pytanie
     pytanie="Ile wynosi x po int x = (5 > 3) ? 10 : 20;?"
     odpowiedzi={["10", "20", "1"]}
     poprawna={0}
-    wyjasnienie="5 > 3 to prawda, więc wartością całego wyrażenia jest to, co stoi przed dwukropkiem: 10."
+    wyjasnienie="5 > 3 to prawda, więc wartością jest to, co stoi przed dwukropkiem."
   />
   <Pytanie
-    pytanie="Dlaczego operator ?: nazywa się trójargumentowym?"
-    odpowiedzi={[
-      "Bo można go użyć tylko trzy razy",
-      "Bo ma trzy części: warunek i dwie wartości",
-      "Bo działa tylko na trzech zmiennych",
-    ]}
+    pytanie="Jak C++ odczyta a || b && c?"
+    odpowiedzi={["(a || b) && c", "a || (b && c)", "To błąd kompilacji"]}
     poprawna={1}
-    wyjasnienie="Większość operatorów ma jeden albo dwa argumenty (np. a + b). ?: ma trzy: warunek, wartość dla prawdy i wartość dla fałszu."
+    wyjasnienie="&& ma wyższy priorytet niż ||, więc liczy się pierwsze."
   />
   <Pytanie
-    pytanie="Co jest prawdą o ?: i if-else?"
-    odpowiedzi={[
-      "?: daje wartość, którą można wypisać albo zapisać, a if-else wykonuje instrukcje",
-      "To dokładnie to samo, można je stosować zamiennie zawsze",
-      "?: działa tylko w pętlach",
-    ]}
+    pytanie="Jaką wartość ma !zycie > 50, gdy zycie = 80?"
+    odpowiedzi={["false", "true"]}
     poprawna={0}
-    wyjasnienie="?: jest wyrażeniem, więc może stać w cout albo po prawej stronie =. if-else to instrukcja i tam nie pasuje."
+    wyjasnienie="! liczy się pierwsze: !80 to 0, a 0 > 50 to fałsz. Poprawny zapis to !(zycie > 50)."
   />
 </Quiz>

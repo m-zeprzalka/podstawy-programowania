@@ -1,19 +1,17 @@
 ---
-title: "Instrukcja switch"
+title: Instrukcja switch
 nav: switch
-description: Menu walki i sterowanie klawiszami WASD. Wybór jednej z wielu opcji według wartości zmiennej, case, break i default, oraz co się dzieje, gdy zabraknie break.
-czas: 15
+description: Menu walki. Wybór jednej z wielu opcji według wartości zmiennej, case, break i default, oraz co się dzieje, gdy zabraknie break.
+czas: 12
 ---
 
-<Cel>Obsługiwać menu i klawisze instrukcją `switch` i wiedzieć, po co jest `break`.</Cel>
+<Cel>Obsługiwać menu instrukcją `switch` i wiedzieć, po co jest `break`.</Cel>
 
 <Pojecia
   lista={[
     ["instrukcja wyboru", "switch statement"],
     ["przypadek", "case"],
-    ["przerwanie", "break"],
     ["przypadek domyślny", "default"],
-    ["przechodzenie do następnego case", "fall-through"],
   ]}
 />
 
@@ -25,43 +23,38 @@ czas: 15
 | `case 1:` | „gdy `wybor` równa się 1”: zacznij wykonywać kod od tego miejsca |
 | `break;` | wyjdź ze `switch` |
 | `default:` | gdy żaden `case` nie pasuje |
-| `case 'w': case 'W':` | dwa przypadki z tą samą reakcją |
+| `case 'w': case 'W':` | dwie wartości, ta sama reakcja |
 | tylko liczby całkowite i znaki | `int`, `char`. Nie `string`, nie `double` |
 
 </Sciaga>
 
 ## Menu walki
 
-W każdej turze walki gracz wybiera akcję z menu: 1 to atak, 2 obrona, 3 mikstura, 4 ucieczka. Można to zapisać łańcuchem `if` / `else if`, ale przy menu wygodniejsza jest instrukcja **`switch`**. Porównuje jedną zmienną z listą konkretnych wartości:
+W każdej turze gracz wybiera akcję: 1 to atak, 2 obrona, 3 mikstura, 4 ucieczka. Do takiego menu służy instrukcja **`switch`**. Porównuje jedną zmienną z listą konkretnych wartości:
 
 ```cpp
-switch (zmienna)
+switch (wybor)
 {
-    case wartosc1:
-        // instrukcje dla wartości 1
+    case 1:
+        cout << "Atakujesz mieczem." << endl;
         break;
-    case wartosc2:
-        // instrukcje dla wartości 2
+    case 2:
+        cout << "Bronisz się tarczą." << endl;
         break;
     default:
-        // instrukcje, gdy nic nie pasuje
+        cout << "Nie ma takiej opcji." << endl;
 }
 ```
 
-- **`switch (wybor)`** mówi, którą zmienną sprawdzamy,
-- **`case 1:`** to etykieta: „jeśli `wybor` równa się 1, zacznij wykonywać kod od tego miejsca”. Po wartości stoi **dwukropek**, nie średnik,
-- **`break;`** kończy `switch`: program skacze za jego zamykającą klamrę,
-- **`default:`** łapie wszystkie wartości, których nie ma w żadnym `case`. To odpowiednik końcowego `else`.
+- **`case 1:`** to miejsce, od którego program zaczyna, gdy `wybor` równa się 1. Po wartości stoi **dwukropek**,
+- **`break;`** kończy `switch`,
+- **`default:`** łapie wszystkie inne wartości, jak końcowe `else`.
 
 <SchematBlokowy program="switch" />
 
-<Program plik="lekcja-3/menu-walki" />
-
 ## Po co jest break
 
-`case` to tylko etykieta, czyli miejsce, w którym program **zaczyna** wykonywać kod. Nie mówi, gdzie skończyć. Kończy dopiero `break`. Gdy go zabraknie, program wykona kolejne instrukcje, także te z następnego `case`, aż trafi na `break` albo na koniec `switch`. To zjawisko nazywa się **przechodzeniem do następnego `case`** (ang. *fall-through*).
-
-Wróć do schematu i włącz „Usuń break w case 2”. Przy wyborze 2 program wypisze „Bronisz się tarczą.” i od razu „Pijesz miksturę.”.
+`case` mówi tylko, gdzie **zacząć**. Kończy dopiero `break`. Gdy go zabraknie, program wykona też instrukcje z następnego `case`, aż trafi na `break` albo na koniec `switch`. Włącz w schemacie „Usuń break w case 2” i wybierz 2.
 
 <ZnajdzBlad
   plik="lekcja-3/brak-break"
@@ -75,72 +68,20 @@ Wróć do schematu i włącz „Usuń break w case 2”. Przy wyborze 2 program 
     { wejscie: "9\n", oczekiwane: "Nie ma takiego towaru.", opis: "wybór spoza listy" },
   ]}
 >
-Kupiec w karczmie pobiera pieniądze za dwa towary, gdy gracz wybiera tarczę. Znajdź przyczynę.
+Kupiec pobiera pieniądze za dwa towary, gdy gracz wybiera tarczę. Znajdź przyczynę.
 
 <Dlaczego>
-Program zaczyna od `case 2:`, wypisuje komunikat o tarczy i nie trafia na `break`, więc idzie dalej, do instrukcji z `case 3`. Zatrzymuje go dopiero `break` po miksturze. Wystarczy dopisać `break;` pod komunikatem o tarczy.
+Program zaczyna od `case 2:`, wypisuje komunikat o tarczy i nie trafia na `break`, więc wykonuje też instrukcje z `case 3`. Wystarczy dopisać `break;` pod komunikatem o tarczy.
 </Dlaczego>
 </ZnajdzBlad>
 
-Czasem przechodzenie do następnego `case` jest zamierzone. Gdy kilka wartości ma dawać tę samą reakcję, stawiamy ich etykiety jedna pod drugą:
+Czasem brak `break` jest zamierzony: gdy kilka wartości ma dawać tę samą reakcję, stawiamy etykiety jedna pod drugą, np. `case 'w':` i `case 'W':`.
 
-```cpp
-case 'w':
-case 'W':
-    cout << "Idziesz na północ." << endl;
-    break;
-```
-
-`case 'w':` nie ma żadnych instrukcji, więc program od razu przechodzi do `case 'W':`. Mała i wielka litera działają tak samo.
-
-## Co może być w switch
-
-`switch` działa tylko na **liczbach całkowitych i znakach** (`int`, `char` i podobnych). Wartości przy `case` muszą być stałymi, np. `1` albo `'w'`. Nie da się w nim:
-
-- sprawdzić napisu (`string`), np. `case "atak":`. To błąd kompilacji,
-- sprawdzić liczby z ułamkiem (`double`),
-- sprawdzić przedziału, np. „od 1 do 10”. Do tego służy `if` z warunkiem złożonym.
-
-Gdy potrzebujesz czegoś z tej listy, wróć do łańcucha `if` / `else if`.
+`switch` działa tylko na **liczbach całkowitych i znakach**. Napisu (`string`), liczby z ułamkiem ani przedziału („od 1 do 10”) w nim nie sprawdzisz. Do tego służy łańcuch `if` / `else if`.
 
 <NaWykladzie slajd="W02, slajdy 19–22" pojecie="Switch">
-Na wykładzie składnia to `switch (zmienna)` z kolejnymi `case wartosc1:`, `case wartosc2:` … `case wartoscN:`, każdy zakończony `break;`, i `default:` na końcu. Schemat blokowy pokazuje `switch` jako ciąg pytań „czy równe wartości 1?”, „czy równe wartości 2?”. Każda odpowiedź T prowadzi do instrukcji i `break`, a ostatnie N do instrukcji domyślnych.
-
-Przykład z wykładu (`WeekDays.cpp`) zamienia numer od 1 do 7 na nazwę dnia tygodnia po angielsku, a w `default` wypisuje „Wrong number or wrong character”. Slajd 22 pokazuje **równoważność**: ten sam program zapisany łańcuchem `if` / `else if`. Każdy `switch` da się zamienić na `if`. Odwrotnie nie zawsze, bo `switch` nie sprawdzi przedziału ani napisu.
+Na wykładzie: `switch (zmienna)` z kolejnymi `case wartosc1:` … `case wartoscN:`, każdy zakończony `break;`, i `default:` na końcu. Przykład `WeekDays.cpp` zamienia numer od 1 do 7 na nazwę dnia tygodnia. Slajd 22 pokazuje **równoważność**: ten sam program zapisany łańcuchem `if` / `else if`.
 </NaWykladzie>
-
-<Cwiczenie
-  plik="lekcja-3/wasd"
-  typ="napisz"
-  poziom={2}
-  testy={[
-    { wejscie: "w\n", oczekiwane: "Idziesz na północ.", opis: "w" },
-    { wejscie: "W\n", oczekiwane: "Idziesz na północ.", opis: "W (wielka litera)" },
-    { wejscie: "a\n", oczekiwane: "Idziesz na zachód.", opis: "a" },
-    { wejscie: "S\n", oczekiwane: "Idziesz na południe.", opis: "S (wielka litera)" },
-    { wejscie: "d\n", oczekiwane: "Idziesz na wschód.", nieOczekiwane: ["Nie ma"], opis: "d" },
-    { wejscie: "x\n", oczekiwane: "Nie ma takiego kierunku.", nieOczekiwane: ["Idziesz"], opis: "x" },
-  ]}
-  wymagania={{ zawiera: ["switch", "case", "break", "default"] }}
->
-Gracz steruje bohaterem klawiszami jak w grach komputerowych: `w` to północ, `s` południe, `a` zachód, `d` wschód. Wielkie litery mają działać tak samo. Dla innych znaków program wypisuje „Nie ma takiego kierunku.”. Komunikaty:
-
-```text
-Idziesz na północ.
-Idziesz na południe.
-Idziesz na zachód.
-Idziesz na wschód.
-Nie ma takiego kierunku.
-```
-
-<Podpowiedz>
-Znaki przy `case` piszemy w apostrofach: `case 'w':`. Dla wielkiej litery dopisz drugą etykietę zaraz pod pierwszą: `case 'W':`.
-</Podpowiedz>
-
-<Dlaczego>
-`char` to liczba (kod znaku), więc `switch` może go sprawdzać. Dwie etykiety jedna pod drugą to zamierzone przechodzenie do następnego `case`: pierwsza nie ma instrukcji, więc obie wartości trafiają do tego samego kodu. `break` na końcu każdej grupy nie pozwala programowi przejść do kolejnego kierunku.
-</Dlaczego>
-</Cwiczenie>
 
 <Quiz>
   <Pytanie
@@ -151,18 +92,12 @@ Znaki przy `case` piszemy w apostrofach: `case 'w':`. Dla wielkiej litery dopisz
       "Błąd kompilacji",
     ]}
     poprawna={1}
-    wyjasnienie="case wskazuje tylko miejsce startu. Bez break program przechodzi do instrukcji kolejnych case, aż trafi na break albo na koniec switch."
+    wyjasnienie="case wskazuje tylko miejsce startu. Bez break program przechodzi do instrukcji kolejnych case."
   />
   <Pytanie
     pytanie="Której zmiennej nie można sprawdzić instrukcją switch?"
     odpowiedzi={["int wybor", "char klawisz", "string komenda"]}
     poprawna={2}
-    wyjasnienie="switch działa tylko na liczbach całkowitych i znakach. Napisy trzeba porównywać w if."
-  />
-  <Pytanie
-    pytanie="Kiedy wykona się default?"
-    odpowiedzi={["Zawsze na końcu", "Gdy żaden case nie pasuje", "Gdy zmienna równa się 0"]}
-    poprawna={1}
-    wyjasnienie="default to przypadek domyślny, odpowiednik końcowego else."
+    wyjasnienie="switch działa tylko na liczbach całkowitych i znakach."
   />
 </Quiz>

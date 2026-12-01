@@ -1,8 +1,8 @@
 ---
 title: Scenariusz zajęć
 nav: Scenariusz zajęć
-description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu. Przygotowanie sali i plan B, gdyby kompilator w przeglądarce nie zadziałał.
-czas: 5
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu.
+czas: 4
 dlaProwadzacego: true
 ---
 
@@ -10,54 +10,31 @@ dlaProwadzacego: true
 Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
 </Ramka>
 
-Materiału jest więcej, niż zmieści się w jednym bloku, i tak ma być. Na sali pokazujemy to, co najtrudniejsze, i dajemy czas na ćwiczenia. Teoria do doczytania i reszta ćwiczeń idą do domu.
-
 ## Przed zajęciami
 
-- **Otwórz lekcję na komputerze prowadzącego** i uruchom dowolny program. Kompilator pobierze się raz (około 21 MB) i zostanie w przeglądarce.
-- **Studenci otwierają lekcję na początku zajęć.** Pobieranie zaczyna się, gdy pierwszy edytor pojawi się na ekranie. Przy kilkunastu osobach naraz chwilę to potrwa, więc lepiej nie zaczynać od ćwiczenia z edytorem w pierwszej minucie.
-- **Plan B:** każdy edytor ma przycisk „OnlineGDB”. Kopiuje kod i otwiera kompilator online. Wystarczy wkleić kod (Ctrl+V) i kliknąć Run.
-- **Rzutnik:** edytor ma czcionkę 13 px. Na rzutniku warto powiększyć stronę (Ctrl i plus) do 125–150%.
+- **Studenci otwierają lekcję na początku zajęć.** Kompilator (około 21 MB) pobiera się w tle i zostaje w przeglądarce.
+- **Plan B:** przycisk „OnlineGDB” przy każdym edytorze.
+- **Rzutnik:** powiększ stronę (Ctrl i plus) do 125–150%.
 
 ## Na sali
 
-| część | co robimy | gdzie |
-|---|---|---|
-| Start | po co C++ w grach, jak działa edytor, pierwszy „Uruchom” | Wstęp lekcji |
-| Cykl rozwoju programu | taśma z etapami, wprowadzanie błędów, „Zepsuj na trzy sposoby” | Od kodu do programu |
-| Hello World | rozbiór elementów, ekran tytułowy, brak średnika | Pierwszy program |
-| Zmienne i typy | pudełka, `=` to nie równość, sprawdzanie nazw, „pudełka typów” | Zmienne i nazwy, Typy wbudowane |
-| Dzielenie | `7 / 2`, podział łupu na żywo, `++` krok po kroku | Działania |
-| Logika | drzwi lochu i tabela prawdy | Porównania i logika |
-| cin i cout | kreator postaci, studenci wpisują własne dane | cin i cout |
-| Ćwiczenia | 1–8 z zestawu końcowego, każda osoba we własnym tempie | Ćwiczenia |
-
-Moduł „Przypisanie i bity” można omówić w kilka minut: tabela `+=` i program ze statusami. Operatory bitowe są na wykładzie, ale w ćwiczeniach ich nie wymagamy.
+| część | co robimy |
+|---|---|
+| Od kodu do programu | taśma z etapami i „Zepsuj na trzy sposoby” |
+| Pierwszy program | rozbiór elementów, ekran tytułowy, brak średnika |
+| Zmienne i typy | pudełka, `=` to nie równość, „pudełka typów” |
+| Działania | „ile to 7 / 2?” przed uruchomieniem, podział łupu, `++` krok po kroku |
+| Logika i cin/cout | drzwi lochu, kreator postaci z danymi od studentów |
+| Ćwiczenia | 1–5 z zestawu końcowego, każda osoba we własnym tempie |
 
 ## Do domu
 
-- ćwiczenia 9–14 z zestawu końcowego,
-- boss „Karta postaci”,
-- zadanie domowe: sklep z miksturami, czas wyprawy, portret bohatera.
+Ćwiczenia 6–8, boss „Karta postaci” i dwa zadania domowe.
 
 ## Na co uważać
 
-- **Dzielenie całkowite** to najczęstsza pułapka. Warto zapytać salę „ile to 7 / 2?” przed uruchomieniem programu.
-- **Przewidywanie przed uruchomieniem.** Ćwiczenia „Przewidź” działają tylko wtedy, gdy student najpierw wpisze odpowiedź. Na sali można zbierać przewidywania głosowaniem, zanim ktoś kliknie „Sprawdź”.
-- **`bool` wypisuje się jako 1 i 0.** Dla wielu osób to zaskoczenie, a wraca w każdej następnej lekcji.
-- **Testy porównują tekst co do znaku.** Gdy test nie przechodzi „mimo dobrego wyniku”, zwykle chodzi o brakującą spację albo inne słowo w opisie. Panel testu pokazuje obok siebie oczekiwany i otrzymany tekst.
+- **Dzielenie całkowite** to najczęstsza pułapka.
+- **`bool` wypisuje się jako 1 i 0.** Wraca w każdej następnej lekcji.
+- **Testy porównują tekst co do znaku.** Gdy test nie przechodzi „mimo dobrego wyniku”, zwykle brakuje spacji albo słowo jest inne.
 
-## Zgodność z wykładem
-
-| wykład W01 | moduł lekcji |
-|---|---|
-| slajdy 15–17: historia C++, cykl rozwoju programu | Od kodu do programu |
-| slajdy 18–20: Hello World, znaki specjalne | Pierwszy program |
-| slajdy 21–23: identyfikator | Zmienne i nazwy |
-| slajdy 24–26: typy wbudowane, rozmiary i zakresy | Typy wbudowane |
-| slajdy 27 i 31: operatory arytmetyczne, `++` i `--` | Działania |
-| slajd 28: operatory relacyjne i logiczne | Porównania i logika |
-| slajdy 29–30: operatory bitowe i przypisania | Przypisanie i bity |
-| slajdy 32–34: `cout`, `cin`, `std::` | cin i cout |
-
-Slajdy 1–14 (rodzaje i generacje języków programowania) były omówione na wykładzie i ta lekcja ich nie powtarza.
+Lekcja obejmuje slajdy 15–34 wykładu W01. Rodzaje i generacje języków (slajdy 1–14) były na wykładzie.

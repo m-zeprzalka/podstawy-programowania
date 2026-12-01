@@ -1,65 +1,47 @@
 ---
 title: "Ćwiczenia: zestaw końcowy"
 nav: Ćwiczenia
-description: Dwanaście zadań z automatycznym sprawdzaniem. Łańcuchy warunków, switch, operator ?:, przedziały i klasyczne zadania z wykładu przerobione na grę.
-czas: 70
+description: Osiem zadań z automatycznym sprawdzaniem. Łańcuchy warunków, switch, przedziały i klasyczne zadania z wykładu przerobione na grę.
+czas: 45
 ---
 
-<Cel>Przećwiczyć wszystkie instrukcje warunkowe i nauczyć się testować programy na każdym przypadku.</Cel>
+<Cel>Przećwiczyć instrukcje warunkowe i nauczyć się testować programy na każdym przypadku.</Cel>
 
-Zasady są takie same jak w lekcji 2: najpierw myśl, potem pisz, a „Jak o tym myśleć” i „Podpowiedź” otwieraj dopiero wtedy, gdy utkniesz. Testy w tej lekcji sprawdzają też, czy program **nie** wypisał czegoś, czego nie powinien, np. komunikatu z pominiętej gałęzi.
+Najpierw pomyśl, potem pisz. Testy sprawdzają też, czy program **nie** wypisał czegoś, czego nie powinien, np. komunikatu z pominiętej gałęzi.
 
-<Wskazowka tytul="Jak testować samodzielnie">
-Zanim klikniesz „Sprawdź”, uruchom program kilka razy z wartościami **na granicach** warunków. Przy `x >= 5` sprawdź 4, 5 i 6. Większość błędów w warunkach siedzi właśnie na granicy.
+<Wskazowka tytul="Testuj granice">
+Zanim klikniesz „Sprawdź”, uruchom program dla wartości **na granicach** warunków. Przy `x >= 5` sprawdź 4, 5 i 6.
 </Wskazowka>
 
-## Przewidź
-
-### 1. Łańcuch i osobny if
+## 1. Łańcuch i osobny if
 
 <Przewidz
   plik="lekcja-3/cw-przewidz-lancuch"
   wynik={"BE"}
   poziom={1}
 >
-Bohater ma 45 punktów życia. Program wypisuje litery bez spacji i bez nowej linii pomiędzy. Co pojawi się na ekranie?
+Bohater ma 45 punktów życia. Program wypisuje litery bez spacji. Co pojawi się na ekranie?
 
 <Dlaczego>
-W łańcuchu `if` / `else if` wygrywa pierwszy prawdziwy warunek: 45 nie jest większe od 70, ale jest większe od 40, więc „B”. Reszta łańcucha jest pomijana, mimo że `zycie > 20` też jest prawdą. Drugi `if` to osobna instrukcja, sprawdzana niezależnie: 45 > 20, więc „E”.
+W łańcuchu wygrywa pierwszy prawdziwy warunek: 45 > 40, więc „B”, a reszta łańcucha jest pomijana. Drugi `if` to osobna instrukcja: 45 > 20, więc „E”.
 </Dlaczego>
 </Przewidz>
 
-### 2. Brakujące break
+## 2. Brakujące break
 
 <Przewidz
   plik="lekcja-3/cw-przewidz-switch"
   wynik={"Miecz Topór"}
   poziom={2}
 >
-Zbrojownia wydaje broń według poziomu bohatera. Bohater ma 2. poziom. Co wypisze program?
+Zbrojownia wydaje broń według poziomu. Bohater ma 2. poziom. Co wypisze program?
 
 <Dlaczego>
-`switch` skacze do `case 2:` i wypisuje „Miecz ”. Brakuje tam `break`, więc program idzie dalej i wypisuje też „Topór ” z `case 3:`. Tam stoi `break`, więc „Nic” z `default` już się nie pojawi. `case 1:` jest wyżej, więc program go w ogóle nie odwiedza.
+`switch` skacze do `case 2:` i wypisuje „Miecz”. Nie ma tam `break`, więc wypisuje też „Topór” z `case 3:`. Tam jest `break`, więc „Nic” się nie pojawi.
 </Dlaczego>
 </Przewidz>
 
-### 3. Operator ?: i priorytety
-
-<Przewidz
-  plik="lekcja-3/cw-przewidz-terner"
-  wynik={"Pełna sakiewka\nZostajesz"}
-  poziom={2}
->
-Bohater ma 120 sztuk złota i nie ma mapy. Co wypisze program?
-
-<Dlaczego>
-120 ≥ 100, więc pierwsza linia to „Pełna sakiewka”. W drugiej `?:` ma najniższy priorytet, więc najpierw liczy się cały warunek `maMape || zloto > 200`: brak mapy (fałsz) i 120 > 200 (fałsz) daje fałsz. Wybrana jest wartość po dwukropku: „Zostajesz”.
-</Dlaczego>
-</Przewidz>
-
-## Znajdź błąd
-
-### 4. Niedokończony warunek
+## 3. Niedokończony warunek
 
 <ZnajdzBlad
   plik="lekcja-3/cw-niedokonczony-warunek"
@@ -75,20 +57,19 @@ Bohater ma 120 sztuk złota i nie ma mapy. Co wypisze program?
 Bohatera trzeba leczyć, gdy ma więcej niż 0 i mniej niż 100 punktów życia. Program się nie kompiluje.
 
 <Dlaczego>
-W mowie mówimy „większe od zera i mniejsze od stu”, ale C++ potrzebuje dwóch pełnych porównań. `&&` łączy dwa osobne warunki, a `< 100` bez lewej strony nie jest warunkiem. Kompilator zgłasza *expected expression*.
+W mowie mówimy „większe od zera i mniejsze od stu”, ale C++ potrzebuje dwóch pełnych porównań połączonych `&&`.
 </Dlaczego>
 </ZnajdzBlad>
 
-### 5. Lub zamiast i
+## 4. Lub zamiast i
 
 <ZnajdzBlad
   plik="lekcja-3/cw-lub-zamiast-i"
   zlaLinia={10}
-  wyjasnienie="Z || warunek jest prawdziwy dla każdej liczby: każda jest ≥ 3 lub < 5 (a 3 i 4 spełniają oba warunki). „Między” to oba warunki naraz, czyli &&."
+  wyjasnienie="Z || warunek jest prawdziwy dla każdej liczby: każda jest ≥ 3 lub < 5. „Między” to oba warunki naraz, czyli &&."
   poziom={2}
   testy={[
     { wejscie: "4\n", oczekiwane: "Trafiasz z łuku.", opis: "odległość 4" },
-    { wejscie: "3\n", oczekiwane: "Trafiasz z łuku.", opis: "odległość 3" },
     { wejscie: "1\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 1" },
     { wejscie: "5\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 5" },
   ]}
@@ -96,32 +77,61 @@ W mowie mówimy „większe od zera i mniejsze od stu”, ale C++ potrzebuje dw�
 Łuk trafia cele w odległości od 3 do 5 pól (5 już za daleko), ale program twierdzi, że trafia wszystko.
 
 <Dlaczego>
-Narysuj oba warunki na osi: `>= 3` to wszystko od 3 w prawo, `< 5` to wszystko na lewo od 5. Razem pokrywają całą oś, więc `||` jest zawsze prawdziwe. Przedział „między” to część wspólna, czyli `&&`.
+`>= 3` obejmuje wszystko od 3 w prawo, a `< 5` wszystko na lewo od 5. Razem pokrywają całą oś. Przedział „między” to część wspólna, czyli `&&`.
 </Dlaczego>
 </ZnajdzBlad>
 
-### 6. Else bez pary
+## 5. Bilans walki
 
-<ZnajdzBlad
-  plik="lekcja-3/cw-srednik-i-else"
-  zlaLinia={10}
-  wyjasnienie="Średnik po nawiasie kończy if. Blok w klamrach stoi osobno, więc else nie ma już swojego if. Kompilator zgłasza błąd dopiero przy else."
+<Cwiczenie
+  plik="lekcja-3/bilans-walki"
+  typ="przerob"
   poziom={2}
   testy={[
-    { wejscie: "60\n", oczekiwane: "Kupujesz łuk.", nieOczekiwane: ["Za mało"], opis: "60 złota" },
-    { wejscie: "20\n", oczekiwane: "Za mało złota.", nieOczekiwane: ["Kupujesz"], opis: "20 złota" },
+    { wejscie: "40\n25\n", oczekiwane: "Wygrywasz walkę.", nieOczekiwane: ["Remis", "Przegrywasz"], opis: "40 zadanych, 25 otrzymanych" },
+    { wejscie: "30\n30\n", oczekiwane: "Remis.", nieOczekiwane: ["Wygrywasz", "Przegrywasz"], opis: "po równo" },
+    { wejscie: "10\n55\n", oczekiwane: "Przegrywasz walkę.", nieOczekiwane: ["Remis", "Wygrywasz"], opis: "10 zadanych, 55 otrzymanych" },
   ]}
+  wymagania={{ zawiera: ["else if"] }}
 >
-Kompilator zgłasza błąd przy słowie `else`, ale przyczyna jest gdzie indziej. Kliknij linię, w której naprawdę jest błąd.
+Funkcja signum z wykładu w wersji z gry. Po walce program porównuje obrażenia zadane i otrzymane: gdy zadane są większe, wypisuje „Wygrywasz walkę.”, gdy równe „Remis.”, a gdy mniejsze „Przegrywasz walkę.”.
+
+<Podpowiedz>
+Policz bilans: `zadane - otrzymane`. Dodatni to wygrana, zero to remis, ujemny to przegrana. Ostatni przypadek nie potrzebuje warunku: wystarczy `else`.
+</Podpowiedz>
 
 <Dlaczego>
-`if (zloto >= 50);` to kompletna instrukcja `if` z instrukcją pustą. Następujący po niej blok w klamrach jest zwykłym, osobnym blokiem. `else` musi stać zaraz po bloku `if`, a tu stoi po czymś innym, więc kompilator nie wie, do czego go przypiąć. To dobry przykład na to, że miejsce zgłoszenia błędu i jego przyczyna mogą być w różnych liniach.
+Trzy wyniki wykluczają się nawzajem, więc pasuje łańcuch `if` / `else if` / `else`. To dokładnie funkcja signum, tylko z innymi napisami.
 </Dlaczego>
-</ZnajdzBlad>
+</Cwiczenie>
 
-## Napisz
+## 6. Tarcza z trzech desek
 
-### 7. Podium od najlepszego
+<Cwiczenie
+  plik="lekcja-3/cw-tarcza"
+  typ="przerob"
+  poziom={2}
+  testy={[
+    { wejscie: "3 4 5\n", oczekiwane: "Z tych desek zbijesz tarczę.", opis: "3, 4, 5" },
+    { wejscie: "5 5 5\n", oczekiwane: "Z tych desek zbijesz tarczę.", opis: "5, 5, 5" },
+    { wejscie: "1 2 3\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "1, 2, 3 (płasko)" },
+    { wejscie: "10 2 3\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "10, 2, 3" },
+    { wejscie: "3 10 4\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "3, 10, 4" },
+  ]}
+  wymagania={{ zawiera: ["&&"] }}
+>
+W przykładach do wykładu jest zadanie: „sprawdź, czy z trzech wartości można zbudować trójkąt”. U nas kowal zbija trójkątną tarczę z trzech desek. Da się, gdy **każde dwie deski razem są dłuższe od trzeciej**. Program wypisuje „Z tych desek zbijesz tarczę.” albo „Te deski nie pasują.”.
+
+<Podpowiedz>
+To trzy porównania naraz: `a + b > c`, `a + c > b` i `b + c > a`, połączone `&&`.
+</Podpowiedz>
+
+<Dlaczego>
+Jedno niespełnione porównanie wystarczy, żeby trójkąt się nie domknął, więc warunki łączy `&&`. Test `1 2 3` sprawdza granicę: deski leżą płasko w jednej linii.
+</Dlaczego>
+</Cwiczenie>
+
+## 7. Podium od najlepszego
 
 <Cwiczenie
   plik="lekcja-3/cw-podium-malejaco"
@@ -135,162 +145,45 @@ Kompilator zgłasza błąd przy słowie `else`, ale przyczyna jest gdzie indziej
     { wejscie: "30 10 20\n", oczekiwane: "30 20 10", opis: "30 10 20" },
     { wejscie: "30 20 10\n", oczekiwane: "30 20 10", opis: "30 20 10" },
     { wejscie: "5 1 5\n", oczekiwane: "5 5 1", opis: "dwa równe wyniki" },
-    { wejscie: "7 7 7\n", oczekiwane: "7 7 7", opis: "trzy równe wyniki" },
   ]}
   wymagania={{ zawiera: ["if", "else"] }}
 >
-Klasyczne zadanie z wykładu: posortuj trzy liczby. Tym razem podium ma pokazać wyniki **od najlepszego**: największa liczba pierwsza. Program wczytuje trzy liczby i wypisuje je w jednej linii, oddzielone spacjami, np. `30 20 10`.
-
-<JakMyslec>
-Weź program `podium.cpp` z modułu o zagnieżdżonych `if` i zastanów się, co się zmieni, gdy kolejność ma być odwrotna. Wystarczy odwrócić kierunek porównań, a układ zagnieżdżeń zostaje ten sam. Na koniec przejdź w myślach wszystkie 6 ułożeń.
-</JakMyslec>
+Klasyczne zadanie z wykładu: posortuj trzy liczby. Tym razem podium pokazuje wyniki **od najlepszego**. Program wczytuje trzy liczby i wypisuje je w jednej linii, np. `30 20 10`.
 
 <Podpowiedz>
-Zacznij od `if (a >= b)`. W tej gałęzi wiesz, że `a` stoi przed `b`. Zostaje pytanie, gdzie wstawić `c`: przed `a`, między `a` a `b` czy za `b`.
+Weź schemat podium z modułu „Zagnieżdżone if” i odwróć kierunek porównań. Układ zagnieżdżeń zostaje ten sam. Zacznij od `if (a >= b)`.
 </Podpowiedz>
 
 <Dlaczego>
-Sortowanie trzech liczb ma sześć możliwych wyników, więc schemat ma sześć bloków „wypisz” i potrzebuje kilku zagnieżdżonych pytań. Testy sprawdzają każde ułożenie osobno. Błąd w jednym warunku często psuje tylko jedno czy dwa z nich, a przy trzech testach łatwo go przeoczyć. Przy remisie kolejność równych liczb nie ma znaczenia, więc `>=` i `>` dają tu ten sam wynik. Testy `5 1 5` i `7 7 7` sprawdzają, czy przy równych liczbach program trafia do którejś gałęzi i wypisuje wszystkie trzy liczby.
+Sortowanie trzech liczb ma sześć możliwych wyników, więc testy sprawdzają każde ułożenie osobno. Błąd w jednym warunku często psuje tylko jedno albo dwa z nich.
 </Dlaczego>
 </Cwiczenie>
 
-### 8. Tarcza z trzech desek
+## 8. Sterowanie WASD
 
 <Cwiczenie
-  plik="lekcja-3/cw-tarcza"
-  typ="przerob"
-  poziom={2}
-  testy={[
-    { wejscie: "3 4 5\n", oczekiwane: "Z tych desek zbijesz tarczę.", opis: "3, 4, 5" },
-    { wejscie: "5 5 5\n", oczekiwane: "Z tych desek zbijesz tarczę.", opis: "5, 5, 5" },
-    { wejscie: "1 2 3\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "1, 2, 3 (płasko)" },
-    { wejscie: "10 2 3\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "10, 2, 3" },
-    { wejscie: "2 3 10\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "2, 3, 10" },
-    { wejscie: "3 10 4\n", oczekiwane: "Te deski nie pasują.", nieOczekiwane: ["zbijesz"], opis: "3, 10, 4" },
-  ]}
-  wymagania={{ zawiera: ["&&"] }}
->
-W przykładach do wykładu jest zadanie: „pobierz od użytkownika trzy wartości i sprawdź, czy można zbudować z nich trójkąt”. U nas kowal zbija trójkątną tarczę z trzech desek. Da się to zrobić tylko wtedy, gdy **każde dwie deski razem są dłuższe od trzeciej**. Program wypisuje „Z tych desek zbijesz tarczę.” albo „Te deski nie pasują.”.
-
-<JakMyslec>
-„Każde dwie razem dłuższe od trzeciej” to trzy porównania: `a + b > c`, `a + c > b` i `b + c > a`. Wszystkie muszą być prawdziwe naraz.
-</JakMyslec>
-
-<Dlaczego>
-Wystarczy jedno niespełnione porównanie, żeby trójkąt się „nie domknął”, więc trzy warunki łączy `&&`. Test `1 2 3` sprawdza przypadek graniczny: 1 + 2 = 3, czyli deski leżą płasko w jednej linii. Znak `>` zamiast `>=` odrzuca taki „trójkąt”.
-</Dlaczego>
-</Cwiczenie>
-
-### 9. Sklep w karczmie
-
-<Cwiczenie
-  plik="lekcja-3/cw-sklep"
-  typ="napisz"
-  poziom={3}
-  testy={[
-    { wejscie: "1\n150\n", oczekiwane: "Kupujesz miecz. Zostało złota: 30", opis: "miecz, 150 złota w sakiewce" },
-    { wejscie: "1\n100\n", oczekiwane: "Za mało złota.", nieOczekiwane: ["Kupujesz"], opis: "miecz, 100 złota w sakiewce" },
-    { wejscie: "2\n80\n", oczekiwane: "Kupujesz tarczę. Zostało złota: 0", opis: "tarcza, złota w sam raz" },
-    { wejscie: "3\n29\n", oczekiwane: "Za mało złota.", nieOczekiwane: ["Kupujesz"], opis: "mikstura, 29 złota w sakiewce" },
-    { wejscie: "3\n45\n", oczekiwane: "Kupujesz miksturę. Zostało złota: 15", nieOczekiwane: ["tarczę", "miecz"], opis: "mikstura, 45 złota w sakiewce" },
-    { wejscie: "5\n500\n", oczekiwane: "Nie ma takiego towaru.", nieOczekiwane: ["Kupujesz"], opis: "wybór 5" },
-  ]}
-  wymagania={{ zawiera: ["switch", "break", "default", "if"] }}
->
-Sklep ma trzy towary: miecz (120 złota), tarczę (80) i miksturę (30). Program wczytuje wybór i złoto gracza. Gdy gracza stać, wypisuje np. „Kupujesz miecz. Zostało złota: 30”. Gdy nie: „Za mało złota.”. Dla wyboru spoza listy: „Nie ma takiego towaru.”.
-
-<JakMyslec>
-Wybór towaru to `switch`. W każdym `case` jest osobne pytanie „czy stać gracza?”, czyli `if-else` wewnątrz `case`. Pamiętaj o `break` na końcu każdego przypadku.
-</JakMyslec>
-
-<Dlaczego>
-`switch` rozdziela program na trzy towary, a `if` w każdym `case` sprawdza złoto. Instrukcje można dowolnie zagnieżdżać. Test „tarcza, złota w sam raz” sprawdza granicę: przy 80 złota gracza stać na tarczę, więc warunek to `>=`, a nie `>`.
-</Dlaczego>
-</Cwiczenie>
-
-### 10. Pora dnia w grze
-
-<Cwiczenie
-  plik="lekcja-3/cw-pora-dnia"
+  plik="lekcja-3/wasd"
   typ="napisz"
   poziom={2}
   testy={[
-    { wejscie: "0\n", oczekiwane: "Noc", opis: "0:00" },
-    { wejscie: "5\n", oczekiwane: "Noc", opis: "5:00" },
-    { wejscie: "6\n", oczekiwane: "Rano", nieOczekiwane: ["Noc"], opis: "6:00" },
-    { wejscie: "11\n", oczekiwane: "Rano", nieOczekiwane: ["Dzień"], opis: "11:00" },
-    { wejscie: "12\n", oczekiwane: "Dzień", nieOczekiwane: ["Rano"], opis: "12:00" },
-    { wejscie: "17\n", oczekiwane: "Dzień", nieOczekiwane: ["Wieczór"], opis: "17:00" },
-    { wejscie: "18\n", oczekiwane: "Wieczór", opis: "18:00" },
-    { wejscie: "23\n", oczekiwane: "Wieczór", opis: "23:00" },
-    { wejscie: "24\n", oczekiwane: "Zła godzina.", nieOczekiwane: ["Wieczór"], opis: "24" },
-    { wejscie: "-1\n", oczekiwane: "Zła godzina.", nieOczekiwane: ["Noc"], opis: "-1" },
-  ]}
-  wymagania={{ zawiera: ["else if"] }}
->
-Gra zmienia oświetlenie zależnie od pory dnia. Program wczytuje godzinę od 0 do 23 i wypisuje „Noc” (0–5), „Rano” (6–11), „Dzień” (12–17) albo „Wieczór” (18–23). Dla innych liczb wypisuje „Zła godzina.”.
-
-<JakMyslec>
-Najpierw odrzuć złe dane: godzina mniejsza od 0 **lub** większa od 23. Potem ułóż progi od najmniejszego: `<= 5`, `<= 11`, `<= 17`. To, co zostanie, to wieczór. Dzięki kolejności w łańcuchu nie musisz pisać obu końców każdego przedziału.
-</JakMyslec>
-
-<Dlaczego>
-Łańcuch `else if` sprawdza warunki po kolei. Gdy program dochodzi do `godzina <= 11`, wiadomo już, że godzina jest poprawna i większa od 5, więc wystarczy jeden koniec przedziału. Testy sprawdzają obie granice każdej pory dnia.
-</Dlaczego>
-</Cwiczenie>
-
-### 11. Cios krytyczny
-
-<Cwiczenie
-  plik="lekcja-3/cw-krytyk"
-  typ="uzupelnij"
-  poziom={1}
-  testy={[
-    { wejscie: "20 7\n", oczekiwane: "Obrażenia: 14", opis: "rzut 20, atak 7" },
-    { wejscie: "19 7\n", oczekiwane: "Obrażenia: 7", opis: "rzut 19, atak 7" },
-    { wejscie: "1 10\n", oczekiwane: "Obrażenia: 10", opis: "rzut 1, atak 10" },
-  ]}
-  wymagania={{ zawiera: ["?"], nieZawiera: ["if"] }}
->
-Przy rzucie 20 bohater zadaje cios krytyczny: podwójny atak. Przy każdym innym rzucie zwykły atak. Zamień `0` w linii z `obrazenia` na wyrażenie z operatorem `?:`.
-
-<Dlaczego>
-`(rzut == 20) ? atak * 2 : atak` daje wartość, którą od razu zapisujemy w zmiennej. `if-else` też by tu zadziałał, ale potrzebowałby kilku linii i dwóch przypisań.
-</Dlaczego>
-</Cwiczenie>
-
-### 12. Pory roku w królestwie
-
-<Cwiczenie
-  plik="lekcja-3/cw-pory-roku"
-  typ="przerob"
-  poziom={2}
-  testy={[
-    { wejscie: "1\n", oczekiwane: "W królestwie trwa zima.", opis: "styczeń" },
-    { wejscie: "12\n", oczekiwane: "W królestwie trwa zima.", opis: "grudzień" },
-    { wejscie: "3\n", oczekiwane: "W królestwie trwa wiosna.", nieOczekiwane: ["zima"], opis: "marzec" },
-    { wejscie: "8\n", oczekiwane: "W królestwie trwa lato.", nieOczekiwane: ["jesień"], opis: "sierpień" },
-    { wejscie: "11\n", oczekiwane: "W królestwie trwa jesień.", nieOczekiwane: ["zima"], opis: "listopad" },
-    { wejscie: "13\n", oczekiwane: "Nie ma takiego miesiąca.", nieOczekiwane: ["trwa"], opis: "13" },
+    { wejscie: "w\n", oczekiwane: "Idziesz na północ.", opis: "w" },
+    { wejscie: "W\n", oczekiwane: "Idziesz na północ.", opis: "W (wielka litera)" },
+    { wejscie: "a\n", oczekiwane: "Idziesz na zachód.", opis: "a" },
+    { wejscie: "S\n", oczekiwane: "Idziesz na południe.", opis: "S" },
+    { wejscie: "d\n", oczekiwane: "Idziesz na wschód.", nieOczekiwane: ["Nie ma"], opis: "d" },
+    { wejscie: "x\n", oczekiwane: "Nie ma takiego kierunku.", nieOczekiwane: ["Idziesz"], opis: "x" },
   ]}
   wymagania={{ zawiera: ["switch", "case", "break", "default"] }}
 >
-W przykładach do wykładu jest zadanie „pobierz liczbę i zamień na nazwę miesiąca”. W grze zamieniamy numer miesiąca na porę roku w królestwie: zima to grudzień, styczeń i luty, wiosna marzec–maj, lato czerwiec–sierpień, jesień wrzesień–listopad. Komunikat ma postać „W królestwie trwa zima.”. Dla innych liczb: „Nie ma takiego miesiąca.”.
+Gracz steruje bohaterem klawiszami: `w` to północ, `s` południe, `a` zachód, `d` wschód. Wielkie litery działają tak samo, a inne znaki dają „Nie ma takiego kierunku.”. Komunikaty: „Idziesz na północ.”, „Idziesz na południe.”, „Idziesz na zachód.”, „Idziesz na wschód.”.
 
 <Podpowiedz>
-Kilka `case` jeden pod drugim daje tę samą reakcję:
-```cpp
-case 12:
-case 1:
-case 2:
-    cout << "W królestwie trwa zima." << endl;
-    break;
-```
+Znaki przy `case` piszemy w apostrofach: `case 'w':`. Dla wielkiej litery dopisz drugą etykietę zaraz pod pierwszą: `case 'W':`.
 </Podpowiedz>
 
 <Dlaczego>
-Etykiety bez instrukcji „przepuszczają” program do następnej etykiety, aż do pierwszego kodu. Dzięki temu 12, 1 i 2 trafiają do tej samej linii. To najczęstsza sytuacja, w której brak `break` jest zamierzony.
+`char` to liczba, więc `switch` może go sprawdzać. Dwie etykiety jedna pod drugą prowadzą do tego samego kodu, a `break` nie pozwala przejść do kolejnego kierunku.
 </Dlaczego>
 </Cwiczenie>
 
-Gotowe? Czas na bossa: strażnika mostu, który łączy wszystkie instrukcje warunkowe w jednej rundzie gry.
+Gotowe? Czas na bossa: strażnika mostu.

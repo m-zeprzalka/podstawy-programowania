@@ -1,77 +1,76 @@
 ---
-title: Ściąga z lekcji 2
+title: Ściąga i słowniczek
 nav: Ściąga
-description: Wszystkie zapisy z lekcji na jednej stronie, do wydrukowania. Budowa programu, typy, działania, porównania, cin i cout.
+description: Najważniejsze zapisy z lekcji na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
 czas: 5
 ---
 
 <Cel>Mieć pod ręką wszystkie zapisy z lekcji.</Cel>
 
-<Sciaga tytul="Budowa programu">
+<Sciaga tytul="Program, zmienne, typy">
 
 | zapis | co znaczy |
 |---|---|
-| `#include <iostream>` | dyrektywa preprocesora: dołącz bibliotekę wejścia i wyjścia |
-| `#include <string>` | dołącz typ `string` (napisy) |
-| `using namespace std;` | pisz `cout` zamiast `std::cout` |
-| `int main() { … }` | tu zaczyna się program. Na wykładzie: `int main(int argc, char** argv)` |
+| `#include <iostream>` + `using namespace std;` | dołącz `cout` i `cin` |
+| `int main() { … return 0; }` | tu zaczyna się i kończy program |
 | `;` | koniec instrukcji |
-| `// komentarz`, `/* … */` | notatka dla ludzi |
-| `return 0;` | koniec programu, kod 0 oznacza sukces |
-| kod `.cpp` → preprocesor → kompilator → linker → `.exe` | cykl rozwoju programu |
+| `int zloto = 50;` | zmienna z wartością początkową |
+| `const int MAKS = 100;` | stała |
+| `bool`, `char`, `int`, `double` | prawda/fałsz, znak, liczba całkowita, liczba z ułamkiem |
+| `sizeof(int)` | rozmiar typu w bajtach (`4`) |
+| `int x = 3.99;` | ułamek ucięty: `3` |
+| nazwy | litery, cyfry, `_`, nie od cyfry, nie słowo kluczowe |
 
 </Sciaga>
 
-<Sciaga tytul="Zmienne i typy">
+<Sciaga tytul="Działania, porównania, cin i cout">
 
 | zapis | co znaczy |
 |---|---|
-| `int zloto;` | deklaracja: utwórz zmienną |
-| `zloto = 50;` | przypisanie: włóż wartość |
-| `int zycie = 100;` | deklaracja z inicjalizacją |
-| `const int MAKS = 100;` | stała: wartości nie da się zmienić |
-| `bool` | `true` albo `false`. `cout` wypisuje 1 albo 0 |
-| `char` | jeden znak w apostrofach: `'W'`. 1 bajt |
-| `int` | liczba całkowita. 4 bajty, ok. ±2 mld |
-| `float` / `double` | liczba z ułamkiem (z kropką: `0.25`). 4 / 8 bajtów |
-| `sizeof(int)` | rozmiar typu w bajtach |
-| `int x = 3.99;` | ułamek zostaje ucięty: `x` to 3 |
-| nazwy | litery, cyfry, `_`. Nie od cyfry, nie słowo kluczowe, wielkość liter ma znaczenie |
-
-</Sciaga>
-
-<Sciaga tytul="Działania i porównania">
-
-| zapis | co znaczy |
-|---|---|
-| `+ - * / %` | działania. `%` to reszta z dzielenia |
-| `7 / 2` | `3`: dzielenie całkowite ucina ułamek |
-| `7.0 / 2`, `static_cast<double>(x) / 2` | `3.5`: dzielenie z ułamkiem |
-| `x++`, `++x` | zwiększ o 1. `x++` oddaje starą wartość, `++x` nową |
-| `x += 5;` | `x = x + 5;` (tak samo `-=`, `*=`, `/=`, `%=`) |
+| `7 / 2` i `7.0 / 2` | `3` (bez reszty) i `3.5` |
+| `7 % 2` | reszta z dzielenia: `1` |
+| `x++`, `++x` | zwiększ o 1 (`x++` oddaje starą wartość) |
+| `x += 5;` | `x = x + 5;` |
 | `== != < <= > >=` | porównania, wynik to `bool` |
 | `&&`, `\|\|`, `!` | i, lub, nie |
-| `x = 5` a `x == 5` | przypisanie a porównanie |
-| `& \| ^ ~ << >>` | operatory bitowe |
+| `cout << "Złoto: " << zloto << endl;` | wypisz tekst i wartość |
+| `cin >> sila;` | wczytaj wartość |
+| `cout << (a > b);` | porównanie w `cout` w nawiasie |
+| `boolalpha` | `cout` pisze `true`/`false` zamiast 1/0 |
 
 </Sciaga>
 
-<Sciaga tytul="cin i cout">
-
-| zapis | co znaczy |
-|---|---|
-| `cout << "Złoto: " << zloto << endl;` | wypisz napis i wartość, potem nowa linia |
-| `"\n"`, `endl` | nowa linia |
-| `"\t"`, `"\""`, `"\\"` | tabulator, cudzysłów, ukośnik wsteczny w napisie |
-| `cin >> sila;` | wczytaj wartość do zmiennej |
-| `cin >> a >> b;` | wczytaj dwie wartości |
-| `cin >> imie;` | wczytaj jedno słowo do `string` |
-| `cout << (a > b);` | porównanie w `cout` zawsze w nawiasie |
-| `cout << boolalpha;` | wypisuj `bool` jako `true`/`false` |
-| `std::cout`, `std::cin` | wersja bez `using namespace std;` |
-
-</Sciaga>
-
-<Wskazowka tytul="Do druku">
 Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
-</Wskazowka>
+
+## Słowniczek PL–EN
+
+Polskie nazwy są takie jak na wykładzie, a angielskie przydają się w komunikatach kompilatora.
+
+<Slowniczek
+  hasla={[
+    ["błąd kompilacji", "compile error"],
+    ["błąd logiczny", "logic error"],
+    ["deklaracja", "declaration"],
+    ["dyrektywa preprocesora", "preprocessor directive"],
+    ["dzielenie całkowite", "integer division"],
+    ["dzielenie modulo, reszta z dzielenia", "modulo, remainder"],
+    ["funkcja main", "main function"],
+    ["identyfikator", "identifier"],
+    ["inkrementacja, dekrementacja", "increment, decrement"],
+    ["kod źródłowy", "source code"],
+    ["kompilator", "compiler"],
+    ["linker", "linker"],
+    ["napis, łańcuch znaków", "string"],
+    ["operator logiczny", "logical operator"],
+    ["operator relacyjny", "relational operator"],
+    ["plik wykonywalny", "executable"],
+    ["przepełnienie", "overflow"],
+    ["przestrzeń nazw", "namespace"],
+    ["przypisanie", "assignment"],
+    ["słowo kluczowe", "keyword"],
+    ["stała", "constant"],
+    ["strumień", "stream"],
+    ["typ danych", "data type"],
+    ["zmienna", "variable"],
+  ]}
+/>

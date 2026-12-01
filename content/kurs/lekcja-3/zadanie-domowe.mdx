@@ -1,13 +1,13 @@
 ---
 title: Zadanie domowe
 nav: Zadanie domowe
-description: Trzy programy z automatycznym sprawdzaniem. Rzadkość łupu, kalkulator alchemika na switch i zejście do podziemi z zagnieżdżonymi warunkami.
-czas: 45
+description: Dwa programy z automatycznym sprawdzaniem. Rzadkość łupu na łańcuchu else if i kalkulator alchemika na switch.
+czas: 30
 ---
 
-<Cel>Samodzielnie napisać trzy programy z łańcuchem `else if`, instrukcją `switch` i zagnieżdżonymi warunkami.</Cel>
+<Cel>Samodzielnie napisać program z łańcuchem `else if` i program z instrukcją `switch`.</Cel>
 
-Każde zadanie ma testy. Zanim klikniesz „Sprawdź”, uruchom program samodzielnie dla wartości na granicach warunków.
+Zanim klikniesz „Sprawdź”, uruchom program samodzielnie dla wartości na granicach warunków.
 
 ## 1. Rzadkość łupu
 
@@ -25,7 +25,7 @@ Każde zadanie ma testy. Zanim klikniesz „Sprawdź”, uruchom program samodzi
   ]}
   wymagania={{ zawiera: ["else if"] }}
 >
-Gra ocenia znaleziony przedmiot po jego wartości w złocie: poniżej 100 to „Zwykły”, od 100 „Rzadki”, od 300 „Epicki”, a od 1000 „Legendarny”. Wartość ujemna to „Błędna wartość.”. Program wczytuje wartość i wypisuje jedno słowo (albo komunikat o błędzie).
+Gra ocenia przedmiot po jego wartości w złocie: poniżej 100 to „Zwykły”, od 100 „Rzadki”, od 300 „Epicki”, od 1000 „Legendarny”. Wartość ujemna to „Błędna wartość.”.
 
 <Podpowiedz>
 Najpierw odrzuć wartość ujemną. Potem ułóż progi od najwyższego: 1000, 300, 100. To, co zostanie, jest zwykłe.
@@ -48,46 +48,13 @@ Najpierw odrzuć wartość ujemną. Potem ułóż progi od najwyższego: 1000, 3
   ]}
   wymagania={{ zawiera: ["switch", "case", "default"] }}
 >
-Alchemik liczy proporcje składników. Program wczytuje działanie w jednej linii, np. `6 * 7`: liczbę, znak działania i drugą liczbę. Liczby mogą mieć ułamek. Program wypisuje „Wynik: …” dla `+`, `-`, `*` i `/`. Przy dzieleniu przez zero wypisuje „Nie dziel przez zero!”, a dla innego znaku „Nieznane działanie.”.
+Program wczytuje działanie w jednej linii, np. `6 * 7`: liczbę, znak i drugą liczbę (liczby mogą mieć ułamek). Wypisuje „Wynik: …” dla `+`, `-`, `*` i `/`. Przy dzieleniu przez zero wypisuje „Nie dziel przez zero!”, a dla innego znaku „Nieznane działanie.”.
 
 <Podpowiedz>
-Znak działania jest typu `char`, więc pasuje do `switch`. Etykiety zapisz w apostrofach: `case '+':`. W `case '/':` potrzebny jest jeszcze `if`, który sprawdzi dzielnik.
+Znak działania jest typu `char`, więc pasuje do `switch`: `case '+':`. W `case '/':` potrzebny jest jeszcze `if`, który sprawdzi dzielnik.
 </Podpowiedz>
-</Cwiczenie>
-
-## 3. Zejście do podziemi
-
-<Cwiczenie
-  plik="lekcja-3/dom-podziemia"
-  typ="napisz"
-  poziom={3}
-  testy={[
-    { wejscie: "0 0\n", oczekiwane: "Jesteś na powierzchni.", opis: "piętro 0" },
-    { wejscie: "-2 1\n", oczekiwane: "Widzisz drogę w ciemności.", opis: "piętro −2 z pochodnią" },
-    { wejscie: "-1 0\n", oczekiwane: "Jest ciemno, ale przez kraty wpada trochę światła.", opis: "piętro −1 bez pochodni" },
-    { wejscie: "-3 0\n", oczekiwane: "Jest zupełnie ciemno. Wracasz na górę.", opis: "piętro −3 bez pochodni" },
-    { wejscie: "-5 1\n", oczekiwane: "Nie ma takiego piętra.", nieOczekiwane: ["Widzisz"], opis: "piętro −5" },
-    { wejscie: "1 0\n", oczekiwane: "Nie ma takiego piętra.", nieOczekiwane: ["powierzchni"], opis: "piętro 1" },
-  ]}
-  wymagania={{ zawiera: ["if", "else"] }}
->
-Podziemia zamku mają trzy piętra: −1, −2 i −3. Program wczytuje numer piętra i to, czy bohater ma pochodnię (`1` albo `0`). Zasady:
-
-- piętro spoza zakresu od −3 do 0: „Nie ma takiego piętra.”,
-- piętro 0: „Jesteś na powierzchni.”,
-- pod ziemią z pochodnią: „Widzisz drogę w ciemności.”,
-- pod ziemią bez pochodni, na piętrze −1: „Jest ciemno, ale przez kraty wpada trochę światła.”,
-- pod ziemią bez pochodni, głębiej: „Jest zupełnie ciemno. Wracasz na górę.”.
-
-<JakMyslec>
-Najpierw rozstrzygnij, gdzie jest bohater: poza zakresem, na powierzchni czy pod ziemią. Pochodnia ma znaczenie tylko pod ziemią, więc pytanie o nią to zagnieżdżony `if` w gałęzi „pod ziemią”.
-</JakMyslec>
 </Cwiczenie>
 
 ## Jak oddać
 
-Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod każdego programu przyciskiem kopiowania nad edytorem i zapisz w osobnych plikach `.cpp`.
-
-<DlaProwadzacego tytul="Ocenianie">
-Wszystkie trzy zadania sprawdzają testy, także pod kątem komunikatów, które nie powinny się pojawić. Przy ocenie warto zajrzeć do kodu: czy warunki są ułożone w sensownej kolejności, czy w zadaniu 3 pytanie o pochodnię jest zagnieżdżone, a nie powtórzone w każdej gałęzi, i czy zmienne mają czytelne nazwy.
-</DlaProwadzacego>
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

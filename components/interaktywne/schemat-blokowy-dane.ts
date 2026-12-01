@@ -10,7 +10,14 @@ export type Wartosci = Record<string, number>
 
 export type Kawalek = { rodzaj: "wyjscie" | "wejscie"; tekst: string }
 
-export type TypWezla = "start" | "stop" | "wejscie" | "wyjscie" | "decyzja"
+export type TypWezla =
+  | "start"
+  | "stop"
+  | "wejscie"
+  | "wyjscie"
+  | "decyzja"
+  /** Prostokąt: zwykła instrukcja, np. `runda++`. */
+  | "instrukcja"
 
 export type Punkt = readonly [number, number]
 
@@ -22,10 +29,18 @@ export type Wezel = {
   y: number
   w: number
   h: number
-  /** Linie tekstu. Przy wejściu/wyjściu pierwsza linia to szary dopisek. */
+  /**
+   * Linie tekstu. Przy wejściu/wyjściu (i instrukcji z dwiema liniami)
+   * pierwsza linia to szary dopisek.
+   */
   tekst: string[]
   /** Numery linii kodu (od 0), które odpowiadają temu blokowi. */
   linie: number[]
+  /**
+   * Fragment linii kodu, który ten blok wykonuje (np. `i++` z nagłówka
+   * pętli for). W trybie krokowym jest wyróżniony w bieżącej linii.
+   */
+  fragment?: string
 }
 
 export type Napis = {
@@ -63,17 +78,26 @@ export type Warunek = {
   wynik: boolean
 }
 
+/** Wartości zmiennych; `null` to zmienna bez wartości. */
+export type Zmienne = Record<string, number | null>
+
 export type Krok = {
   wezel: string
   opis: string
   warunek?: Warunek
   wyjscie?: Kawalek[]
+  /** Który obrót pętli trwa (od 1). Poza pętlą brak. */
+  obrot?: number
+  /** Zmienne po tym kroku. Brak = bez zmian od poprzedniego kroku. */
+  zmienne?: Zmienne
 }
 
 export type Przebieg = {
   kroki: Krok[]
   /** Dodatkowa uwaga do całego przebiegu. */
   notatka?: string
+  /** Ile razy wykonało się ciało pętli. */
+  obroty?: number
 }
 
 export type Schemat = {
@@ -85,9 +109,12 @@ export type Schemat = {
   /** Punkty, w których łączą się strzałki. */
   kropki: Punkt[]
   ramki?: Ramka[]
-  uruchom: (we: Wartosci) => Przebieg
+  /** Liczby wejściowe i (opcjonalnie) ciąg liczb wpisywanych po kolei. */
+  uruchom: (we: Wartosci, ciag?: number[]) => Przebieg
   /** Wyjaśnienie, gdy jakiś blok jest nieosiągalny. */
   nieosiagalne?: string
+  /** Schemat z pętlą: `warunek` to id rombu z warunkiem pętli. */
+  petla?: { warunek: string }
 }
 
 export type ZmiennaWejsciowa = {
@@ -96,6 +123,19 @@ export type ZmiennaWejsciowa = {
   min: number
   max: number
   start: number
+  podpowiedz?: string
+}
+
+/** Ciąg liczb, które użytkownik wpisuje po kolei (np. wybory w menu). */
+export type CiagWejsciowy = {
+  nazwa: string
+  etykieta: string
+  min: number
+  max: number
+  /** Najwięcej liczb w ciągu. */
+  maks: number
+  start: number[]
+  przyklady: number[][]
   podpowiedz?: string
 }
 
@@ -115,9 +155,15 @@ export type ProgramSchematu = {
   zmienne: ZmiennaWejsciowa[]
   /** Przełącznik zmieniający program (np. wersja z błędem). */
   wariant?: { etykieta: string; opis: string }
+  /** Wejście w postaci ciągu liczb (zamiast albo obok `zmienne`). */
+  ciag?: CiagWejsciowy
+  /** Krótka uwaga pod kodem, np. o średniku po `while (…);`. */
+  uwagaKodu?: string
   schemat: (wariant: boolean) => Schemat
   /** Wszystkie wejścia, na których liczymy, które bloki są osiągalne. */
   dziedzina: Wartosci[]
+  /** Ciągi do tego samego liczenia (dla programów z `ciag`). */
+  dziedzinaCiagu?: number[][]
   testy?: Testy
 }
 
@@ -206,6 +252,14 @@ const pion = (z: Wezel, d: Wezel, galaz?: "T" | "N"): Krawedz => ({
   galaz,
   trasa: [dol(z), gora(d)],
 })
+
+/** Polska odmiana po liczebniku, np. 1 obrót, 2 obroty, 5 obrotów. */
+export function odmiana(n: number, formy: readonly [string, string, string]) {
+  if (n === 1) return formy[0]
+  const r10 = n % 10
+  const r100 = n % 100
+  return r10 >= 2 && r10 <= 4 && (r100 < 12 || r100 > 14) ? formy[1] : formy[2]
+}
 
 const tak = (b: boolean) => (b ? "T" : "N")
 const prawdaFalsz = (b: boolean) => (b ? "prawdziwy" : "fałszywy")
@@ -1330,6 +1384,673 @@ function schematSwitch(bezBreak: boolean): Schemat {
   }
 }
 
+/* ---------- pętle: wspólne ---------- */
+
+/** Odmiana „po 3 obrotach” (miejscownik). */
+const poObrotach = (n: number) =>
+  `${n} ${odmiana(n, ["obrocie", "obrotach", "obrotach"])}`
+
+/**
+ * Strzałka powrotu: z lewego boku bloku `z` w lewo do szyny `x`, potem
+ * dalej po punktach `reszta` (w górę i z powrotem w prawo).
+ */
+function powrot(
+  z: Wezel,
+  d: Wezel,
+  x: number,
+  reszta: Punkt[],
+  galaz?: "T" | "N",
+  napisy: Napis[] = []
+): Krawedz {
+  return {
+    z: z.id,
+    do: d.id,
+    galaz,
+    trasa: [lewo(z), [x, z.y], ...reszta],
+    napisy,
+  }
+}
+
+/* ---------- 6. while: rundy walki ---------- */
+
+const KOD_WHILE = [
+  "#include <iostream>",
+  "using namespace std;",
+  "",
+  "int main()",
+  "{",
+  "    int ileRund;",
+  '    cout << "Ile rund walki? ";',
+  "    cin >> ileRund;",
+  "",
+  "    int runda = 1;",
+  "    while (runda <= ileRund)",
+  "    {",
+  '        cout << "Runda " << runda << endl;',
+  "        runda++;",
+  "    }",
+  '    cout << "Koniec walki." << endl;',
+  "    return 0;",
+  "}",
+]
+
+function schematWhile(): Schemat {
+  const kod = fragment(KOD_WHILE)
+  const CX = 170
+  const SZYNA_L = 20
+  const SZYNA_P = 300
+  const ZLACZE = 434
+  const [start, stop] = startStop(CX, 22, 530)
+  const wej = wezel(
+    "wej",
+    "wejscie",
+    CX,
+    76,
+    150,
+    36,
+    ["wczytaj", "ileRund"],
+    [nr(kod, "int ileRund"), nr(kod, "Ile rund"), nr(kod, "cin >>")]
+  )
+  const init = wezel(
+    "init",
+    "instrukcja",
+    CX,
+    136,
+    130,
+    32,
+    ["int runda = 1"],
+    [nr(kod, "int runda")]
+  )
+  const war = wezel(
+    "war",
+    "decyzja",
+    CX,
+    224,
+    180,
+    76,
+    ["runda <= ileRund"],
+    [nr(kod, "while (")]
+  )
+  const runda = wezel(
+    "runda",
+    "wyjscie",
+    CX,
+    318,
+    170,
+    42,
+    ["wypisz", "„Runda ”, runda"],
+    [nrLinii(kod, "{"), nr(kod, '"Runda "')]
+  )
+  const inc = wezel(
+    "inc",
+    "instrukcja",
+    CX,
+    386,
+    100,
+    32,
+    ["runda++"],
+    [nr(kod, "runda++"), nrLinii(kod, "}")]
+  )
+  const koniec = wezel(
+    "koniec",
+    "wyjscie",
+    CX,
+    470,
+    170,
+    42,
+    ["wypisz", "„Koniec walki.”"],
+    [nr(kod, "Koniec walki")]
+  )
+  return {
+    kod,
+    szer: 316,
+    wys: 552,
+    wezly: [start, wej, init, war, runda, inc, koniec, stop],
+    krawedzie: [
+      pion(start, wej),
+      pion(wej, init),
+      pion(init, war),
+      {
+        ...pion(war, runda, "T"),
+        napisy: [{ tekst: "T", x: CX + 8, y: 280, wyrownanie: "start" }],
+      },
+      pion(runda, inc),
+      powrot(inc, war, SZYNA_L, [[SZYNA_L, war.y], lewo(war)], undefined, [
+        { tekst: "powrót", x: 50, y: war.y - 6 },
+      ]),
+      {
+        z: "war",
+        do: "koniec",
+        galaz: "N",
+        trasa: [
+          prawo(war),
+          [SZYNA_P, war.y],
+          [SZYNA_P, ZLACZE],
+          [CX, ZLACZE],
+          gora(koniec),
+        ],
+        napisy: [{ tekst: "N", x: 272, y: war.y - 7, wyrownanie: "start" }],
+      },
+      pion(koniec, stop),
+    ],
+    kropki: [],
+    ramki: [
+      {
+        rx: 66,
+        ry: 290,
+        rw: 208,
+        rh: 122,
+        tekst: "ciało pętli",
+        x: 68,
+        y: 285,
+        wyrownanie: "start",
+      },
+    ],
+    petla: { warunek: "war" },
+    uruchom: ({ ileRund: n }) => {
+      const kroki: Krok[] = [
+        { wezel: "start", opis: "Program startuje od funkcji main." },
+        {
+          wezel: "wej",
+          opis: `Program pyta o liczbę rund i wczytuje ${n} do zmiennej ileRund.`,
+          wyjscie: [
+            { rodzaj: "wyjscie", tekst: "Ile rund walki? " },
+            { rodzaj: "wejscie", tekst: `${n}\n` },
+          ],
+          zmienne: { ileRund: n },
+        },
+        {
+          wezel: "init",
+          opis: "Program tworzy licznik `runda` i ustawia go na 1.",
+          zmienne: { ileRund: n, runda: 1 },
+        },
+      ]
+      let r = 1
+      let obroty = 0
+      for (;;) {
+        const w = r <= n
+        kroki.push({
+          wezel: "war",
+          obrot: w ? obroty + 1 : undefined,
+          opis: w
+            ? `Warunek \`runda <= ileRund\`, czyli \`${r} <= ${n}\`, jest prawdziwy (T). Program wchodzi do ciała pętli.`
+            : obroty === 0
+              ? `Warunek \`${r} <= ${n}\` jest fałszywy (N) już przy pierwszym sprawdzeniu. Ciało pętli nie wykonuje się ani razu.`
+              : `Warunek \`${r} <= ${n}\` jest fałszywy (N). Pętla kończy się po ${poObrotach(obroty)}.`,
+          warunek: {
+            kod: "runda <= ileRund",
+            podstawienia: [`${r} <= ${n}`],
+            wynik: w,
+          },
+        })
+        if (!w) break
+        obroty++
+        kroki.push({
+          wezel: "runda",
+          obrot: obroty,
+          opis: `Program wypisuje „Runda ${r}”.`,
+          wyjscie: [{ rodzaj: "wyjscie", tekst: `Runda ${r}\n` }],
+        })
+        r++
+        kroki.push({
+          wezel: "inc",
+          obrot: obroty,
+          opis: `\`runda++\` zwiększa licznik o 1, teraz runda = ${r}. Program wraca do warunku.`,
+          zmienne: { ileRund: n, runda: r },
+        })
+      }
+      kroki.push(
+        {
+          wezel: "koniec",
+          opis: "Program wychodzi z pętli i wypisuje „Koniec walki.”.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "Koniec walki.\n" }],
+        },
+        { wezel: "stop", opis: "Koniec programu." }
+      )
+      return {
+        kroki,
+        obroty,
+        notatka:
+          obroty === 0
+            ? "Warunek jest fałszywy od razu, więc ciało pętli nie wykonuje się ani razu. Program od razu wypisuje „Koniec walki.”."
+            : "Warunek jest sprawdzany o 1 raz więcej, niż jest obrotów. Ostatnie sprawdzenie daje N i kończy pętlę.",
+      }
+    },
+  }
+}
+
+/* ---------- 7. do-while: menu gry ---------- */
+
+const MENU = "1. Graj  0. Wyjdź"
+
+const KOD_DO_WHILE = [
+  "#include <iostream>",
+  "using namespace std;",
+  "",
+  "int main()",
+  "{",
+  "    int wybor;",
+  "    do",
+  "    {",
+  `        cout << "${MENU}" << endl;`,
+  "        cin >> wybor;",
+  "    } while (wybor != 0);",
+  '    cout << "Do zobaczenia!" << endl;',
+  "    return 0;",
+  "}",
+]
+
+function schematDoWhile(): Schemat {
+  const kod = fragment(KOD_DO_WHILE)
+  const CX = 170
+  const SZYNA_L = 20
+  const ZLACZE = 112
+  const [start, stop] = startStop(CX, 22, 458)
+  const dekl = wezel(
+    "dekl",
+    "instrukcja",
+    CX,
+    76,
+    110,
+    32,
+    ["int wybor"],
+    [nr(kod, "int wybor")]
+  )
+  const menu = wezel(
+    "menu",
+    "wyjscie",
+    CX,
+    154,
+    200,
+    42,
+    ["wypisz", `„${MENU}”`],
+    [nrLinii(kod, "do"), nrLinii(kod, "{"), nr(kod, MENU)]
+  )
+  const wej = wezel(
+    "wej",
+    "wejscie",
+    CX,
+    222,
+    140,
+    36,
+    ["wczytaj", "wybor"],
+    [nr(kod, "cin >>")]
+  )
+  const war = wezel(
+    "war",
+    "decyzja",
+    CX,
+    308,
+    150,
+    72,
+    ["wybor != 0"],
+    [nr(kod, "while (")]
+  )
+  const koniec = wezel(
+    "koniec",
+    "wyjscie",
+    CX,
+    398,
+    170,
+    42,
+    ["wypisz", "„Do zobaczenia!”"],
+    [nr(kod, "Do zobaczenia")]
+  )
+  return {
+    kod,
+    szer: 300,
+    wys: 480,
+    wezly: [start, dekl, menu, wej, war, koniec, stop],
+    krawedzie: [
+      pion(start, dekl),
+      pion(dekl, menu),
+      pion(menu, wej),
+      pion(wej, war),
+      powrot(
+        war,
+        menu,
+        SZYNA_L,
+        [[SZYNA_L, ZLACZE], [CX, ZLACZE], gora(menu)],
+        "T",
+        [
+          {
+            tekst: "T",
+            x: war.x - war.w / 2 - 6,
+            y: war.y - 7,
+            wyrownanie: "end",
+          },
+          { tekst: "powrót", x: 62, y: ZLACZE - 6 },
+        ]
+      ),
+      {
+        ...pion(war, koniec, "N"),
+        napisy: [
+          {
+            tekst: "N",
+            x: CX + 8,
+            y: war.y + war.h / 2 + 15,
+            wyrownanie: "start",
+          },
+        ],
+      },
+      pion(koniec, stop),
+    ],
+    kropki: [[CX, ZLACZE]],
+    ramki: [
+      {
+        rx: 60,
+        ry: 124,
+        rw: 220,
+        rh: 126,
+        tekst: "ciało pętli",
+        x: 278,
+        y: 119,
+        wyrownanie: "end",
+      },
+    ],
+    petla: { warunek: "war" },
+    uruchom: (_, ciag = [0]) => {
+      const kroki: Krok[] = [
+        { wezel: "start", opis: "Program startuje od funkcji main." },
+        {
+          wezel: "dekl",
+          opis: "Program tworzy zmienną `wybor`. Na razie nie ma ona wartości.",
+          zmienne: { wybor: null },
+        },
+      ]
+      let obroty = 0
+      let wybor: number
+      do {
+        obroty++
+        kroki.push({
+          wezel: "menu",
+          obrot: obroty,
+          opis:
+            obroty === 1
+              ? "Pętla do-while od razu wykonuje ciało, bez sprawdzania warunku. Program wypisuje menu."
+              : "Program znowu wypisuje menu.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: `${MENU}\n` }],
+        })
+        const zListy = obroty <= ciag.length
+        wybor = zListy ? ciag[obroty - 1] : 0
+        kroki.push({
+          wezel: "wej",
+          obrot: obroty,
+          opis: zListy
+            ? `Gracz wpisuje ${wybor}. Program wczytuje tę liczbę do zmiennej \`wybor\`.`
+            : "Liczby z listy się skończyły, więc gracz wpisuje 0.",
+          wyjscie: [{ rodzaj: "wejscie", tekst: `${wybor}\n` }],
+          zmienne: { wybor },
+        })
+        const w = wybor !== 0
+        kroki.push({
+          wezel: "war",
+          obrot: obroty,
+          opis: w
+            ? `Warunek \`wybor != 0\`, czyli \`${wybor} != 0\`, jest prawdziwy (T). Program wraca na początek ciała pętli.`
+            : "Warunek `0 != 0` jest fałszywy (N). Pętla się kończy.",
+          warunek: {
+            kod: "wybor != 0",
+            podstawienia: [`${wybor} != 0`],
+            wynik: w,
+          },
+        })
+      } while (wybor !== 0)
+      kroki.push(
+        {
+          wezel: "koniec",
+          opis: "Program wypisuje „Do zobaczenia!”.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "Do zobaczenia!\n" }],
+        },
+        { wezel: "stop", opis: "Koniec programu." }
+      )
+      const notatka =
+        (obroty === 1
+          ? "Gracz od razu wpisuje 0, a menu i tak pokazuje się raz. Ciało pętli do-while wykonuje się zawsze co najmniej raz."
+          : "Warunek stoi na końcu, więc ciało pętli do-while wykonuje się zawsze co najmniej raz.") +
+        (ciag.length > obroty
+          ? " Liczby po pierwszym 0 nie są już wczytywane."
+          : "")
+      return { kroki, obroty, notatka }
+    },
+  }
+}
+
+/* ---------- 8. for: pasek życia ---------- */
+
+const KOD_FOR = [
+  "#include <iostream>",
+  "using namespace std;",
+  "",
+  "int main()",
+  "{",
+  "    int zycie;",
+  '    cout << "Życie (0-10): ";',
+  "    cin >> zycie;",
+  "",
+  '    cout << "[";',
+  "    for (int i = 0; i < zycie; i++)",
+  "    {",
+  '        cout << "#";',
+  "    }",
+  '    cout << "]" << endl;',
+  "    return 0;",
+  "}",
+]
+
+function schematFor(): Schemat {
+  const kod = fragment(KOD_FOR)
+  const CX = 170
+  const SZYNA_L = 20
+  const SZYNA_P = 285
+  const ZLACZE = 492
+  const naglowek = nr(kod, "for (")
+  const [start, stop] = startStop(CX, 22, 588)
+  const wej = wezel(
+    "wej",
+    "wejscie",
+    CX,
+    76,
+    150,
+    36,
+    ["wczytaj", "zycie"],
+    [nr(kod, "int zycie"), nr(kod, "Życie (0-10)"), nr(kod, "cin >>")]
+  )
+  const otwarcie = wezel(
+    "otwarcie",
+    "wyjscie",
+    CX,
+    138,
+    120,
+    42,
+    ["wypisz", "„[”"],
+    [nr(kod, 'cout << "["')]
+  )
+  const init = {
+    ...wezel(
+      "init",
+      "instrukcja",
+      CX,
+      204,
+      120,
+      40,
+      ["start", "int i = 0"],
+      [naglowek]
+    ),
+    fragment: "int i = 0",
+  }
+  const war = {
+    ...wezel("war", "decyzja", CX, 292, 150, 72, ["i < zycie"], [naglowek]),
+    fragment: "i < zycie",
+  }
+  const znak = wezel(
+    "znak",
+    "wyjscie",
+    CX,
+    382,
+    110,
+    42,
+    ["wypisz", "„#”"],
+    [nrLinii(kod, "{"), nr(kod, 'cout << "#"'), nrLinii(kod, "}")]
+  )
+  const inc = {
+    ...wezel(
+      "inc",
+      "instrukcja",
+      CX,
+      448,
+      100,
+      40,
+      ["krok", "i++"],
+      [naglowek]
+    ),
+    fragment: "i++",
+  }
+  const zamkniecie = wezel(
+    "zamkniecie",
+    "wyjscie",
+    CX,
+    528,
+    120,
+    42,
+    ["wypisz", "„]”"],
+    [nr(kod, 'cout << "]"')]
+  )
+  return {
+    kod,
+    szer: 312,
+    wys: 610,
+    wezly: [start, wej, otwarcie, init, war, znak, inc, zamkniecie, stop],
+    krawedzie: [
+      pion(start, wej),
+      pion(wej, otwarcie),
+      pion(otwarcie, init),
+      {
+        ...pion(init, war),
+        napisy: [
+          {
+            tekst: "warunek kontynuacji",
+            x: CX + 14,
+            y: 250,
+            wyrownanie: "start",
+          },
+        ],
+      },
+      {
+        ...pion(war, znak, "T"),
+        napisy: [{ tekst: "T", x: CX + 8, y: 343, wyrownanie: "start" }],
+      },
+      pion(znak, inc),
+      powrot(inc, war, SZYNA_L, [[SZYNA_L, war.y], lewo(war)], undefined, [
+        { tekst: "powrót", x: 57, y: war.y - 6 },
+      ]),
+      {
+        z: "war",
+        do: "zamkniecie",
+        galaz: "N",
+        trasa: [
+          prawo(war),
+          [SZYNA_P, war.y],
+          [SZYNA_P, ZLACZE],
+          [CX, ZLACZE],
+          gora(zamkniecie),
+        ],
+        napisy: [{ tekst: "N", x: 253, y: war.y - 7, wyrownanie: "start" }],
+      },
+      pion(zamkniecie, stop),
+    ],
+    kropki: [],
+    ramki: [
+      {
+        rx: 80,
+        ry: 353,
+        rw: 180,
+        rh: 58,
+        tekst: "ciało pętli",
+        x: 82,
+        y: 348,
+        wyrownanie: "start",
+      },
+    ],
+    petla: { warunek: "war" },
+    uruchom: ({ zycie: z }) => {
+      const kroki: Krok[] = [
+        { wezel: "start", opis: "Program startuje od funkcji main." },
+        {
+          wezel: "wej",
+          opis: `Program wczytuje ${z} do zmiennej zycie.`,
+          wyjscie: [
+            { rodzaj: "wyjscie", tekst: "Życie (0-10): " },
+            { rodzaj: "wejscie", tekst: `${z}\n` },
+          ],
+          zmienne: { zycie: z },
+        },
+        {
+          wezel: "otwarcie",
+          opis: "Program wypisuje „[”, czyli początek paska.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "[" }],
+        },
+        {
+          wezel: "init",
+          opis: "Start pętli: `int i = 0` tworzy licznik `i`. Ta część wykonuje się tylko raz.",
+          zmienne: { zycie: z, i: 0 },
+        },
+      ]
+      let i = 0
+      let obroty = 0
+      for (;;) {
+        const w = i < z
+        kroki.push({
+          wezel: "war",
+          obrot: w ? obroty + 1 : undefined,
+          opis: w
+            ? `Warunek kontynuacji \`i < zycie\`, czyli \`${i} < ${z}\`, jest prawdziwy (T). Pętla działa dalej.`
+            : obroty === 0
+              ? `Warunek kontynuacji \`${i} < ${z}\` jest fałszywy (N) już na starcie. Ciało pętli nie wykonuje się ani razu.`
+              : `Warunek kontynuacji \`${i} < ${z}\` jest fałszywy (N). Pętla się kończy.`,
+          warunek: {
+            kod: "i < zycie",
+            podstawienia: [`${i} < ${z}`],
+            wynik: w,
+          },
+        })
+        if (!w) break
+        obroty++
+        kroki.push({
+          wezel: "znak",
+          obrot: obroty,
+          opis: "Program wypisuje jeden znak „#”.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "#" }],
+        })
+        i++
+        kroki.push({
+          wezel: "inc",
+          obrot: obroty,
+          opis: `Krok: \`i++\` zwiększa \`i\` o 1, teraz i = ${i}. Program wraca do warunku.`,
+          zmienne: { zycie: z, i },
+        })
+      }
+      kroki.push(
+        {
+          wezel: "zamkniecie",
+          opis: "Pętla jest skończona, a licznik `i` już nie istnieje. Program wypisuje „]” i kończy linię.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "]\n" }],
+          zmienne: { zycie: z },
+        },
+        { wezel: "stop", opis: "Koniec programu." }
+      )
+      return {
+        kroki,
+        obroty,
+        notatka:
+          obroty === 0
+            ? "Warunek `0 < 0` jest fałszywy od razu, więc pasek jest pusty: `[]`."
+            : `Ciało pętli wykonuje się ${z} ${odmiana(z, ["raz", "razy", "razy"])}, więc pasek ma ${z} ${odmiana(z, ["znak", "znaki", "znaków"])} #.`,
+      }
+    },
+  }
+}
+
 /* ---------- rejestr ---------- */
 
 export const PROGRAMY_SCHEMATU = {
@@ -1431,6 +2152,64 @@ export const PROGRAMY_SCHEMATU = {
     schemat: schematSwitch,
     dziedzina: zakres("wybor", 0, 9),
   },
+  while: {
+    tytul: "Pętla while: rundy walki",
+    opis: "Pętla while powtarza ciało, dopóki warunek jest prawdziwy. Ustaw liczbę rund i zobacz, ile razy program wraca do warunku.",
+    zmienne: [
+      {
+        nazwa: "ileRund",
+        etykieta: "Liczba rund",
+        min: 0,
+        max: 6,
+        start: 3,
+        podpowiedz: "Sprawdź też 0.",
+      },
+    ],
+    stopka:
+      "Bez runda++ warunek byłby zawsze prawdziwy i pętla nie skończyłaby się nigdy.",
+    schemat: () => schematWhile(),
+    dziedzina: zakres("ileRund", 0, 6),
+  },
+  "do-while": {
+    tytul: "Pętla do-while: menu gry",
+    opis: "Menu gry pokazuje się co najmniej raz. Wybierz, co wpisuje gracz, i zobacz, kiedy pętla się kończy.",
+    zmienne: [],
+    ciag: {
+      nazwa: "wybor",
+      etykieta: "Co wpisuje gracz",
+      min: 0,
+      max: 9,
+      maks: 6,
+      start: [1, 1, 0],
+      przyklady: [[0], [1, 0], [1, 1, 0]],
+      podpowiedz:
+        "Liczby od 0 do 9 oddzielone spacją, najwyżej 6. Gdy się skończą, gracz wpisuje 0.",
+    },
+    uwagaKodu:
+      "Po `while (wybor != 0)` stoi średnik `;`. W pętli do-while jest obowiązkowy.",
+    stopka:
+      "while sprawdza warunek przed ciałem pętli, a do-while dopiero po nim.",
+    schemat: () => schematDoWhile(),
+    dziedzina: [{}],
+    dziedzinaCiagu: [[0], [1, 0]],
+  },
+  for: {
+    tytul: "Pętla for: pasek życia",
+    opis: "Pętla for rysuje pasek życia bohatera. Ma trzy części: start, warunek kontynuacji i krok.",
+    zmienne: [
+      {
+        nazwa: "zycie",
+        etykieta: "Życie",
+        min: 0,
+        max: 10,
+        start: 4,
+      },
+    ],
+    stopka:
+      "for (start; warunek kontynuacji; krok). Pętla działa, dopóki warunek jest prawdziwy.",
+    schemat: () => schematFor(),
+    dziedzina: zakres("zycie", 0, 10),
+  },
 } satisfies Record<string, ProgramSchematu>
 
 export type ProgramSchematuId = keyof typeof PROGRAMY_SCHEMATU
@@ -1459,16 +2238,22 @@ export function krawedzKroku(s: Schemat, kroki: Krok[], i: number) {
 }
 
 /** Bloki i strzałki, do których program nie dochodzi dla żadnego wejścia. */
-export function nieosiagalne(s: Schemat, dziedzina: Wartosci[]) {
+export function nieosiagalne(
+  s: Schemat,
+  dziedzina: Wartosci[],
+  ciagi: (number[] | undefined)[] = [undefined]
+) {
   const wezly = new Set<string>()
   const krawedzie = new Set<Krawedz>()
   for (const we of dziedzina) {
-    const { kroki } = s.uruchom(we)
-    kroki.forEach((k, i) => {
-      wezly.add(k.wezel)
-      const kr = krawedzKroku(s, kroki, i)
-      if (kr) krawedzie.add(kr)
-    })
+    for (const ciag of ciagi) {
+      const { kroki } = s.uruchom(we, ciag)
+      kroki.forEach((k, i) => {
+        wezly.add(k.wezel)
+        const kr = krawedzKroku(s, kroki, i)
+        if (kr) krawedzie.add(kr)
+      })
+    }
   }
   return {
     wezly: new Set(s.wezly.filter((w) => !wezly.has(w.id)).map((w) => w.id)),

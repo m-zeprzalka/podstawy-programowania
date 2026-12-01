@@ -8,8 +8,6 @@ import {
   CaretRightIcon,
   CheckIcon,
   ListChecksIcon,
-  MinusIcon,
-  PlusIcon,
   ScissorsIcon,
   WarningIcon,
   XIcon,
@@ -18,7 +16,6 @@ import {
 import { Lab, LabLabel } from "@/components/kurs/lab"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Slider } from "@/components/ui/slider"
 import {
   Table,
   TableBody,
@@ -31,12 +28,15 @@ import { Toggle } from "@/components/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { cn } from "@/lib/utils"
 
+import { PoleLiczby } from "./pole-liczby"
 import {
   krawedzKroku,
   nieosiagalne,
+  odmiana,
   PROGRAMY_SCHEMATU,
   SKOS,
   wynikProgramu,
+  type CiagWejsciowy,
   type Krawedz,
   type Krok,
   type ProgramSchematu,
@@ -46,7 +46,7 @@ import {
   type Warunek,
   type Wartosci,
   type Wezel,
-  type ZmiennaWejsciowa,
+  type Zmienne,
 } from "./schemat-blokowy-dane"
 
 type Tryb = "calosc" | "kroki"
@@ -78,25 +78,38 @@ const uklad = (szer: number): keyof typeof UKLADY =>
 const startowe = (p: ProgramSchematu): Wartosci =>
   Object.fromEntries(p.zmienne.map((z) => [z.nazwa, z.start]))
 
+/** Ostatni stan zmiennych zapisany w krokach (albo brak). */
+function ostatnieZmienne(kroki: Krok[]): Zmienne | undefined {
+  for (let i = kroki.length - 1; i >= 0; i--)
+    if (kroki[i].zmienne) return kroki[i].zmienne
+  return undefined
+}
+
 /**
  * Interaktywny schemat blokowy zsynchronizowany z kodem C++. Ustawiasz
  * wartości zmiennych, a ścieżka przez schemat, wykonane linie kodu
  * i ekran programu zmieniają się na żywo. Tryb „Krok po kroku” przechodzi
- * ścieżkę blok po bloku.
+ * ścieżkę blok po bloku. W pętlach (while, do-while, for) pokazuje też
+ * numer obrotu, wartości zmiennych i to, ile razy sprawdzono warunek.
  *
  * @example <SchematBlokowy program="else-if" />
+ * @example <SchematBlokowy program="while" />
  */
 export function SchematBlokowy({
   program,
   tytul,
 }: {
-  /** "if", "if-else", "else-if", "podium" albo "switch". */
+  /**
+   * "if", "if-else", "else-if", "podium", "switch" albo pętle:
+   * "while", "do-while", "for".
+   */
   program: ProgramSchematuId
   tytul?: string
 }) {
   const p: ProgramSchematu = PROGRAMY_SCHEMATU[program] ?? PROGRAMY_SCHEMATU.if
 
   const [wartosci, setWartosci] = React.useState<Wartosci>(() => startowe(p))
+  const [ciag, setCiag] = React.useState<number[]>(() => p.ciag?.start ?? [])
   const [wariant, setWariant] = React.useState(false)
   const [tryb, setTryb] = React.useState<Tryb>("calosc")
   const [nr, setNr] = React.useState(0)
@@ -104,12 +117,13 @@ export function SchematBlokowy({
   const testyId = React.useId()
 
   const schemat = React.useMemo(() => p.schemat(wariant), [p, wariant])
+  const zCiagiem = p.ciag !== undefined
   const przebieg = React.useMemo(
-    () => schemat.uruchom(wartosci),
-    [schemat, wartosci]
+    () => schemat.uruchom(wartosci, zCiagiem ? ciag : undefined),
+    [schemat, wartosci, ciag, zCiagiem]
   )
   const martwe = React.useMemo(
-    () => nieosiagalne(schemat, p.dziedzina),
+    () => nieosiagalne(schemat, p.dziedzina, p.dziedzinaCiagu),
     [schemat, p]
   )
 
@@ -120,6 +134,16 @@ export function SchematBlokowy({
   const calaSciezka = biezacyNr === ostatni
   const biezacy = tryb === "kroki" ? kroki[biezacyNr] : null
 
+  // Zmienne obok kodu (tylko w pętlach). W trybie krokowym wyróżniamy te,
+  // które zmieniły się w bieżącym kroku.
+  const zmienne = schemat.petla ? ostatnieZmienne(widoczne) : undefined
+  const zmienione = new Set<string>()
+  if (biezacy?.zmienne) {
+    const przed = ostatnieZmienne(widoczne.slice(0, -1)) ?? {}
+    for (const [n, v] of Object.entries(biezacy.zmienne))
+      if (przed[n] !== v) zmienione.add(n)
+  }
+
   const ustawWartosc = (nazwa: string, v: number) => {
     setWartosci((w) => ({ ...w, [nazwa]: v }))
     setNr(0)
@@ -127,6 +151,7 @@ export function SchematBlokowy({
 
   const reset = () => {
     setWartosci(startowe(p))
+    setCiag(p.ciag?.start ?? [])
     setWariant(false)
     setNr(0)
     setPokazTesty(false)
@@ -161,6 +186,16 @@ export function SchematBlokowy({
               onZmiana={(v) => ustawWartosc(z.nazwa, v)}
             />
           ))}
+          {p.ciag ? (
+            <PoleCiagu
+              opis={p.ciag}
+              wartosc={ciag}
+              onZmiana={(c) => {
+                setCiag(c)
+                setNr(0)
+              }}
+            />
+          ) : null}
         </div>
 
         {/* Tryb, wariant, testy */}
@@ -253,6 +288,14 @@ export function SchematBlokowy({
             <div className="flex flex-col gap-1">
               <p className="font-mono text-xs text-muted-foreground tabular-nums">
                 krok {biezacyNr + 1} z {ostatni + 1}
+                {biezacy?.obrot ? (
+                  <>
+                    {" · "}
+                    <span className="font-medium text-signal-ink">
+                      obrót {biezacy.obrot} z {przebieg.obroty}
+                    </span>
+                  </>
+                ) : null}
               </p>
               <p
                 aria-live="polite"
@@ -280,7 +323,9 @@ export function SchematBlokowy({
               biezacy={biezacy?.wezel ?? null}
               martwe={martwe}
             />
-            <Legenda />
+            <Legenda
+              zInstrukcja={schemat.wezly.some((w) => w.typ === "instrukcja")}
+            />
             {martwe.wezly.size > 0 && schemat.nieosiagalne ? (
               <p
                 role="note"
@@ -304,6 +349,10 @@ export function SchematBlokowy({
             biezacy={biezacy?.wezel ?? null}
             calaSciezka={calaSciezka}
             martwe={martwe.wezly}
+            zmienne={zmienne}
+            zmienione={zmienione}
+            pokazZmienne={schemat.petla !== undefined}
+            uwaga={p.uwagaKodu}
             className="md:[grid-area:kod]"
           />
           <div
@@ -314,10 +363,18 @@ export function SchematBlokowy({
             )}
           >
             <Ekran kroki={widoczne} />
-            <ListaWarunkow
-              kroki={widoczne}
-              notatka={calaSciezka ? przebieg.notatka : undefined}
-            />
+            {schemat.petla ? (
+              <PanelPetli
+                warunek={schemat.petla.warunek}
+                kroki={widoczne}
+                notatka={calaSciezka ? przebieg.notatka : undefined}
+              />
+            ) : (
+              <ListaWarunkow
+                kroki={widoczne}
+                notatka={calaSciezka ? przebieg.notatka : undefined}
+              />
+            )}
           </div>
         </div>
 
@@ -338,107 +395,103 @@ export function SchematBlokowy({
   )
 }
 
-/* ---------- pole liczby ---------- */
+/* ---------- ciąg liczb (do-while) ---------- */
 
-function PoleLiczby({
-  zmienna: z,
+/** Zamienia tekst „1 1 0” na liczby albo zwraca null, gdy jest błędny. */
+function czytajCiag(tekst: string, o: CiagWejsciowy): number[] | null {
+  const kawalki = tekst.trim().split(/\s+/).filter(Boolean)
+  if (kawalki.length === 0 || kawalki.length > o.maks) return null
+  const liczby = kawalki.map(Number)
+  return kawalki.every((k) => /^-?\d+$/.test(k)) &&
+    liczby.every((n) => n >= o.min && n <= o.max)
+    ? liczby
+    : null
+}
+
+function PoleCiagu({
+  opis: o,
   wartosc,
   onZmiana,
 }: {
-  zmienna: ZmiennaWejsciowa
-  wartosc: number
-  onZmiana: (v: number) => void
+  opis: CiagWejsciowy
+  wartosc: number[]
+  onZmiana: (c: number[]) => void
 }) {
   const id = React.useId()
-  const etykietaId = React.useId()
   const podpowiedzId = React.useId()
+  const przykladyId = React.useId()
   const [szkic, setSzkic] = React.useState<string | null>(null)
-  const zSuwakiem = z.max - z.min > 20
-
-  const poprawna = (t: string) => {
-    const n = Number(t)
-    return t.trim() !== "" && Number.isInteger(n) && n >= z.min && n <= z.max
-  }
-  const zmien = (n: number) => onZmiana(Math.min(z.max, Math.max(z.min, n)))
-  const bledny = szkic !== null && !poprawna(szkic)
+  const bledny = szkic !== null && czytajCiag(szkic, o) === null
+  const tekst = wartosc.join(" ")
 
   return (
     <div className="flex min-w-0 flex-col gap-2">
       <label
-        id={etykietaId}
         htmlFor={id}
         className="flex flex-wrap items-baseline gap-x-2 text-sm font-medium"
       >
-        {z.etykieta}
+        {o.etykieta}
         <code className="font-mono text-xs font-normal text-muted-foreground">
-          {z.nazwa}
+          {o.nazwa}
         </code>
       </label>
-      <div className="flex">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => zmien(wartosc - 1)}
-          disabled={wartosc <= z.min}
-          aria-label={`Zmniejsz ${z.nazwa} o 1`}
-        >
-          <MinusIcon />
-        </Button>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <Input
           id={id}
-          type="number"
           inputMode="numeric"
-          min={z.min}
-          max={z.max}
-          step={1}
-          value={szkic ?? String(wartosc)}
+          autoComplete="off"
+          spellCheck={false}
+          value={szkic ?? tekst}
           aria-invalid={bledny || undefined}
-          aria-describedby={z.podpowiedz || bledny ? podpowiedzId : undefined}
+          aria-describedby={podpowiedzId}
           onChange={(e) => {
             const t = e.target.value
             setSzkic(t)
-            if (poprawna(t)) onZmiana(Number(t))
+            const c = czytajCiag(t, o)
+            if (c) onZmiana(c)
           }}
           onBlur={() => setSzkic(null)}
-          className="h-10 w-20 border-x-0 text-center font-mono text-sm tabular-nums md:h-9 md:text-sm"
+          className="h-10 w-36 font-mono text-sm tracking-wider md:h-9 md:text-sm"
         />
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => zmien(wartosc + 1)}
-          disabled={wartosc >= z.max}
-          aria-label={`Zwiększ ${z.nazwa} o 1`}
+        <div
+          role="group"
+          aria-labelledby={przykladyId}
+          className="flex items-center gap-1.5"
         >
-          <PlusIcon />
-        </Button>
+          <span id={przykladyId} className="text-xs text-muted-foreground">
+            Przykłady:
+          </span>
+          {o.przyklady.map((c) => {
+            const t = c.join(" ")
+            return (
+              <Button
+                key={t}
+                variant={t === tekst ? "secondary" : "outline"}
+                size="xs"
+                aria-pressed={t === tekst}
+                onClick={() => {
+                  setSzkic(null)
+                  onZmiana(c)
+                }}
+                className="min-w-9"
+              >
+                {t}
+              </Button>
+            )
+          })}
+        </div>
       </div>
-      {zSuwakiem ? (
-        <Slider
-          aria-labelledby={etykietaId}
-          min={z.min}
-          max={z.max}
-          step={1}
-          value={[wartosc]}
-          onValueChange={(v) => {
-            setSzkic(null)
-            onZmiana(Array.isArray(v) ? v[0] : (v as number))
-          }}
-          className="py-2"
-        />
-      ) : null}
-      {z.podpowiedz || bledny ? (
-        <p
-          id={podpowiedzId}
-          className={cn(
-            "text-xs/relaxed text-muted-foreground",
-            bledny && "text-destructive"
-          )}
-        >
-          {bledny
-            ? `Wpisz liczbę całkowitą od ${z.min} do ${z.max}.`
-            : z.podpowiedz}
-        </p>
-      ) : null}
+      <p
+        id={podpowiedzId}
+        className={cn(
+          "text-xs/relaxed text-muted-foreground",
+          bledny && "text-destructive"
+        )}
+      >
+        {bledny
+          ? `Wpisz od 1 do ${o.maks} liczb od ${o.min} do ${o.max}, oddzielonych spacją.`
+          : o.podpowiedz}
+      </p>
     </div>
   )
 }
@@ -680,6 +733,8 @@ function ksztalt(w: Wezel) {
     case "wejscie":
     case "wyjscie":
       return `M${l + SKOS},${t} L${r},${t} L${r - SKOS},${b} L${l},${b} Z`
+    case "instrukcja":
+      return `M${l},${t} L${r},${t} L${r},${b} L${l},${b} Z`
     default: {
       const k = w.h / 2
       return `M${l + k},${t} L${r - k},${t} A${k},${k} 0 0 1 ${r - k},${b} L${l + k},${b} A${k},${k} 0 0 1 ${l + k},${t} Z`
@@ -743,7 +798,11 @@ function Blok({
         {w.tekst[0]}
       </text>
     )
-  } else if (w.typ === "wejscie" || w.typ === "wyjscie") {
+  } else if (
+    w.typ === "wejscie" ||
+    w.typ === "wyjscie" ||
+    (w.typ === "instrukcja" && w.tekst.length > 1)
+  ) {
     tresc = (
       <>
         <text
@@ -762,11 +821,24 @@ function Blok({
           dy="0.35em"
           textAnchor="middle"
           fontSize={12}
-          className={cn("font-medium", tekstGlowny)}
+          className={cn("font-medium whitespace-pre", tekstGlowny)}
         >
           {w.tekst[1]}
         </text>
       </>
+    )
+  } else if (w.typ === "instrukcja") {
+    tresc = (
+      <text
+        x={w.x}
+        y={w.y}
+        dy="0.35em"
+        textAnchor="middle"
+        fontSize={12}
+        className={cn("font-medium", tekstGlowny)}
+      >
+        {w.tekst[0]}
+      </text>
     )
   } else {
     tresc = (
@@ -815,13 +887,16 @@ function Blok({
   )
 }
 
-function Legenda() {
+function Legenda({ zInstrukcja = false }: { zInstrukcja?: boolean }) {
   const elementy = [
     {
       d: "M5,1 L19,1 A6,6 0 0 1 19,13 L5,13 A6,6 0 0 1 5,1 Z",
       tekst: "start / stop",
     },
     { d: "M5,1 L24,1 L19,13 L0,13 Z", tekst: "wczytaj / wypisz" },
+    ...(zInstrukcja
+      ? [{ d: "M1,1 L23,1 L23,13 L1,13 Z", tekst: "instrukcja" }]
+      : []),
     { d: "M12,0 L24,7 L12,14 L0,7 Z", tekst: "warunek" },
   ]
   return (
@@ -852,6 +927,10 @@ function PanelKodu({
   biezacy,
   calaSciezka,
   martwe,
+  zmienne,
+  zmienione,
+  pokazZmienne = false,
+  uwaga,
   className,
 }: {
   schemat: Schemat
@@ -860,8 +939,17 @@ function PanelKodu({
   calaSciezka: boolean
   /** Bloki, do których program nie dochodzi dla żadnego wejścia. */
   martwe: Set<string>
+  /** Bieżące wartości zmiennych (pętle). */
+  zmienne?: Zmienne
+  /** Zmienne, które zmieniły się w bieżącym kroku. */
+  zmienione?: Set<string>
+  pokazZmienne?: boolean
+  /** Krótka uwaga pod kodem. */
+  uwaga?: string
   className?: string
 }) {
+  // Część linii, którą wykonuje bieżący blok (np. `i++` w nagłówku for).
+  const fragment = s.wezly.find((w) => w.id === biezacy)?.fragment
   const odwiedzone = new Set(kroki.map((k) => k.wezel))
   const wykonane = new Set<number>()
   const pominiete = new Set<number>()
@@ -949,7 +1037,11 @@ function PanelKodu({
                   textIndent: "-4ch",
                 }}
               >
-                {tekst.trimStart() || " "}
+                {stan === "teraz" && fragment && tekst.includes(fragment) ? (
+                  <ZFragmentem tekst={tekst.trimStart()} fragment={fragment} />
+                ) : (
+                  tekst.trimStart() || " "
+                )}
                 {stan === "nieosiagalna" ? (
                   <span className="sr-only"> (nieosiągalna)</span>
                 ) : stan === "pominieta" ? (
@@ -962,6 +1054,67 @@ function PanelKodu({
           )
         })}
       </ol>
+      {pokazZmienne ? (
+        <OdczytZmiennych zmienne={zmienne} zmienione={zmienione} />
+      ) : null}
+      {uwaga ? (
+        <p className="border-l-2 border-amber pl-3 text-sm/relaxed">
+          <ZKodem tekst={uwaga} />
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** Linia kodu z wyróżnionym fragmentem (bieżąca część nagłówka for). */
+function ZFragmentem({ tekst, fragment }: { tekst: string; fragment: string }) {
+  const i = tekst.indexOf(fragment)
+  return (
+    <>
+      {tekst.slice(0, i)}
+      <mark className="bg-signal-foreground font-semibold text-signal-ink">
+        {fragment}
+      </mark>
+      {tekst.slice(i + fragment.length)}
+    </>
+  )
+}
+
+/** Mały odczyt „Zmienne” pod kodem pętli. */
+function OdczytZmiennych({
+  zmienne,
+  zmienione,
+}: {
+  zmienne?: Zmienne
+  zmienione?: Set<string>
+}) {
+  const wpisy = Object.entries(zmienne ?? {})
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border px-3 py-1.5">
+      <LabLabel>Zmienne</LabLabel>
+      {wpisy.length ? (
+        <ul className="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs tabular-nums">
+          {wpisy.map(([n, v]) => {
+            const nowa = zmienione?.has(n)
+            return (
+              <li
+                key={n}
+                className={cn(
+                  "px-1 motion-safe:transition-colors motion-safe:duration-200",
+                  nowa && "bg-signal-soft font-semibold text-signal-ink"
+                )}
+              >
+                {n} = {v ?? "?"}
+                {v === null ? (
+                  <span className="sr-only"> (bez wartości)</span>
+                ) : null}
+              </li>
+            )
+          })}
+        </ul>
+      ) : (
+        <span className="text-xs text-muted-foreground">jeszcze brak</span>
+      )}
     </div>
   )
 }
@@ -1070,6 +1223,90 @@ function ListaWarunkow({
           Na razie żaden warunek nie jest sprawdzony.
         </p>
       )}
+      {notatka ? (
+        <p className="text-sm/relaxed text-muted-foreground">
+          <ZKodem tekst={notatka} />
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** Podsumowanie pętli: każde sprawdzenie warunku i liczba obrotów. */
+function PanelPetli({
+  warunek,
+  kroki,
+  notatka,
+}: {
+  /** Id rombu z warunkiem pętli. */
+  warunek: string
+  kroki: Krok[]
+  notatka?: string
+}) {
+  const sprawdzenia = kroki.filter((k) => k.wezel === warunek && k.warunek)
+  const tak = sprawdzenia.filter((k) => k.warunek!.wynik).length
+  const nie = sprawdzenia.length - tak
+  // Obrót liczy się dopiero, gdy program wejdzie do ciała pętli.
+  const obroty = Math.max(
+    0,
+    ...kroki.filter((k) => k.wezel !== warunek).map((k) => k.obrot ?? 0)
+  )
+  // Twarde spacje: „3 × T” i „4 razy” nie rozpadają się między linie.
+  const razy = (n: number) => `${n}\u00a0${odmiana(n, ["raz", "razy", "razy"])}`
+  const liczniki = [
+    tak ? `${tak}\u00a0×\u00a0T` : "",
+    nie ? `${nie}\u00a0×\u00a0N` : "",
+  ]
+    .filter(Boolean)
+    .join(", ")
+  const kod = sprawdzenia[0]?.warunek?.kod
+
+  return (
+    <div className="flex flex-col gap-2">
+      <LabLabel>Warunek pętli</LabLabel>
+      <div className="flex flex-col gap-2.5 border px-3 py-2.5">
+        {sprawdzenia.length ? (
+          <>
+            <p className="text-sm/relaxed">
+              Warunek <ZKodem tekst={`\`${kod}\``} /> sprawdzony{" "}
+              {razy(sprawdzenia.length)}: {liczniki}.
+              <br />
+              Ciało pętli wykonane {razy(obroty)}.
+            </p>
+            <ol
+              aria-label="Kolejne sprawdzenia warunku"
+              className="flex flex-wrap gap-1"
+            >
+              {sprawdzenia.map((k, i) => {
+                const w = k.warunek!
+                return (
+                  <li
+                    key={i}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 px-1.5 py-0.5 font-mono text-xs tabular-nums",
+                      w.wynik
+                        ? "bg-signal-soft text-signal-ink"
+                        : "bg-muted text-muted-foreground"
+                    )}
+                  >
+                    {w.podstawienia[0]}
+                    <span className="font-semibold">
+                      {w.wynik ? "T" : "N"}
+                      <span className="sr-only">
+                        {w.wynik ? " (prawda)" : " (fałsz)"}
+                      </span>
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">
+            Program jeszcze nie sprawdza warunku.
+          </p>
+        )}
+      </div>
       {notatka ? (
         <p className="text-sm/relaxed text-muted-foreground">
           <ZKodem tekst={notatka} />

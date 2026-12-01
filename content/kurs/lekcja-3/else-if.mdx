@@ -1,17 +1,16 @@
 ---
 title: Instrukcja else if
 nav: else if
-description: "Stan zdrowia bohatera: zdrowy, ranny, ciężko ranny albo pokonany. Łańcuch warunków, w którym wykonuje się tylko pierwsza pasująca gałąź, i dlaczego kolejność ma znaczenie."
-czas: 12
+description: "Stan zdrowia bohatera: zdrowy, ranny, ciężko ranny albo pokonany. Łańcuch warunków, w którym wykonuje się tylko pierwsza pasująca gałąź."
+czas: 10
 ---
 
 <Cel>Wybierać jedną z wielu dróg łańcuchem `if`, `else if`, `else` i układać warunki we właściwej kolejności.</Cel>
 
 <Pojecia
   lista={[
-    ["instrukcja if-else if-else", "if-else if-else chain"],
+    ["instrukcja if-else if-else", "if-else if chain"],
     ["próg", "threshold"],
-    ["funkcja signum", "sign function"],
   ]}
 />
 
@@ -23,45 +22,42 @@ czas: 12
 | `else if (w2) { … }` | jeśli pierwszy był fałszywy, sprawdź drugi |
 | `else { … }` | jeśli wszystkie były fałszywe |
 | tylko jedna gałąź | wykonuje się pierwsza pasująca, reszta jest pomijana |
-| kolejność | progi układaj od najwyższego (albo od najniższego), nigdy na wyrywki |
 
 </Sciaga>
 
 ## Więcej niż dwie drogi
 
-Pasek zdrowia w grze ma kilka stanów: powyżej 70 punktów bohater jest zdrowy, powyżej 30 ranny, powyżej zera ciężko ranny, a przy zerze i poniżej pokonany. To cztery drogi, więc samo `if-else` nie wystarczy. Łączymy kilka warunków w łańcuch:
+Pasek zdrowia ma kilka stanów: powyżej 70 punktów bohater jest zdrowy, powyżej 30 ranny, powyżej zera ciężko ranny, a przy zerze i poniżej pokonany. Takie warunki łączymy w łańcuch:
 
 ```cpp
-if (warunek1)
+if (zycie > 70)
 {
-    // blok 1: gdy warunek1 jest prawdziwy
+    cout << "Zdrowy" << endl;
 }
-else if (warunek2)
+else if (zycie > 30)
 {
-    // blok 2: gdy warunek1 jest fałszywy, a warunek2 prawdziwy
+    cout << "Ranny" << endl;
 }
 else
 {
-    // blok 3: we wszystkich pozostałych przypadkach
+    cout << "…" << endl;
 }
 ```
 
-Komputer sprawdza warunki **po kolei, od góry**. Wykonuje gałąź przy **pierwszym** prawdziwym warunku i pomija całą resztę łańcucha, nawet jeśli dalsze warunki też byłyby prawdziwe. `else` na końcu jest opcjonalne: gdy go nie ma i żaden warunek nie pasuje, nic się nie wykona.
+Komputer sprawdza warunki **po kolei, od góry** i wykonuje gałąź przy **pierwszym** prawdziwym. Resztę łańcucha pomija.
 
 <SchematBlokowy program="else-if" />
 
-Przy 85 punktach prawdziwe są aż trzy warunki: `zycie > 70`, `zycie > 30` i `zycie > 0`. Program wypisze jednak tylko „Zdrowy”, bo zatrzymuje się na pierwszym. Dlatego w drugim warunku nie trzeba pisać `zycie > 30 && zycie <= 70`. Skoro program doszedł do drugiego warunku, pierwszy na pewno był fałszywy, czyli życia jest najwyżej 70.
-
-<Program plik="lekcja-3/stan-zdrowia" />
+Przy 85 punktach prawdziwe są trzy warunki, ale program wypisze tylko „Zdrowy”. Dlatego w drugim warunku nie trzeba pisać `zycie <= 70`: skoro program do niego doszedł, pierwszy warunek był fałszywy.
 
 ## Kolejność ma znaczenie
 
-Skoro wygrywa pierwszy pasujący warunek, ich kolejność zmienia działanie programu. Progi trzeba ułożyć po kolei: od najwyższego do najniższego (`> 70`, `> 30`, `> 0`) albo od najniższego do najwyższego (`<= 0`, `<= 30`, `<= 70`). Ułożone na wyrywki dają błędne wyniki, a kompilator tego nie zauważy.
+Skoro wygrywa pierwszy pasujący warunek, progi trzeba ułożyć po kolei: od najwyższego do najniższego (albo odwrotnie). Ułożone na wyrywki dają złe wyniki, a kompilator tego nie zauważy.
 
 <ZnajdzBlad
   plik="lekcja-3/kolejnosc-warunkow"
   zlaLinia={[10, 14, 18]}
-  wyjasnienie="Pierwszy warunek punkty >= 100 jest prawdziwy także dla 600 i 1200 punktów, więc gałęzie srebra i złota nigdy się nie wykonają. Warunki trzeba ułożyć od najwyższego progu."
+  wyjasnienie="Warunek punkty >= 100 jest prawdziwy także dla 600 i 1200 punktów, więc srebro i złoto nigdy się nie pojawią. Warunki trzeba ułożyć od najwyższego progu."
   poziom={2}
   testy={[
     { wejscie: "50\n", oczekiwane: "Ranga: brak", opis: "50 punktów" },
@@ -70,58 +66,28 @@ Skoro wygrywa pierwszy pasujący warunek, ich kolejność zmienia działanie pro
     { wejscie: "1200\n", oczekiwane: "Ranga: złoto", opis: "1200 punktów" },
   ]}
 >
-Ranking graczy przyznaje rangi: od 100 punktów brąz, od 500 srebro, od 1000 złoto. Program się kompiluje, ale gracz z 1200 punktami dostaje brąz. Kliknij linię z problemem, a potem popraw program.
+Ranking przyznaje rangi: od 100 punktów brąz, od 500 srebro, od 1000 złoto. Gracz z 1200 punktami dostaje jednak brąz. Kliknij linię z problemem, a potem popraw program.
 
 <Dlaczego>
-Dla 1200 punktów warunek `punkty >= 100` jest prawdziwy, więc program wypisuje brąz i pomija resztę łańcucha. Po odwróceniu kolejności (`>= 1000`, potem `>= 500`, potem `>= 100`) każdy kolejny warunek dotyczy już tylko mniejszych wyników. Przetestuj zawsze każdą rangę: tu wystarczą cztery wartości, po jednej na rangę. Jeszcze pewniej jest sprawdzić liczby tuż przy progach, np. 99 i 100.
+Dla 1200 punktów warunek `punkty >= 100` jest prawdziwy, więc program wypisuje brąz i pomija resztę. Po odwróceniu kolejności (`>= 1000`, `>= 500`, `>= 100`) każdy następny warunek dotyczy już tylko mniejszych wyników. Testuj każdą rangę, a najlepiej też liczby tuż przy progach, np. 99 i 100.
 </Dlaczego>
 </ZnajdzBlad>
 
 <NaWykladzie slajd="W02, slajdy 8–10" pojecie="Instrukcja if-elseif-else">
-Na wykładzie ta instrukcja „pozwala na dodanie warunków i przypadku, gdy nie są one spełnione”. Na schemacie blokowym są dwa romby: „warunek 1” i „warunek 2”, a z nich trzy bloki kodu.
-
-Przykład z wykładu (`main3.cpp`) liczy **funkcję signum**, czyli znak liczby: 0 dla zera, 1 dla liczby dodatniej i −1 dla ujemnej. Wypisuje np. `sgn(-4)=-1`. Ćwiczenie poniżej to signum w grze: bilans walki jest dodatni, zerowy albo ujemny.
+Na wykładzie ta instrukcja „pozwala na dodanie warunków i przypadku, gdy nie są one spełnione”. Przykład (`main3.cpp`) liczy **funkcję signum**, czyli znak liczby: `sgn(x)` to 1 dla liczby dodatniej, 0 dla zera i −1 dla ujemnej. W zestawie ćwiczeń jest jej wersja z gry: bilans walki.
 </NaWykladzie>
-
-<Cwiczenie
-  plik="lekcja-3/bilans-walki"
-  typ="przerob"
-  poziom={2}
-  testy={[
-    { wejscie: "40\n25\n", oczekiwane: "Wygrywasz walkę.", nieOczekiwane: ["Remis", "Przegrywasz"], opis: "40 zadanych, 25 otrzymanych" },
-    { wejscie: "30\n30\n", oczekiwane: "Remis.", nieOczekiwane: ["Wygrywasz", "Przegrywasz"], opis: "po równo" },
-    { wejscie: "10\n55\n", oczekiwane: "Przegrywasz walkę.", nieOczekiwane: ["Remis", "Wygrywasz"], opis: "10 zadanych, 55 otrzymanych" },
-  ]}
-  wymagania={{ zawiera: ["else if"] }}
->
-Po walce gra porównuje obrażenia zadane i otrzymane. Gdy zadane są większe, wypisuje „Wygrywasz walkę.”, gdy równe „Remis.”, a gdy mniejsze „Przegrywasz walkę.”. Użyj łańcucha `if`, `else if`, `else`.
-
-<JakMyslec>
-Policz bilans: `zadane - otrzymane`. Dodatni bilans to wygrana, zero to remis, ujemny to przegrana. To dokładnie funkcja signum z wykładu, tylko z innymi napisami.
-</JakMyslec>
-
-<Dlaczego>
-Trzy wyniki wykluczają się nawzajem, więc łańcuch `if` / `else if` / `else` pasuje idealnie. Do ostatniego przypadku nie potrzeba warunku: skoro bilans nie jest dodatni ani zerowy, musi być ujemny. Wystarczy `else`.
-</Dlaczego>
-</Cwiczenie>
 
 <Quiz>
   <Pytanie
     pytanie="Życie wynosi 85. Co wypisze łańcuch: if (zycie > 30) „Ranny” else if (zycie > 70) „Zdrowy”?"
     odpowiedzi={["Ranny", "Zdrowy", "Oba napisy"]}
     poprawna={0}
-    wyjasnienie="Pierwszy warunek (85 > 30) jest prawdziwy, więc wykona się pierwsza gałąź, a reszta łańcucha zostanie pominięta. Warunki są tu w złej kolejności."
+    wyjasnienie="Pierwszy warunek jest prawdziwy, więc wykona się pierwsza gałąź, a reszta zostanie pominięta. Warunki są tu w złej kolejności."
   />
   <Pytanie
     pytanie="Co się stanie, gdy żaden warunek w łańcuchu if / else if nie jest prawdziwy, a na końcu nie ma else?"
     odpowiedzi={["Błąd kompilacji", "Nie wykona się żadna gałąź", "Wykona się ostatnia gałąź"]}
     poprawna={1}
-    wyjasnienie="else jest opcjonalne. Bez niego, gdy nic nie pasuje, program po prostu pomija cały łańcuch."
-  />
-  <Pytanie
-    pytanie="Co oblicza funkcja signum z wykładu?"
-    odpowiedzi={["Znak liczby: -1, 0 albo 1", "Pierwiastek liczby", "Resztę z dzielenia"]}
-    poprawna={0}
-    wyjasnienie="sgn(x) to 1 dla liczb dodatnich, 0 dla zera i -1 dla ujemnych. To typowy przykład łańcucha if / else if / else."
+    wyjasnienie="else jest opcjonalne. Bez niego program po prostu pomija cały łańcuch."
   />
 </Quiz>

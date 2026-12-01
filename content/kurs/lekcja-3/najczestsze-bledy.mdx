@@ -1,21 +1,11 @@
 ---
 title: Najczęstsze błędy w warunkach
 nav: Najczęstsze błędy
-description: Średnik po if, przypisanie zamiast porównania, brakujące klamry, porównywanie ułamków i przekombinowane warunki. Każdy błąd z przykładem i poprawką.
-czas: 18
+description: Średnik po if, przypisanie zamiast porównania, brakujące klamry i porównywanie ułamków. Każdy błąd z przykładem i poprawką.
+czas: 10
 ---
 
-<Cel>Rozpoznawać i poprawiać najczęstsze błędy w instrukcjach warunkowych, zanim zepsują grę.</Cel>
-
-<Pojecia
-  lista={[
-    ["instrukcja pusta", "empty statement"],
-    ["ostrzeżenie kompilatora", "compiler warning"],
-    ["liczba zmiennoprzecinkowa", "floating-point number"],
-    ["tolerancja (epsilon)", "epsilon"],
-    ["powielony kod", "code duplication"],
-  ]}
-/>
+<Cel>Rozpoznawać i poprawiać najczęstsze błędy w instrukcjach warunkowych.</Cel>
 
 <Sciaga>
 
@@ -23,38 +13,36 @@ czas: 18
 |---|---|---|
 | średnik po `if` | `if (zycie <= 0);` | `if (zycie <= 0)` |
 | przypisanie zamiast porównania | `if (wybor = 3)` | `if (wybor == 3)` |
-| brak klamer przy kilku instrukcjach | `if (x) a; b;` | `if (x) { a; b; }` |
+| brak klamer przy dwóch instrukcjach | `if (x) a; b;` | `if (x) { a; b; }` |
 | porównywanie z `true` | `if (maKlucz == true)` | `if (maKlucz)` |
 | porównywanie ułamków przez `==` | `if (a == 0.3)` | `if (fabs(a - 0.3) < 0.0001)` |
-| `!` bez nawiasu | `if (!punkty > 90)` | `if (!(punkty > 90))` |
-| przekombinowany warunek | `if (x % 2 == 0) p = true; else p = false;` | `bool p = (x % 2 == 0);` |
-| powielony kod w gałęziach | ten sam `cout` w `if` i w `else` | jeden `cout` za `if-else` |
+| ten sam kod w obu gałęziach | `cout` w `if` i w `else` | jeden `cout` za `if-else` |
 
 </Sciaga>
 
-Te błędy łączy jedno: kompilator często ich **nie zatrzyma**. Program się kompiluje i działa, tylko robi co innego, niż chcesz. Czasem kompilator wypisze ostrzeżenie, dlatego warto czytać ostrzeżenia, a nie tylko błędy.
+Te błędy łączy jedno: kompilator często ich **nie zatrzyma**. Program działa, tylko robi co innego, niż chcesz. Czasem pojawi się ostrzeżenie, więc warto je czytać.
 
 ## Średnik po if
 
-Średnik kończy instrukcję. Postawiony zaraz po nawiasie z warunkiem tworzy **instrukcję pustą**: „jeśli warunek jest prawdziwy, nie rób nic”. Blok w klamrach pod spodem przestaje należeć do `if` i wykonuje się zawsze.
+Średnik zaraz po nawiasie kończy instrukcję `if` („jeśli warunek jest prawdziwy, nie rób nic”). Blok w klamrach pod spodem przestaje do niej należeć i wykonuje się zawsze.
 
 <ZnajdzBlad
   plik="lekcja-3/srednik-po-if"
   zlaLinia={8}
-  wyjasnienie="Średnik po nawiasie kończy instrukcję if. Blok w klamrach stoi już osobno, więc wykonuje się zawsze, także przy 50 punktach życia."
+  wyjasnienie="Średnik po nawiasie kończy if. Blok w klamrach stoi osobno, więc wykonuje się zawsze."
   poziom={1}
   testy={[{ oczekiwane: "Życie: 50", nieOczekiwane: ["Koniec gry"], opis: "50 punktów życia" }]}
 >
 Bohater ma 50 punktów życia, a gra i tak ogłasza „Koniec gry.”.
 
 <Dlaczego>
-Dla kompilatora kod wygląda tak: `if (zycie <= 0) ;` (pusta instrukcja), a potem osobny blok `{ cout << "Koniec gry."; }`. Po usunięciu średnika blok wraca do `if`. Kompilator ostrzega przed tym: *if statement has empty body*.
+Dla kompilatora to `if (zycie <= 0) ;` i osobny blok `{ … }`. Po usunięciu średnika blok wraca do `if`. Kompilator ostrzega: *if statement has empty body*.
 </Dlaczego>
 </ZnajdzBlad>
 
 ## Przypisanie zamiast porównania
 
-`if (wybor = 3)` nie sprawdza, czy wybór to 3. **Wpisuje** 3 do zmiennej, a potem traktuje tę trójkę jako warunek. 3 to nie zero, więc warunek jest zawsze prawdziwy. Do tego program po cichu zmienia wybór gracza.
+`if (wybor = 3)` nie sprawdza, czy wybór to 3. **Wpisuje** 3 do zmiennej, a 3 to nie zero, więc warunek jest zawsze prawdziwy.
 
 <ZnajdzBlad
   plik="lekcja-3/przypisanie-w-if"
@@ -66,124 +54,22 @@ Dla kompilatora kod wygląda tak: `if (zycie <= 0) ;` (pusta instrukcja), a pote
     { wejscie: "3\n", oczekiwane: ["Za drzwiami jest skarb!", "Wybrane drzwi: 3"], opis: "drzwi 3" },
   ]}
 >
-Skarb jest za drzwiami numer 3, ale program znajduje go za każdymi drzwiami. Do tego zmienia numer drzwi wybranych przez gracza.
+Skarb jest za drzwiami numer 3, ale program znajduje go za każdymi drzwiami.
 
 <Dlaczego>
-`wybor = 3` ma wartość 3, a każda liczba różna od zera to prawda. Dlatego gałąź ze skarbem wykonuje się zawsze, a zmienna `wybor` po `if` ma wartość 3. Po zmianie na `==` warunek tylko pyta i niczego nie zmienia. Kompilator ostrzega: *using the result of an assignment as a condition without parentheses*.
+`wybor = 3` ma wartość 3, a każda liczba różna od zera to prawda. Po zmianie na `==` warunek tylko pyta i niczego nie zmienia. Kompilator ostrzega: *using the result of an assignment as a condition*.
 </Dlaczego>
 </ZnajdzBlad>
 
-## Brakujące klamry
+## Pozostałe błędy
 
-Bez klamer `if` obejmuje tylko **jedną** instrukcję. Druga linia z takim samym wcięciem wygląda, jakby była w środku, ale wykonuje się zawsze.
-
-<ZnajdzBlad
-  plik="lekcja-3/brak-klamer"
-  zlaLinia={[10, 12]}
-  wyjasnienie="Bez klamer if obejmuje tylko cout w linii 11. Odejmowanie złota w linii 12 wykonuje się zawsze, nawet gdy bohater nic nie kupił."
-  poziom={2}
-  testy={[
-    { wejscie: "50\n", oczekiwane: ["Kupujesz miksturę.", "Zostało złota: 20"], opis: "50 złota" },
-    { wejscie: "10\n", oczekiwane: "Zostało złota: 10", nieOczekiwane: ["Kupujesz"], opis: "10 złota" },
-  ]}
->
-Bohater z 10 sztukami złota nie kupuje mikstury, a i tak kończy ze złotem na minusie.
-
-<Dlaczego>
-Wcięcie sugeruje, że obie linie należą do `if`, ale kompilator wcięć nie czyta. Bez klamer warunek dotyczy tylko pierwszej instrukcji po nim. Klamry `{ }` łączą obie linie w jeden blok. Dlatego w tym kursie radzimy pisać klamry zawsze, nawet przy jednej instrukcji.
-</Dlaczego>
-</ZnajdzBlad>
-
-## Porównywanie z true
-
-`if (maKlucz == true)` działa, ale nic nie wnosi: `maKlucz` już jest prawdą albo fałszem. Wystarczy `if (maKlucz)`, a dla zaprzeczenia `if (!maKlucz)`. To nie błąd, który psuje program, tylko zbędny kod.
-
-## Porównywanie ułamków
-
-Liczby `double` są zapisane w przybliżeniu, o czym była mowa w lekcji 0 i w module o typach. `0.1 + 0.2` w pamięci komputera to nie dokładnie 0,3, tylko 0,30000000000000004. Dlatego porównanie `==` na ułamkach potrafi dać fałsz tam, gdzie na kartce wyszłaby równość.
-
-Ułamki porównujemy z **tolerancją**: sprawdzamy, czy różnica między liczbami jest bardzo mała. Funkcja `fabs` z biblioteki `<cmath>` liczy wartość bezwzględną, czyli liczbę bez znaku minus. `fabs(a - b)` to więc odległość między `a` i `b`, niezależnie od tego, która liczba jest większa.
-
-<ZnajdzBlad
-  plik="lekcja-3/porownanie-ulamkow"
-  zlaLinia={9}
-  wyjasnienie="0.1 + 0.2 nie jest w pamięci dokładnie równe 0.3, więc == daje fałsz. Ułamki porównuje się z tolerancją: fabs(eliksir - 0.3) < 0.0001."
-  poziom={3}
-  testy={[{ oczekiwane: "Eliksir gotowy.", nieOczekiwane: ["Zła proporcja"] }]}
-  wymagania={{ nieZawiera: ["=="] }}
->
-Alchemik wlewa do kociołka 0,1 i 0,2 porcji. Razem to 0,3, czyli dokładnie tyle, ile trzeba. Program twierdzi jednak, że proporcja jest zła. Popraw warunek tak, żeby nie używał `==`.
-
-<Dlaczego>
-Ułamki takie jak 0,1 w systemie dwójkowym nie mają skończonego zapisu, jak 1/3 w dziesiętnym. Komputer zapisuje je w przybliżeniu, a przy dodawaniu małe błędy się sumują. `fabs(eliksir - 0.3) < 0.0001` pyta „czy liczby różnią się o mniej niż jedną dziesięciotysięczną?”, a nie „czy są identyczne?”. Liczbę 0.0001 dobiera się do zadania. W grze to „wystarczająco blisko”.
-</Dlaczego>
-</ZnajdzBlad>
-
-## Przekombinowane warunki
-
-Gdy `if-else` tylko wpisuje do zmiennej `true` albo `false`, cały `if` jest zbędny. Porównanie samo jest wartością typu `bool`:
-
-```cpp
-// zamiast
-if (tura % 2 == 0)
-    parzysta = true;
-else
-    parzysta = false;
-
-// wystarczy
-bool parzysta = (tura % 2 == 0);
-```
-
-<Cwiczenie
-  plik="lekcja-3/uprosc-warunek"
-  typ="uzupelnij"
-  poziom={1}
-  testy={[
-    { wejscie: "4\n", oczekiwane: "Tura parzysta: 1", opis: "tura 4" },
-    { wejscie: "7\n", oczekiwane: "Tura parzysta: 0", opis: "tura 7" },
-  ]}
-  wymagania={{ nieZawiera: ["if", "else"] }}
->
-Uprość program: zastąp cały `if-else` jedną linią, która od razu zapisuje wynik porównania w zmiennej `parzysta`. Program ma działać tak samo.
-
-<Dlaczego>
-`tura % 2 == 0` ma wartość `true` albo `false`, czyli dokładnie to, co `if-else` wpisywał do zmiennej. Krótszy kod to mniej miejsc na pomyłkę.
-</Dlaczego>
-</Cwiczenie>
-
-## Powielony kod
-
-Gdy obie gałęzie kończą się tą samą instrukcją, wyciągnij ją za `if-else`. Kod jest krótszy, a zmiana komunikatu wymaga poprawki w jednym miejscu zamiast w dwóch:
-
-```cpp
-// zamiast
-if (punkty > 90)
-{
-    ocena = 5;
-    cout << "Twoja ocena: " << ocena << endl;
-}
-else
-{
-    ocena = 4;
-    cout << "Twoja ocena: " << ocena << endl;
-}
-
-// lepiej
-if (punkty > 90)
-{
-    ocena = 5;
-}
-else
-{
-    ocena = 4;
-}
-cout << "Twoja ocena: " << ocena << endl;
-```
+- **Brak klamer.** Bez klamer `if` obejmuje tylko jedną instrukcję. Druga linia z takim samym wcięciem wykona się zawsze, np. bohater zapłaci za miksturę, której nie kupił.
+- **Porównywanie z `true`.** `if (maKlucz == true)` działa, ale wystarczy `if (maKlucz)`.
+- **Porównywanie ułamków.** `0.1 + 0.2` w pamięci komputera to nie dokładnie 0,3, więc `==` może dać fałsz. Ułamki porównujemy z tolerancją: `fabs(a - b) < 0.0001`. Funkcja `fabs` z `<cmath>` liczy wartość bezwzględną, czyli `fabs(a - b)` to odległość między liczbami.
+- **Powielony kod.** Gdy obie gałęzie kończą się tym samym `cout`, wyciągnij go za `if-else`.
 
 <NaWykladzie slajd="W02, slajdy 13–17" pojecie="Najczęstsze błędy">
-Na wykładzie lista najczęstszych błędów to: „Brakujące nawiasy `{` lub `}`”, „Średnik w niedobrym miejscu” (po `if (choice==1);`), „Użycie przypisania »=« zamiast porównania »==«”, „Powtórzenie warunku wartości boolowskich” (`if (choice==true)` zamiast `if (choice)`), „Wiszące else i niejednoznaczność”, porównanie w warunku dwóch wartości zmiennoprzecinkowych, „Tworzenie skomplikowanych wyrażeń boolowskich, które można uprościć”, „Dublowanie kodu” oraz zasada „Wartości całkowite można wykorzystać do testowania prawdy i fałszu” z przykładem `!(points > 90)`.
-
-Wszystkie są w tym module albo w modułach „Zagnieżdżone if” (wiszące else) i „Priorytet operatorów” (`!` i nawias). Przy porównywaniu ułamków źródłem problemu są zaokrąglenia w zapisie dwójkowym, więc pomaga porównanie z tolerancją, jak w ćwiczeniu z eliksirem.
+Lista z wykładu: „Brakujące nawiasy `{` lub `}`”, „Średnik w niedobrym miejscu”, „Użycie przypisania »=« zamiast porównania »==«”, „Powtórzenie warunku wartości boolowskich”, „Wiszące else”, porównywanie wartości zmiennoprzecinkowych, „Tworzenie skomplikowanych wyrażeń boolowskich, które można uprościć” i „Dublowanie kodu”. Wiszące else jest w module o zagnieżdżonych `if`, a `!` z nawiasem w module o kolejności działań.
 </NaWykladzie>
 
 <Quiz>
@@ -191,22 +77,12 @@ Wszystkie są w tym module albo w modułach „Zagnieżdżone if” (wiszące el
     pytanie={'Co zrobi program z if (x > 5); { cout << "Duże"; } dla x = 1?'}
     odpowiedzi={["Nic nie wypisze", "Wypisze Duże", "Zgłosi błąd kompilacji"]}
     poprawna={1}
-    wyjasnienie="Średnik po nawiasie kończy if. Blok w klamrach stoi osobno i wykonuje się zawsze."
+    wyjasnienie="Średnik kończy if. Blok w klamrach stoi osobno i wykonuje się zawsze."
   />
   <Pytanie
     pytanie="Dlaczego if (a = 5) jest zawsze prawdziwe?"
-    odpowiedzi={[
-      "Bo to porównanie, które zawsze się udaje",
-      "Bo wpisuje 5 do a, a 5 jako warunek to prawda",
-      "Bo a jest stałą",
-    ]}
+    odpowiedzi={["Bo porównanie zawsze się udaje", "Bo wpisuje 5 do a, a 5 jako warunek to prawda", "Bo a jest stałą"]}
     poprawna={1}
-    wyjasnienie="= to przypisanie. Jego wartością jest wpisana liczba, a każda liczba różna od zera to prawda."
-  />
-  <Pytanie
-    pytanie="Jak bezpiecznie sprawdzić, czy double x jest równe 0.3?"
-    odpowiedzi={["x == 0.3", "fabs(x - 0.3) < 0.0001", "x = 0.3"]}
-    poprawna={1}
-    wyjasnienie="Ułamki są zapisane w przybliżeniu, więc porównujemy je z tolerancją: czy różnica jest bardzo mała."
+    wyjasnienie="= to przypisanie. Jego wartością jest wpisana liczba, a liczba różna od zera to prawda."
   />
 </Quiz>

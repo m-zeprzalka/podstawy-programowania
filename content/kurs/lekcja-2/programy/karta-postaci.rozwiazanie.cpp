@@ -17,8 +17,6 @@ int main()
     // 1. Statystyki
     int zycie = 50 + poziom * 10;
     int atak = sila * 2 + zrecznosc / 2;      // dzielenie całkowite
-    int obrona = zrecznosc + poziom;
-    double szansaKrytyczna = zrecznosc * 1.5; // 1.5 ma ułamek, więc wynik też
 
     // 2. Punkty umiejętności dzielimy po równo na 3 cechy
     int punkty = poziom * 7;
@@ -37,8 +35,6 @@ int main()
     cout << "Poziom: " << poziom << endl;
     cout << "Życie (HP): " << zycie << endl;
     cout << "Atak: " << atak << endl;
-    cout << "Obrona: " << obrona << endl;
-    cout << "Szansa na cios krytyczny: " << szansaKrytyczna << "%" << endl;
     cout << "------------------------------" << endl;
     cout << "Punkty umiejętności: " << punkty << endl;
     cout << "Na każdą cechę: " << naCeche << endl;

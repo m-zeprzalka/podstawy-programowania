@@ -1,22 +1,19 @@
 ---
 title: Typy wbudowane
 nav: Typy wbudowane
-description: bool, char, int, float i double na karcie postaci. Ile miejsca zajmuje każdy typ, co się w nim mieści i co się dzieje z wartością, która się nie mieści.
-czas: 16
+description: bool, char, int i double na karcie postaci. Ile miejsca zajmuje typ, co się w nim mieści i co się dzieje z wartością, która nie pasuje.
+czas: 12
 ---
 
-<Cel>Dobrać typ zmiennej do tego, co ma przechowywać, i przewidzieć, co się stanie, gdy wartość nie pasuje do typu.</Cel>
+<Cel>Dobrać typ zmiennej do tego, co ma przechowywać, i przewidzieć, co się stanie, gdy wartość do typu nie pasuje.</Cel>
 
 <Pojecia
   lista={[
     ["typ danych", "data type"],
-    ["typ logiczny (boolowski)", "Boolean"],
-    ["znak", "character"],
     ["liczba całkowita", "integer"],
     ["liczba zmiennoprzecinkowa", "floating-point number"],
     ["zakres", "range"],
     ["przepełnienie", "overflow"],
-    ["ze znakiem, bez znaku", "signed, unsigned"],
   ]}
 />
 
@@ -24,93 +21,65 @@ czas: 16
 
 | typ | co mieści | przykład z gry |
 |---|---|---|
-| `bool` | prawda albo fałsz: `true`, `false` | `bool zyje = true;` |
-| `char` | jeden znak (w środku to liczba, kod znaku) | `char klasa = 'W';` |
-| `int` | liczba całkowita, ok. ±2 miliardy | `int zycie = 120;` |
-| `float` | liczba z ułamkiem, ok. 7 cyfr znaczących | `float szansa = 0.15;` |
-| `double` | liczba z ułamkiem, ok. 15 cyfr znaczących | `double szczescie = 0.0725;` |
-| `void` | brak wartości (dla funkcji, które nic nie zwracają) | poznasz przy funkcjach |
-| `sizeof(int)` | ile bajtów zajmuje typ albo zmienna | daje `4` |
-| `'W'` a `"W"` | jeden znak w apostrofach, napis w cudzysłowie | `char` bierze `'W'` |
+| `bool` | `true` albo `false` | `bool zyje = true;` |
+| `char` | jeden znak w apostrofach | `char klasa = 'W';` |
+| `int` | liczba całkowita | `int zycie = 120;` |
+| `float`, `double` | liczba z ułamkiem (z kropką!) | `double szczescie = 0.0725;` |
+| `sizeof(int)` | ile bajtów zajmuje typ | `4` |
+| `int x = 3.99;` | ułamek zostaje ucięty | `x` to `3` |
 
 </Sciaga>
 
 ## Typ to rodzaj pudełka
 
-W poprzednim module zmienna była pudełkiem z etykietą. **Typ** mówi, jakie to pudełko: ile ma miejsca i jak należy rozumieć to, co w nim leży. Te same bity mogą oznaczać literę albo liczbę. Wszystko zależy od typu, który podasz w deklaracji. To ta sama umowa o znaczeniu bitów, którą znasz z lekcji 0.
-
-Typy wbudowane w język, które pojawiają się na wykładzie:
+**Typ** mówi, jakie jest pudełko na wartość: ile ma miejsca i jak rozumieć to, co w nim leży. Typy wbudowane z wykładu:
 
 | typ | nazwa na wykładzie | co mieści |
 |---|---|---|
 | `bool` | boolowski | `true` albo `false` |
-| `char` | znak | jeden znak, np. `'a'`, `'7'`, `'#'` |
+| `char` | znak | jeden znak, np. `'a'`, `'#'` |
 | `int` | całkowity | liczby całkowite |
 | `float` | zmiennoprzecinkowy | liczby z ułamkiem |
-| `double` | zmiennoprzecinkowy o większej precyzji niż `float` | liczby z ułamkiem, dokładniej |
-| `void` | bez wartości | nic. Używa się go dla funkcji, które nie zwracają wyniku |
-| `wchar_t` | większe znaki | znak z większym zakresem kodów |
-
-Karta postaci w kodzie:
+| `double` | zmiennoprzecinkowy o większej precyzji | liczby z ułamkiem, dokładniej |
+| `void` | bez wartości | nic. Przyda się przy funkcjach |
+| `wchar_t` | większe znaki | znaki spoza zwykłej tablicy ASCII |
 
 <Program plik="lekcja-2/karta-typow" />
 
-Zwróć uwagę na pierwszą linię wyniku: `Żyje: 1`. **`cout` wypisuje `bool` jako liczbę**: `1` to `true`, `0` to `false`. Jeśli wolisz słowa, wyślij najpierw `boolalpha`: `cout << boolalpha << zyje;` wypisze `true`.
+Trzy rzeczy, które widać w tym programie:
 
-### Liczby z ułamkiem
-
-W C++ część ułamkową oddzielamy **kropką**, nie przecinkiem: `0.15`, a nie `0,15`. `float` i `double` przechowują liczbę w zapisie zmiennoprzecinkowym, tak jak w części „Dlaczego 0.1 + 0.2 = 0.30000000000000004” z modułu „Reprezentacja mediów i granice danych” w lekcji 0. Dlatego wiele ułamków, nawet `0.1`, jest zapisanych tylko w przybliżeniu. `double` ma dwa razy więcej bitów niż `float`, więc przybliża dokładniej. W tym kursie do ułamków używamy `double`.
-
-### Znak to liczba
-
-`char` przechowuje kod znaku z tablicy ASCII. `char klasa = 'W';` zapisuje w pamięci liczbę 87, a `cout` wypisuje znak o tym kodzie, czyli `W`. Do znaków wrócimy w lekcji o napisach.
-
-`'W'` w apostrofach to **jeden znak**. `"W"` w cudzysłowie to **napis**, nawet jeśli ma jedną literę. To dwa różne typy: `char klasa = "W";` się nie skompiluje.
+- **`cout` wypisuje `bool` jako liczbę**: `1` to `true`, `0` to `false`.
+- **Ułamki piszemy z kropką**: `0.15`, a nie `0,15`. Do ułamków w kursie używamy `double`, bo jest dokładniejszy niż `float`.
+- **`'W'` w apostrofach to jeden znak** (`char`), a `"W"` w cudzysłowie to napis. To dwa różne typy.
 
 ## Ile miejsca zajmuje typ
 
-`sizeof` podaje rozmiar w bajtach. Jeden bajt to 8 bitów, czyli 8 żarówek z lekcji 0. Na 8 bitach da się zapisać 256 różnych wartości: od 0 do 255 albo, w liczbach ze znakiem, od −128 do 127 (połowa wartości to liczby ujemne).
+`sizeof` podaje rozmiar w bajtach. Jeden bajt to 8 bitów, czyli 8 żarówek z lekcji 0, a to 256 różnych wartości: od 0 do 255 albo, w liczbach ze znakiem, od −128 do 127.
 
 | typ | rozmiar | zakres |
 |---|---|---|
 | `bool` | 1 B | `false`, `true` |
-| `char` | 1 B | zwykle od −128 do 127 (na części kompilatorów od 0 do 255) |
-| `unsigned char` | 1 B | od 0 do 255 |
-| `short` | 2 B | od −32 768 do 32 767 |
+| `char` | 1 B | zwykle od −128 do 127 |
 | `int` | 4 B | od −2 147 483 648 do 2 147 483 647 |
-| `unsigned int` | 4 B | od 0 do 4 294 967 295 |
-| `long long` | 8 B | około ±9,2 · 10¹⁸ |
-| `float` | 4 B | około ±3,4 · 10³⁸, około 7 cyfr znaczących |
-| `double` | 8 B | około ±1,7 · 10³⁰⁸, około 15 cyfr znaczących |
+| `float` | 4 B | około 7 cyfr znaczących |
+| `double` | 8 B | około 15 cyfr znaczących |
 
-Rozmiary w tabeli to wartości z typowego komputera i kompilatora. Standard C++ podaje tylko minimalne rozmiary, więc niektóre typy różnią się między systemami:<Zrodlo n={[2, 21]} />
+Niektóre rozmiary zależą od kompilatora i systemu, np. `long` i `wchar_t`.<Zrodlo n={[2, 12]} /> Typy całkowite mają też wersje `unsigned` (bez znaku): nie mieszczą liczb ujemnych, za to dwa razy więcej dodatnich.
 
-- `long` ma 4 B na Windowsie, a 8 B na Linuksie i macOS,
-- `long double` ma od 8 do 16 B, zależnie od kompilatora,
-- `wchar_t` ma 2 B na Windowsie, a 4 B na Linuksie i w naszym edytorze.
+## Gdy wartość nie pasuje
 
-### signed i unsigned
+Pudełko ma stały rozmiar. Gdy włożysz do niego coś, co nie pasuje, program nie zatrzyma się z błędem, tylko po cichu przerobi wartość:
 
-Typy całkowite mogą być **ze znakiem** (`signed`, domyślnie) albo **bez znaku** (`unsigned`). Wersja bez znaku nie przechowuje liczb ujemnych, za to jej zakres dodatnich liczb jest dwa razy większy. `unsigned int` sięga ponad 4 miliardy, ale `-1` już się w nim nie zmieści.
-
-## Co się dzieje, gdy wartość nie pasuje
-
-Pudełko ma stały rozmiar. Gdy włożysz do niego coś, co nie pasuje, program nie zatrzyma się z błędem. Po cichu przerobi wartość tak, żeby się zmieściła:
-
-- **ułamek w `int`**: część po kropce zostaje **ucięta**, nie zaokrąglona. `int zloto = 7.9;` daje 7, a `-7.9` daje −7,
-- **za duża liczba całkowita**: **przepełnienie**. Liczba „zawija się” jak licznik kilometrów z lekcji 0. `short` z wartością 40 000 pokaże −25 536,
+- **ułamek w `int`**: część po kropce zostaje **ucięta**, nie zaokrąglona. `7.9` daje 7,
+- **za duża liczba**: **przepełnienie**. Liczba „zawija się” jak licznik kilometrów z lekcji 0,
 - **liczba w `bool`**: 0 to `false`, każda inna liczba to `true`.
 
-Wypróbuj: wybierz typ, wpisz wartość i zobacz, co trafi do pudełka, a co wypisze `cout`.
+Wybierz typ, wpisz wartość i zobacz, co trafi do pudełka:
 
 <PudelkaTypow />
 
-<Dociekliwi tytul="Zawijanie a przepełnienie działania">
-Zawijanie, które widzisz w pudełkach, dotyczy wkładania liczby do mniejszego typu oraz typów `unsigned`. Gdy przepełni się samo działanie na `int`, np. `x + 1` przy największej możliwej wartości, w C++ jest to **zachowanie niezdefiniowane**. Program może wtedy zrobić cokolwiek, więc nie licz na zawinięcie. Gdy liczby mogą być bardzo duże, wybierz większy typ, np. `long long`.
-</Dociekliwi>
-
 <Uwaga tytul="Napis to nie wartość logiczna">
-`bool zyje = "false";` wygląda niewinnie, ale zapisze w `zyje` wartość `true`. Tekst w cudzysłowie to napis, a nie wartość logiczna. Dla C++ napis to adres miejsca w pamięci, w którym leżą litery, a każdy adres różny od zera zamienia się na `true`. Wartości logiczne zawsze piszemy bez cudzysłowu: `true` i `false`. Nasz kompilator ostrzeże przed taką pomyłką.
+`bool zyje = "false";` zapisze w `zyje` wartość `true`, bo tekst w cudzysłowie to napis, a nie wartość logiczna. Wartości logiczne piszemy bez cudzysłowu: `true`, `false`.
 </Uwaga>
 
 <Przewidz
@@ -118,33 +87,15 @@ Zawijanie, które widzisz w pudełkach, dotyczy wkładania liczby do mniejszego 
   wynik={"7 1 M 10"}
   poziom={2}
 >
-Cztery zmienne, cztery różne typy. Co wypisze program?
+Cztery zmienne, cztery typy. Co wypisze program?
 
 <Dlaczego>
-`int zloto = 7.9;` ucina część ułamkową, więc `zloto` to 7. `bool zyje = 5;` zamienia każdą liczbę różną od zera na `true`, a `cout` wypisuje `true` jako 1. `char` wypisuje się jako znak, czyli `M`. `double mana = 10;` przechowuje 10.0, ale `cout` nie dopisuje zbędnych zer po kropce, więc pokazuje `10`.
+`int zloto = 7.9;` ucina ułamek: 7. `bool zyje = 5;` to `true`, a `cout` wypisuje je jako 1. `char` wypisuje się jako znak: `M`. `double mana = 10;` to 10.0, ale `cout` nie dopisuje zbędnych zer, więc pokazuje `10`.
 </Dlaczego>
 </Przewidz>
 
-<ZnajdzBlad
-  plik="lekcja-2/zly-typ"
-  zlaLinia={6}
-  wyjasnienie="Zmienna jest typu int, więc 0.35 traci część ułamkową i zostaje 0. Ułamek wymaga typu double (albo float)."
-  poziom={1}
-  testy={[{ oczekiwane: "Szansa ucieczki: 0.35", tryb: "dokladnie" }]}
->
-Szansa ucieczki przed smokiem to 0.35, ale program twierdzi, że wynosi 0. Gdzie jest błąd?
-
-<Dlaczego>
-`int` przechowuje tylko liczby całkowite. Przy przypisaniu `0.35` część po kropce zostaje ucięta i zostaje `0`. Po zmianie typu na `double` zmienna przechowuje ułamek, a `cout` wypisuje `0.35`.
-</Dlaczego>
-</ZnajdzBlad>
-
 <NaWykladzie slajd="W01, slajdy 24–26" pojecie="Typy wbudowane">
-Na wykładzie są te same typy: boolowski (`bool`), znak (`char`), całkowity (`int`), zmiennoprzecinkowy (`float`), zmiennoprzecinkowy o większej precyzji niż typ float (`double`), bez wartości (`void`) i większe znaki (`wchar_t`).
-
-Program z wykładu (`typeExamples.cpp`) wypisuje dla każdego typu rozmiar i wartość, np. `Size = 1. Value = 1.` dla `bool`. To ta sama obserwacja co u nas: `cout` pokazuje `true` jako 1. Dla `wchar_t` z literą `'a'` program wypisuje 97, czyli kod litery, a nie samą literę. Rozmiary w tamtym wyniku pochodzą z Dev-C++ na Windowsie, dlatego `wchar_t` ma tam 2 bajty.
-
-Na slajdzie 26 jest pełna tabela rozmiarów i zakresów, także dla `short`, `long`, `signed` i `unsigned`. Warto zapamiętać przede wszystkim rozmiary `char` (1 B), `int` (4 B), `float` (4 B) i `double` (8 B).
+Na wykładzie są te same typy: boolowski, znak, całkowity, zmiennoprzecinkowy, zmiennoprzecinkowy o większej precyzji, bez wartości i większe znaki. Program `typeExamples.cpp` wypisuje dla każdego typu rozmiar i wartość, np. `Size = 1. Value = 1.` dla `bool`. Na slajdzie 26 jest pełna tabela rozmiarów i zakresów. Warto zapamiętać: `char` 1 B, `int` 4 B, `float` 4 B, `double` 8 B.
 </NaWykladzie>
 
 <Quiz>
@@ -152,30 +103,18 @@ Na slajdzie 26 jest pełna tabela rozmiarów i zakresów, także dla `short`, `l
     pytanie="Jaki typ wybrać na szansę trafienia równą 0.75?"
     odpowiedzi={["int", "double", "char", "bool"]}
     poprawna={1}
-    wyjasnienie="0.75 ma część ułamkową. int by ją uciął. Na ułamki wybieramy double (albo float)."
+    wyjasnienie="0.75 ma ułamek. int by go uciął, więc wybieramy double."
   />
   <Pytanie
     pytanie="Co wypisze cout dla zmiennej bool zyje = true;?"
-    odpowiedzi={["true", "1", "prawda", "T"]}
+    odpowiedzi={["true", "1", "prawda"]}
     poprawna={1}
-    wyjasnienie="cout domyślnie wypisuje bool jako liczbę: 1 dla true, 0 dla false. Słowa pokaże dopiero z boolalpha."
+    wyjasnienie="cout wypisuje bool jako liczbę: 1 dla true, 0 dla false."
   />
   <Pytanie
     pytanie="Ile wyniesie int x = -2.9;?"
-    odpowiedzi={["-3", "-2", "3", "0"]}
+    odpowiedzi={["-3", "-2", "0"]}
     poprawna={1}
-    wyjasnienie="Przy zamianie na int część ułamkowa jest ucinana, nie zaokrąglana. Z -2.9 zostaje -2."
-  />
-  <Pytanie
-    pytanie="Ile bajtów zajmuje char?"
-    odpowiedzi={["1", "2", "4", "8"]}
-    poprawna={0}
-    wyjasnienie="char zajmuje zawsze 1 bajt. Mieści 256 różnych wartości."
-  />
-  <Pytanie
-    pytanie="Jaki jest zakres typu char (ze znakiem)?"
-    odpowiedzi={["Od -127 do 127", "Od -128 do 127", "Od 0 do 127", "Od -255 do 255"]}
-    poprawna={1}
-    wyjasnienie="8 bitów daje 256 wartości. Przy liczbach ze znakiem połowa jest ujemna: od -128 do 127."
+    wyjasnienie="Część ułamkowa jest ucinana, nie zaokrąglana. Z -2.9 zostaje -2."
   />
 </Quiz>

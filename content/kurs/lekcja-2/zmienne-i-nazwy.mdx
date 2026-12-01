@@ -1,21 +1,19 @@
 ---
 title: Zmienne i nazwy
 nav: Zmienne i nazwy
-description: Zmienna to pudełko z etykietą. Deklaracja, przypisanie i stała, a do tego reguły nazw, czyli identyfikatorów, które kompilator przyjmie.
-czas: 14
+description: Zmienna to pudełko z etykietą. Deklaracja, przypisanie i stała oraz reguły nazw, które kompilator przyjmie.
+czas: 10
 ---
 
-<Cel>Tworzyć zmienne, zmieniać ich wartości i nadawać im nazwy, które są poprawne i mówią, co jest w środku.</Cel>
+<Cel>Tworzyć zmienne, zmieniać ich wartości i nadawać im poprawne nazwy.</Cel>
 
 <Pojecia
   lista={[
     ["zmienna", "variable"],
     ["identyfikator", "identifier"],
     ["deklaracja", "declaration"],
-    ["inicjalizacja", "initialization"],
     ["przypisanie", "assignment"],
     ["stała", "constant"],
-    ["słowo kluczowe", "keyword"],
   ]}
 />
 
@@ -23,11 +21,11 @@ czas: 14
 
 | zapis | co znaczy |
 |---|---|
-| `int zloto;` | **deklaracja**: utwórz zmienną `zloto` typu `int` |
-| `zloto = 50;` | **przypisanie**: włóż 50 do zmiennej `zloto` |
-| `int zycie = 100;` | deklaracja z **inicjalizacją**: utwórz i od razu nadaj wartość |
-| `zloto = zloto - 20;` | weź starą wartość, odejmij 20 i zapisz wynik w tej samej zmiennej |
-| `const int MAKS_ZYCIE = 100;` | **stała**: wartości nie da się później zmienić |
+| `int zloto;` | **deklaracja**: utwórz zmienną `zloto` |
+| `zloto = 50;` | **przypisanie**: włóż 50 do zmiennej |
+| `int zycie = 100;` | utwórz i od razu nadaj wartość |
+| `zloto = zloto - 20;` | weź starą wartość, odejmij 20, zapisz wynik |
+| `const int MAKS_ZYCIE = 100;` | **stała**: wartości nie da się zmienić |
 | `gracz2`, `_tajne`, `maKlucz` | poprawne nazwy |
 | `2gracz`, `moc-ataku`, `int` | niepoprawne nazwy |
 
@@ -35,32 +33,19 @@ czas: 14
 
 ## Pudełko z etykietą
 
-**Zmienna** to miejsce w pamięci na jedną wartość, np. ilość złota bohatera. Wyobraź sobie pudełko:
-
-- **etykieta** to nazwa zmiennej, np. `zloto`,
-- **rodzaj pudełka** to typ: `int` mieści liczby całkowite, a inne typy poznasz w następnym module,
-- **zawartość** to wartość, np. `50`. Może się zmieniać w trakcie gry, stąd nazwa „zmienna”.
+**Zmienna** to miejsce w pamięci na jedną wartość, np. złoto bohatera. Wyobraź sobie pudełko: **etykieta** to nazwa (`zloto`), **rodzaj pudełka** to typ (`int` na liczby całkowite), a **zawartość** to wartość, która może się zmieniać w trakcie gry.
 
 <Program plik="lekcja-2/zmienne-bohatera" />
 
-| linia | nazwa | co się dzieje |
-|---|---|---|
-| `int zloto;` | **deklaracja** | powstaje pudełko `zloto`. W środku są przypadkowe śmieci z pamięci |
-| `zloto = 50;` | **przypisanie** | do pudełka trafia 50. Poprzednia zawartość znika |
-| `int zycie = 100;` | **deklaracja z inicjalizacją** | pudełko powstaje od razu z wartością 100 |
-| `const int MAKS_ZYCIE = 100;` | **stała** | pudełko zaplombowane: wartości nie da się zmienić |
+- `int zloto;` to **deklaracja**: pudełko już jest, ale w środku leżą przypadkowe śmieci z pamięci. Dlatego wartość lepiej nadawać od razu: `int zloto = 0;`.
+- `zloto = 50;` to **przypisanie**: nowa wartość zastępuje starą.
+- `const int MAKS_ZYCIE = 100;` to **stała**: próba jej zmiany kończy się błędem kompilacji.
 
-Zmienną trzeba zadeklarować, **zanim** się jej użyje. Kompilator czyta kod od góry, więc nazwa użyta wcześniej jest dla niego nieznana.
+Zmienną trzeba zadeklarować, **zanim** się jej użyje, bo kompilator czyta kod od góry.
 
 ### Znak = to nie równość
 
-W matematyce `zloto = zloto - 20` nie ma sensu, bo liczba nie może być równa sobie minus 20. W C++ `=` to **przypisanie**, czyli polecenie „oblicz to, co jest po prawej, i włóż wynik do zmiennej po lewej”. Kolejność jest taka:
-
-1. odczytaj obecną wartość `zloto`, np. 50,
-2. odejmij 20, wychodzi 30,
-3. zapisz 30 w `zloto`.
-
-Po lewej stronie `=` zawsze stoi zmienna, do której coś wkładasz. `50 = zloto;` to błąd: do liczby 50 nie da się niczego włożyć. Porównanie „czy równe” zapisuje się dwoma znakami, `==`. Wrócimy do niego w module o porównaniach.
+W C++ `=` to polecenie: „oblicz to, co jest po prawej, i włóż wynik do zmiennej po lewej”. Dlatego `zloto = zloto - 20;` ma sens: weź 50, odejmij 20, zapisz 30. Porównanie „czy równe” zapisuje się dwoma znakami: `==`.
 
 <Przewidz
   plik="lekcja-2/przewidz-kopia"
@@ -70,61 +55,42 @@ Po lewej stronie `=` zawsze stoi zmienna, do której coś wkładasz. `50 = zloto
 Goblin dostaje miecz taki sam jak gracz, a potem gracz ulepsza swój. Co pokaże program?
 
 <Dlaczego>
-`int mieczGoblina = mieczGracza;` kopiuje **wartość**, która jest w `mieczGracza` w tej chwili, czyli 12. Zmienne nie są ze sobą połączone. Późniejsza zmiana `mieczGracza` na 20 nie zmienia `mieczGoblina`, w którym nadal jest 12.
+`int mieczGoblina = mieczGracza;` kopiuje wartość, która jest w zmiennej **w tej chwili**, czyli 12. Zmienne nie są ze sobą połączone, więc późniejsza zmiana `mieczGracza` nie zmienia `mieczGoblina`.
 </Dlaczego>
 </Przewidz>
 
-<Uwaga tytul="Zmienna bez wartości">
-Po samej deklaracji `int zloto;` w pudełku leży to, co wcześniej zostało w tym miejscu pamięci. Może to być 0, a może 32767. Jeśli wypiszesz taką zmienną, wynik będzie przypadkowy. Kompilator zwykle ostrzeże: *variable is uninitialized when used here*. Bezpieczny nawyk: nadawaj wartość od razu, np. `int zloto = 0;`.
-</Uwaga>
-
-### Stałe
-
-Niektóre wartości nie powinny się zmieniać w trakcie gry, np. maksymalne życie albo cena mikstury. Słowo `const` przed typem robi ze zmiennej **stałą**. Próba zmiany jej wartości kończy się błędem kompilacji. Stałe zwyczajowo nazywa się wielkimi literami, np. `MAKS_ZYCIE`, żeby od razu było widać, że to stała.
-
 ## Nazwy, czyli identyfikatory
 
-Nazwa zmiennej (albo funkcji) to **identyfikator**. Kompilator przyjmie ją tylko wtedy, gdy spełnia reguły:
+Nazwa zmiennej to **identyfikator**. Kompilator przyjmie ją, gdy:
 
-1. składa się z **liter, cyfr i podkreślników** `_`. Spacja, myślnik, kropka czy wykrzyknik są zabronione,
+1. składa się tylko z **liter, cyfr i podkreślników** `_` (bez spacji, myślników i kropek),
 2. **nie zaczyna się od cyfry**: `gracz2` tak, `2gracz` nie,
-3. **nie jest słowem kluczowym**, czyli słowem zarezerwowanym przez język: `int`, `return`, `if`, `class`, `void` i inne,
-4. **wielkość liter ma znaczenie**: `zycie`, `Zycie` i `ZYCIE` to trzy różne zmienne.
+3. **nie jest słowem kluczowym**, czyli słowem zarezerwowanym przez język: `int`, `return`, `if`, `void`.
 
-Długość nazwy nie jest ograniczona przez standard języka. A `main`? To nie słowo kluczowe, tylko nazwa funkcji, od której zaczyna się program. Lepiej jednak nie nazywać tak zmiennych, bo łatwo o pomyłkę.
+Do tego **wielkość liter ma znaczenie**: `zycie` i `Zycie` to dwie różne zmienne.
 
 Wpisz nazwę i sprawdź, czy kompilator ją przyjmie:
 
 <SprawdzNazwe />
 
-### Dobre nazwy
-
-Poprawna nazwa to nie wszystko. Nazwa powinna mówić, co jest w pudełku. `zloto` mówi więcej niż `z`, a `zlotoGracza` więcej niż `x2`. W tym kursie trzymamy się trzech zasad:
-
-- **polskie słowa bez polskich liter**: `zycie`, `zrecznosc`, `zloto`. Nowsze kompilatory przyjmą `życie`, ale starsze i część narzędzi nie, więc nie ryzykujemy,
-- **kilka słów łączymy wielką literą**: `zlotoGracza`, `maKlucz`, `poziomSmoka`. To tak zwana notacja *camelCase*, czyli „wielbłądzia”, bo wielkie litery sterczą jak garby. Tak samo nazywa zmienne prowadząca wykład (`numberOne`, `intNumber`),
-- **stałe wielkimi literami** z podkreślnikiem: `MAKS_ZYCIE`, `CENA_MIKSTURY`.
-
-W lekcji 1 w języku C łączyliśmy słowa podkreślnikiem (np. `liczba_osob`). Kompilator przyjmie oba sposoby. Ważne, żeby w jednym programie trzymać się jednego.
+W kursie piszemy nazwy po polsku, bez polskich liter (`zycie`, `zloto`), a kilka słów łączymy wielką literą: `zlotoGracza`, `maKlucz`. Tak samo nazywa zmienne prowadząca wykład (`numberOne`). Stałe piszemy wielkimi literami: `MAKS_ZYCIE`.
 
 <NaWykladzie slajd="W01, slajdy 21–23" pojecie="Identyfikator">
-Na wykładzie identyfikator to „nazwa zmiennej lub funkcji”. Reguły są te same: litery, cyfry i podkreślenia, nie może zaczynać się od cyfry, nie może być słowem kluczowym, a wielkie i małe litery są rozróżniane (`one`, `ONE` i `oNE` to trzy różne identyfikatory).
-
-Przykład z wykładu to `int 2number;`. Dev-C++ zgłasza wtedy błędy `invalid suffix "number" on integer constant` i `expected unqualified-id before numeric constant`. Kompilator widzi cyfrę 2 i myśli, że zaczyna się liczba, a nie nazwa. W naszym edytorze komunikat jest inny, ale przyczyna ta sama.
+Na wykładzie identyfikator to „nazwa zmiennej lub funkcji”: litery, cyfry i podkreślenia, nie może zaczynać się od cyfry, nie może być słowem kluczowym, a `one`, `ONE` i `oNE` to trzy różne identyfikatory. Przykład z błędem to `int 2number;`: kompilator widzi cyfrę 2 i myśli, że zaczyna się liczba.
 </NaWykladzie>
 
 <ZnajdzBlad
   plik="lekcja-2/zla-nazwa"
   zlaLinia={[7, 8]}
-  wyjasnienie="Nazwa 2ataki zaczyna się od cyfry, a to niedozwolone. Kompilator myśli, że zaczyna się liczba 2. Popraw nazwę w obu liniach, np. na atakiNaTure."
+  wyjasnienie="Nazwa 2ataki zaczyna się od cyfry. Popraw ją w obu liniach, np. na atakiNaTure."
   poziom={1}
   testy={[{ oczekiwane: "Ataki w turze: 6", tryb: "dokladnie" }]}
   wymagania={{ nieZawiera: ["2ataki"] }}
 >
-Program ma policzyć, ile ataków ma bohater w jednej turze, ale się nie kompiluje.
+Program ma policzyć ataki bohatera w jednej turze, ale się nie kompiluje.
 
 <Dlaczego>
-Identyfikator musi zaczynać się od litery albo podkreślnika. Po zmianie nazwy (w deklaracji i w `cout`, bo to ta sama zmienna) program liczy `3 * 2` i wypisuje 6.
+Identyfikator musi zaczynać się od litery albo podkreślnika. Nazwę trzeba poprawić w deklaracji i w `cout`, bo to ta sama zmienna.
 </Dlaczego>
 </ZnajdzBlad>
 
@@ -133,32 +99,18 @@ Identyfikator musi zaczynać się od litery albo podkreślnika. Po zmianie nazwy
     pytanie="Która nazwa zmiennej jest poprawna?"
     odpowiedzi={["moc-ataku", "2gracz", "zlotoGracza", "punkty zycia"]}
     poprawna={2}
-    wyjasnienie="zlotoGracza ma tylko litery i zaczyna się od litery. Myślnik i spacja są zabronione, a nazwa nie może zaczynać się od cyfry."
+    wyjasnienie="Myślnik i spacja są zabronione, a nazwa nie może zaczynać się od cyfry."
   />
   <Pytanie
-    pytanie="Co zrobi instrukcja zloto = zloto + 10; gdy w zloto jest 5?"
-    odpowiedzi={[
-      "Nic, bo 5 nie równa się 15",
-      "Zapisze w zloto liczbę 15",
-      "Zgłosi błąd kompilacji",
-    ]}
+    pytanie="Co zrobi zloto = zloto + 10; gdy w zloto jest 5?"
+    odpowiedzi={["Nic, bo 5 nie równa się 15", "Zapisze w zloto liczbę 15", "Zgłosi błąd"]}
     poprawna={1}
-    wyjasnienie="= to przypisanie: oblicz prawą stronę (5 + 10) i włóż wynik do zmiennej po lewej."
-  />
-  <Pytanie
-    pytanie="Ile różnych zmiennych tworzy ten kod: int zycie = 1; int Zycie = 2; int ZYCIE = 3;?"
-    odpowiedzi={["Jedną", "Trzy", "Żadnej, to błąd"]}
-    poprawna={1}
-    wyjasnienie="Wielkość liter ma znaczenie, więc to trzy różne nazwy i trzy różne zmienne. W prawdziwym programie lepiej tak nie robić."
+    wyjasnienie="= to przypisanie: oblicz prawą stronę (5 + 10) i włóż wynik do zmiennej."
   />
   <Pytanie
     pytanie="Czym różni się const int MAKS = 100; od int maks = 100;?"
-    odpowiedzi={[
-      "Niczym",
-      "Wartości stałej MAKS nie da się później zmienić",
-      "Stała może mieć tylko wartości ujemne",
-    ]}
+    odpowiedzi={["Niczym", "Wartości stałej MAKS nie da się później zmienić", "Stała może być tylko ujemna"]}
     poprawna={1}
-    wyjasnienie="const robi ze zmiennej stałą. Próba przypisania jej nowej wartości to błąd kompilacji."
+    wyjasnienie="const robi ze zmiennej stałą. Próba zmiany jej wartości to błąd kompilacji."
   />
 </Quiz>

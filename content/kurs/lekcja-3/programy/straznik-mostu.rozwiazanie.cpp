@@ -34,13 +34,10 @@ int main()
             }
             break;
         case 2:
+            // Wygrana tylko z doświadczeniem i bronią naraz
             if (poziom >= 5 && maMiecz)
             {
                 cout << "Pokonujesz strażnika!" << endl;
-            }
-            else if (poziom >= 5 || maMiecz)
-            {
-                cout << "Walka jest wyrównana. Wycofujesz się." << endl;
             }
             else
             {

@@ -1,17 +1,16 @@
 ---
 title: Zagnieżdżone instrukcje if
 nav: Zagnieżdżone if
-description: Podium trzech graczy, czyli klasyczne zadanie „posortuj trzy liczby”. Warunki wewnątrz warunków, testowanie wszystkich sześciu ułożeń i pułapka wiszącego else.
-czas: 18
+description: Podium trzech graczy, czyli klasyczne zadanie „posortuj trzy liczby”. Warunki wewnątrz warunków, testowanie wszystkich ułożeń i wiszące else.
+czas: 14
 ---
 
-<Cel>Pisać warunki wewnątrz warunków, sprawdzać program na wszystkich możliwych przypadkach i wiedzieć, do którego `if` należy `else`.</Cel>
+<Cel>Rozumieć warunki wewnątrz warunków, sprawdzać program na wszystkich przypadkach i wiedzieć, do którego `if` należy `else`.</Cel>
 
 <Pojecia
   lista={[
     ["zagnieżdżona instrukcja if", "nested if"],
     ["sortowanie", "sorting"],
-    ["przypadek testowy", "test case"],
     ["wiszące else", "dangling else"],
   ]}
 />
@@ -20,107 +19,54 @@ czas: 18
 
 | zapis | co znaczy |
 |---|---|
-| `if (a) { if (b) { … } }` | `if` wewnątrz `if`: drugi warunek sprawdzany tylko wtedy, gdy pierwszy jest prawdziwy |
+| `if (a) { if (b) { … } }` | drugi warunek sprawdzany tylko wtedy, gdy pierwszy jest prawdziwy |
 | sortowanie 3 liczb | 6 możliwych ułożeń, każde trzeba przetestować |
 | `else` bez klamer | należy do **najbliższego** `if` bez pary, niezależnie od wcięć |
-| klamry `{ }` | rozstrzygają, do którego `if` należy `else` |
 
 </Sciaga>
 
 ## Warunek w warunku
 
-W bloku `if` mogą stać dowolne instrukcje, także kolejny `if`. Taki `if` wewnątrz `if` nazywa się **zagnieżdżonym**. Wewnętrzny warunek jest sprawdzany tylko wtedy, gdy program wszedł do bloku zewnętrznego.
+W bloku `if` może stać kolejny `if`. Taki `if` jest **zagnieżdżony**: program sprawdza go tylko wtedy, gdy wszedł do bloku zewnętrznego.
 
-Klasyczne zadanie z tej części wykładu: **posortuj trzy liczby**, czyli wypisz je od najmniejszej do największej. U nas to podium po turnieju: trzech graczy ma punkty `a`, `b` i `c`, a program ustawia ich wyniki od najsłabszego do najlepszego.
-
-Program najpierw porównuje `a` z `b`. Gdy `a <= b`, wiadomo już, że `a` stoi przed `b`, i zostaje tylko pytanie, gdzie wstawić `c`. Gdy `a > b`, jest odwrotnie. Każda gałąź zadaje więc jeszcze jedno albo dwa pytania:
+Klasyczne zadanie z wykładu to **posortowanie trzech liczb**. U nas to podium po turnieju: trzech graczy ma punkty `a`, `b` i `c`, a program wypisuje je od najmniejszych do największych. Najpierw porównuje `a` z `b`, a potem w każdej gałęzi sprawdza, gdzie wstawić `c`:
 
 <SchematBlokowy program="podium" />
 
-<Program plik="lekcja-3/podium" />
-
 ## Testuj wszystkie przypadki
 
-Trzy różne liczby można ułożyć na **sześć sposobów**: `10 20 30`, `10 30 20`, `20 10 30`, `20 30 10`, `30 10 20`, `30 20 10`. Każde ułożenie przechodzi przez schemat inną drogą. Gdy program sprawdzisz tylko dla dwóch czy trzech z nich, błąd może siedzieć w gałęzi, do której testy nigdy nie zajrzały.
+Trzy różne liczby można ułożyć na **sześć sposobów**, a każde ułożenie idzie przez schemat inną drogą. Gdy sprawdzisz program tylko dla dwóch czy trzech, błąd może siedzieć w gałęzi, do której testy nie zajrzały.
 
-Wróć do schematu i kliknij „Sprawdź wszystkie 6 ułożeń”. Potem włącz „Wersję z błędem”: jeden warunek w gałęzi `else` jest w niej zamieniony na inny, łudząco podobny. Zobacz, które ułożenia wtedy zawodzą i dlaczego jedna z gałęzi staje się nieosiągalna.
+Kliknij w schemacie „Sprawdź wszystkie 6 ułożeń”. Potem włącz „Wersję z błędem”: jeden warunek jest w niej zamieniony na łudząco podobny. Zobacz, które ułożenia zawodzą.
 
-<Uwaga tytul="Zasada na egzamin i na życie">
-Program z warunkami testuj na **każdej drodze** przez schemat. Przy trzech liczbach to 6 ułożeń. Dodaj do nich przypadki brzegowe: dwie równe liczby (`5 5 1`) i trzy równe (`7 7 7`). Kompilator nie znajdzie źle dobranego warunku. Znajdą go tylko testy.
+<Uwaga tytul="Zasada na egzamin">
+Program z warunkami testuj na **każdej drodze** przez schemat. Na kartce: podstaw konkretne liczby i przejdź schemat palcem, dla każdego z 6 ułożeń.
 </Uwaga>
 
 <NaWykladzie slajd="W02, slajdy 11–12" pojecie="Zagnieżdżone instrukcje if">
-Na wykładzie zadanie brzmi: „chcemy posortować ciąg s = [a1, a2, a3]”. Schemat blokowy zaczyna od porównania `a1<=a2`, a potem w każdej gałęzi zadaje kolejne pytania, aż dojdzie do jednego z sześciu bloków „wyświetl”. Nasze podium ma dokładnie taki sam układ, tylko zmienne nazywają się `a`, `b` i `c`.
-
-Rozwiązując takie zadanie na kartce, sprawdź każdą z sześciu ścieżek: podstaw do warunków konkretne liczby i przejdź schemat palcem. Tak samo działa przycisk „Sprawdź wszystkie 6 ułożeń” powyżej.
+Na wykładzie zadanie brzmi: „chcemy posortować ciąg s = [a1, a2, a3]”. Schemat zaczyna od porównania `a1<=a2` i w każdej gałęzi zadaje kolejne pytania, aż dojdzie do jednego z sześciu bloków „wyświetl”. Nasze podium ma ten sam układ.
 </NaWykladzie>
-
-<Cwiczenie
-  plik="lekcja-3/zwyciezca"
-  typ="napisz"
-  poziom={2}
-  testy={[
-    { wejscie: "10 20 30\n", oczekiwane: "Najwięcej punktów: 30", opis: "10 20 30" },
-    { wejscie: "10 30 20\n", oczekiwane: "Najwięcej punktów: 30", opis: "10 30 20" },
-    { wejscie: "20 10 30\n", oczekiwane: "Najwięcej punktów: 30", opis: "20 10 30" },
-    { wejscie: "20 30 10\n", oczekiwane: "Najwięcej punktów: 30", opis: "20 30 10" },
-    { wejscie: "30 10 20\n", oczekiwane: "Najwięcej punktów: 30", opis: "30 10 20" },
-    { wejscie: "30 20 10\n", oczekiwane: "Najwięcej punktów: 30", opis: "30 20 10" },
-    { wejscie: "5 5 1\n", oczekiwane: "Najwięcej punktów: 5", opis: "remis na szczycie" },
-    { wejscie: "-3 -7 -5\n", oczekiwane: "Najwięcej punktów: -3", opis: "same liczby ujemne" },
-  ]}
-  wymagania={{ zawiera: ["if"] }}
->
-Po turnieju trzeba ogłosić najlepszy wynik. Program wczytuje punkty trzech graczy i wypisuje największą z trzech liczb:
-
-```text
-Najwięcej punktów: 30
-```
-
-Testy sprawdzają wszystkie sześć ułożeń, remis i liczby ujemne.
-
-<JakMyslec>
-Najpierw porównaj `a` z `b`. Większa z tych dwóch liczb to kandydat na zwycięzcę. Teraz porównaj kandydata z `c`. Na schemacie wyjdą dwie gałęzie, a w każdej jeszcze jedno pytanie.
-</JakMyslec>
-
-<Podpowiedz>
-```cpp
-if (a >= b)
-{
-    // a jest kandydatem: porównaj a z c
-}
-else
-{
-    // b jest kandydatem: porównaj b z c
-}
-```
-</Podpowiedz>
-
-<Dlaczego>
-Zewnętrzny `if` wybiera lepszego z pary `a`, `b`, a wewnętrzny porównuje go z `c`. Przy remisie `>=` i `>` dają tu ten sam wynik, bo równe liczby mają tę samą wartość. Test „remis na szczycie” łapie inny błąd: trzy osobne warunki w stylu `a > b && a > c`, `b > a && b > c`, `c > a && c > b` bez końcowego `else`. Dla `5 5 1` żaden z nich nie jest prawdziwy, więc program nic by nie wypisał. Inny sposób to warunki złożone: `if (a >= b && a >= c)` dla `a`, potem `else if (b >= c)` dla `b`, a w `else` zostaje `c`.
-</Dlaczego>
-</Cwiczenie>
 
 ## Wiszące else
 
-Gdy w zagnieżdżonych `if` pominiesz klamry, pojawia się pytanie: do którego `if` należy `else`? Reguła C++ jest prosta: **`else` należy do najbliższego `if`, który nie ma jeszcze swojego `else`**. Wcięcia nie mają tu nic do rzeczy. Na wykładzie to zjawisko nazywa się **wiszącym else**.
+Gdy w zagnieżdżonych `if` pominiesz klamry, `else` należy do **najbliższego `if`, który nie ma jeszcze swojego `else`**. Wcięcia nie mają tu znaczenia. To tak zwane **wiszące else**.
 
 <ZnajdzBlad
   plik="lekcja-3/wiszace-else"
   zlaLinia={12}
-  wyjasnienie="To else wygląda, jakby należało do if (poziom >= 5), ale należy do najbliższego if (maKlucz). Przy poziomie 3 cały wewnętrzny if jest pomijany, więc komunikat się nie pojawia. Klamry wokół wewnętrznego if rozwiązują problem."
+  wyjasnienie="To else wygląda, jakby należało do if (poziom >= 5), ale należy do najbliższego if (maKlucz). Klamry wokół wewnętrznego if rozwiązują problem."
   poziom={2}
   testy={[{ oczekiwane: "Za niski poziom.\nKoniec.", tryb: "dokladnie" }]}
 >
-Bohater ma 3. poziom, więc powinien zobaczyć komunikat „Za niski poziom.”. Program wypisuje jednak tylko „Koniec.”. Wcięcia sugerują coś innego, niż robi program. Znajdź linię, która myli, i popraw kod.
+Bohater ma 3. poziom, więc powinien zobaczyć „Za niski poziom.”, a program wypisuje tylko „Koniec.”. Znajdź linię, która myli, i popraw kod.
 
 <Dlaczego>
-Kompilator czyta ten kod tak: `if (poziom >= 5) { if (maKlucz) … else … }`. Przy poziomie 3 zewnętrzny warunek jest fałszywy, więc pomija całość razem z `else`. Klamry wokół wewnętrznego `if` zamykają go, a `else` przechodzi do zewnętrznego `if`. Kompilator ostrzega przed taką sytuacją (*add explicit braces to avoid dangling else*), więc czytaj ostrzeżenia.
+Kompilator czyta ten kod jako `if (poziom >= 5) { if (maKlucz) … else … }`. Przy poziomie 3 pomija całość razem z `else`. Klamry wokół wewnętrznego `if` przypinają `else` do zewnętrznego. Kompilator ostrzega przed taką sytuacją (*add explicit braces to avoid dangling else*).
 </Dlaczego>
 </ZnajdzBlad>
 
 <NaWykladzie slajd="W02, slajd 15" pojecie="Wiszące »else« i niejednoznaczność">
-Slajd pokazuje kod sortowania, w którym `else` jest wcięte pod zewnętrznym `if`. Po automatycznym sformatowaniu przez edytor wcięcie przesuwa się pod wewnętrzny `if`. To ilustracja tej samej reguły: `else` należy do najbliższego `if` bez pary, a nie do tego, pod którym je wcięto.
+Slajd pokazuje kod sortowania, w którym `else` jest wcięte pod zewnętrznym `if`, a po automatycznym sformatowaniu przesuwa się pod wewnętrzny. To ta sama reguła: `else` należy do najbliższego `if` bez pary.
 </NaWykladzie>
 
 <Quiz>
@@ -128,22 +74,12 @@ Slajd pokazuje kod sortowania, w którym `else` jest wcięte pod zewnętrznym `i
     pytanie="Ile różnych ułożeń trzech różnych liczb trzeba przetestować w programie sortującym?"
     odpowiedzi={["3", "6", "9"]}
     poprawna={1}
-    wyjasnienie="Trzy liczby można ustawić na 3 · 2 · 1 = 6 sposobów. Każde ułożenie może iść inną drogą przez warunki."
+    wyjasnienie="Trzy liczby można ustawić na 3 · 2 · 1 = 6 sposobów."
   />
   <Pytanie
     pytanie="Do którego if należy else, gdy nie ma klamer?"
-    odpowiedzi={[
-      "Do tego, pod którym jest wcięte",
-      "Do najbliższego if, który nie ma jeszcze else",
-      "Do pierwszego if w programie",
-    ]}
+    odpowiedzi={["Do tego, pod którym jest wcięte", "Do najbliższego if, który nie ma jeszcze else", "Do pierwszego if w programie"]}
     poprawna={1}
-    wyjasnienie="Wcięcia nie mają znaczenia dla kompilatora. else łączy się z najbliższym wolnym if. Klamry pozwalają to zmienić."
-  />
-  <Pytanie
-    pytanie="Kiedy sprawdzany jest warunek wewnętrznego if w zapisie if (a) { if (b) { … } }?"
-    odpowiedzi={["Zawsze", "Tylko gdy a jest prawdziwe", "Tylko gdy a jest fałszywe"]}
-    poprawna={1}
-    wyjasnienie="Wewnętrzny if stoi w bloku zewnętrznego, więc program dochodzi do niego tylko wtedy, gdy warunek a jest prawdziwy."
+    wyjasnienie="Wcięcia nie mają znaczenia dla kompilatora. Klamry pozwalają to zmienić."
   />
 </Quiz>

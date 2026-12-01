@@ -1,23 +1,19 @@
 ---
 title: Pierwszy program znak po znaku
 nav: Pierwszy program
-description: Ekran tytułowy gry w C++. Co znaczy każdy znak programu Hello World, czym są znaki specjalne i co się dzieje, gdy zabraknie średnika.
-czas: 18
+description: Ekran tytułowy gry w C++. Co znaczy każdy element programu Hello World, jak przejść do nowej linii i co się dzieje, gdy zabraknie średnika.
+czas: 14
 ---
 
-<Cel>Rozumieć każdy element najprostszego programu w C++ i samodzielnie wypisywać na ekranie tekst w kilku liniach.</Cel>
+<Cel>Rozumieć każdy element najprostszego programu w C++ i samodzielnie wypisywać tekst w kilku liniach.</Cel>
 
 <Pojecia
   lista={[
     ["dyrektywa preprocesora", "preprocessor directive"],
-    ["plik nagłówkowy", "header file"],
     ["przestrzeń nazw", "namespace"],
     ["funkcja main", "main function"],
     ["blok instrukcji", "block"],
-    ["instrukcja", "statement"],
     ["napis, łańcuch znaków", "string literal"],
-    ["znak nowej linii", "newline"],
-    ["komentarz", "comment"],
   ]}
 />
 
@@ -25,116 +21,76 @@ czas: 18
 
 | zapis | co znaczy |
 |---|---|
-| `#include <iostream>` | dołącz bibliotekę do wypisywania i wczytywania (`cout`, `cin`) |
-| `using namespace std;` | używaj nazw z biblioteki standardowej bez przedrostka `std::` |
-| `int main()` | tu zaczyna się program |
-| `{ … }` | początek i koniec bloku instrukcji |
+| `#include <iostream>` | dołącz bibliotekę z `cout` i `cin` |
+| `using namespace std;` | pisz `cout` zamiast `std::cout` |
+| `int main() { … }` | tu zaczyna się program |
 | `cout << "tekst";` | wypisz tekst na ekranie |
-| `<<` | wyślij to, co stoi po prawej, na ekran |
-| `"tekst"` | napis, zawsze w prostym cudzysłowie |
 | `endl` albo `"\n"` | przejdź do nowej linii |
 | `;` | koniec instrukcji, jak kropka w zdaniu |
 | `// komentarz` | notatka dla ludzi, kompilator ją pomija |
-| `return 0;` | zakończ program i zgłoś sukces |
+| `return 0;` | zakończ program, 0 oznacza sukces |
 
 </Sciaga>
 
 ## Ekran tytułowy
 
-Każda gra zaczyna się od ekranu tytułowego. Nasz będzie tekstowy, z ramką ze znaków `+`, `-` i `|`. Uruchom go, a potem zmień tytuł na własny.
+Każda gra zaczyna się od ekranu tytułowego. Nasz jest tekstowy, z ramką ze znaków `+`, `-` i `|`. Uruchom go, a potem zmień tytuł na własny:
 
 <Program plik="lekcja-2/ekran-tytulowy" />
 
-W programie są dwa rodzaje linii. Na górze stoją przygotowania: dołączenie biblioteki i ustawienie przestrzeni nazw. W klamrach po `int main()` jest właściwa treść programu, czyli kolejne **instrukcje**. Komputer wykonuje je po kolei, od góry do dołu.
+Program ma dwie części. Na górze są przygotowania: dołączenie biblioteki i przestrzeń nazw. W klamrach po `int main()` stoją **instrukcje**, które komputer wykonuje po kolei, od góry do dołu.
 
 ## Element po elemencie
 
-Kliknij dowolny element programu. Do każdego są cztery odpowiedzi: co to jest, po co, kiedy się tego używa i co się stanie, gdy to usuniesz albo pomylisz.
+Kliknij dowolny element programu. Do każdego są cztery odpowiedzi: co to jest, po co, kiedy się tego używa i co się stanie, gdy to usuniesz.
 
 <RozbiorProgramu program="witaj" />
 
-Najważniejsze w skrócie:
-
 | element | co to jest |
 |---|---|
-| `// Ekran tytułowy gry` | **komentarz**: notatka dla ludzi, kompilator ją pomija |
-| `#include <iostream>` | **dyrektywa preprocesora**: wklej opis biblioteki `iostream` (input/output stream, czyli strumień wejścia i wyjścia) |
-| `using namespace std;` | używaj nazw z **przestrzeni nazw** `std` bez przedrostka |
-| `int main()` | **funkcja main**: tu program się zaczyna. `int` znaczy, że na koniec odda liczbę całkowitą |
+| `#include <iostream>` | **dyrektywa preprocesora**: dołącz bibliotekę wejścia i wyjścia |
+| `using namespace std;` | nazwy z biblioteki standardowej (`cout`, `endl`) bez przedrostka `std::` |
+| `int main()` | **funkcja main**: tu program się zaczyna, a na końcu oddaje systemowi liczbę |
 | `{` i `}` | początek i koniec **bloku instrukcji** |
-| `cout << "…"` | wypisz napis na ekranie. `cout` to wyjście na konsolę (*character output*) |
-| `endl`, `\n` | koniec linii: dalszy tekst pojawi się linię niżej |
+| `cout << "…"` | wypisz napis na ekranie |
 | `;` | koniec instrukcji |
-| `return 0;` | zakończ `main`. Zero oznacza sukces |
+| `return 0;` | koniec programu. Zero oznacza „wszystko w porządku” |
 
-### Plik nagłówkowy i przestrzeń nazw
-
-`iostream` to **plik nagłówkowy**: spis narzędzi biblioteki razem z opisem, jak ich używać. Dzięki `#include` kompilator wie, czym jest `cout`.
-
-Wszystkie nazwy z biblioteki standardowej mają wspólne „nazwisko” `std`. Pełna nazwa `cout` to `std::cout`, czyli „`cout` z rodziny `std`”. Linia `using namespace std;` mówi kompilatorowi: „gdy piszę `cout`, chodzi mi o `std::cout`”. Bez niej każde `cout`, `cin` i `endl` trzeba poprzedzić `std::`. Ta wersja wróci w module o `cin` i `cout`.
-
-### Dlaczego main zwraca int
-
-Program po zakończeniu oddaje systemowi liczbę, tak zwany **kod wyjścia**. Zero oznacza „wszystko poszło dobrze”, inna liczba oznacza błąd. Właśnie dlatego przed `main` stoi `int`, a na końcu `return 0;`. W `main` (i tylko tam) `return 0;` można pominąć: program i tak zakończy się z kodem 0. My będziemy go pisać, bo tak jest na wykładzie i tak jest czytelniej.
-
-<NaWykladzie slajd="W01, slajdy 18–19" pojecie="Funkcja main">
-Na wykładzie główna funkcja wygląda tak: `int main(int argc, char** argv)`. To ten sam program co nasz `int main()`. W nawiasach mogą przyjść **argumenty z linii poleceń**, czyli słowa wpisane po nazwie programu przy jego uruchamianiu w terminalu. W naszych programach z nich nie korzystamy, więc nawiasy zostawiamy puste. Obie wersje są poprawne.
-
-Opisy elementów z wykładu: „Dyrektywy preprocesora”, „Pliki nagłówkowe”, „Namespace – przestrzeń nazw”, „znak `{` początek bloku poleceń”, „Wyjście na konsolę”, „Zwrot wartości. Liczba 0 oznacza sukces”.
+<NaWykladzie slajd="W01, slajdy 18–20" pojecie="Funkcja main">
+Na wykładzie główna funkcja to `int main(int argc, char** argv)`. To ten sam program co nasz `int main()`. W nawiasach mogą przyjść słowa wpisane przy uruchamianiu programu w terminalu, ale my z nich nie korzystamy. Opisy z wykładu: „Dyrektywy preprocesora”, „Pliki nagłówkowe”, „Namespace – przestrzeń nazw”, „Wyjście na konsolę”, „Zwrot wartości. Liczba 0 oznacza sukces”.
 </NaWykladzie>
 
-## Znaki specjalne
+## Nowa linia i znaki specjalne
 
-Na wykładzie jest tabela znaków, które w C++ mają specjalne znaczenie:
+`cout` wypisuje dokładnie to, co dostaje, i nic od siebie nie dodaje: ani spacji, ani końca linii. Do nowej linii przechodzi się przez `endl` albo `\n` wewnątrz napisu. Ukośnik wsteczny `\` mówi „następny znak potraktuj specjalnie”:
 
-| znak | znaczenie |
-|---|---|
-| `#` | początek dyrektywy dla preprocesora, np. `#include` |
-| `< >` | otaczają nazwę biblioteki po `#include` |
-| `( )` | stoją przy funkcjach, np. `main()`, i otaczają warunki (lekcja 3) |
-| `{ }` | otaczają blok instrukcji |
-| `//` | początek komentarza do końca linii |
-| `<<` | wyślij na ekran (przy `cout`) |
-| `" "` | otaczają napis, czyli łańcuch znaków |
-| `;` | koniec instrukcji. Można o nim myśleć jak o kropce na końcu zdania |
-
-Komentarz na kilka linii zaczyna się od `/*` i kończy na `*/`.
-
-Wewnątrz napisu działają **sekwencje specjalne** zaczynające się od ukośnika wstecznego `\` (ang. *backslash*). Ukośnik wsteczny mówi: „następny znak potraktuj inaczej niż zwykle”.
-
-| zapis w napisie | co pojawi się na ekranie |
+| w napisie | na ekranie |
 |---|---|
 | `\n` | nowa linia |
-| `\t` | tabulator, czyli skok do następnej kolumny (przydaje się do wyrównywania) |
-| `\"` | cudzysłów (bez ukośnika wstecznego zakończyłby napis) |
-| `\\` | jeden ukośnik wsteczny `\` |
-
-`cout << "Mówi: \"Stój!\"\n";` wypisze `Mówi: "Stój!"` i przejdzie do nowej linii.
-
-### endl czy `\n`?
-
-Oba kończą linię. `endl` dodatkowo od razu wysyła wszystko, co czeka w buforze, na ekran. Przy małych programach różnicy nie widać. Możesz używać tego, który jest ci wygodniejszy, a `"\n"` dopisać po prostu na końcu napisu.
+| `\t` | tabulator (skok do następnej kolumny) |
+| `\"` | cudzysłów |
+| `\\` | ukośnik wsteczny `\` |
 
 <Przewidz
   plik="lekcja-2/przewidz-nowe-linie"
   wynik={"Miksturazdrowia\n+25 HP\nGotowe!"}
   poziom={1}
 >
-Uważaj na spacje i końce linii: `cout` wypisuje dokładnie to, co dostaje, i nic od siebie nie dodaje.
+Uważaj na spacje i końce linii.
 
 <Dlaczego>
-Pierwszy `cout` nie kończy linii, więc „zdrowia” dokleja się zaraz po „Mikstura”, bez spacji. Dopiero `endl` przenosi kursor niżej. W trzecim `cout` liczba 25 trafia między dwa napisy: `"+"` i `" HP\n"`. Spacja przed HP jest w drugim napisie. Ostatnie „Gotowe!” nie ma `\n`, ale skoro to koniec programu, nic się po nim już nie pojawi.
+Pierwszy `cout` nie kończy linii, więc „zdrowia” dokleja się zaraz po „Mikstura”. Dopiero `endl` przenosi kursor niżej. W trzecim `cout` liczba 25 trafia między napisy `"+"` i `" HP\n"`, a spacja przed HP jest w drugim napisie.
 </Dlaczego>
 </Przewidz>
 
-## Najczęstszy błąd: brak średnika
+## Brak średnika
 
-Średnik kończy instrukcję. Gdy go zabraknie, kompilator czyta dalej i dokleja następną linię do poprzedniej, a potem zgłasza błąd. Często wskazuje przy tym koniec linii z brakującym średnikiem albo początek następnej.
+Średnik kończy instrukcję. Bez niego kompilator dokleja następną linię do poprzedniej i dopiero wtedy się orientuje, że coś jest nie tak.
 
 <ZnajdzBlad
   plik="lekcja-2/brak-srednika"
   zlaLinia={7}
-  wyjasnienie="Na końcu linii 7 brakuje średnika. Kompilator orientuje się dopiero przy słowie cout z linii 8, ale błąd pokazuje na końcu linii 7, tam, gdzie powinien stać średnik."
+  wyjasnienie="Na końcu linii 7 brakuje średnika. Kompilator orientuje się dopiero przy słowie cout z linii 8, ale błąd pokazuje na końcu linii 7."
   poziom={1}
   testy={[
     {
@@ -146,11 +102,9 @@ Pierwszy `cout` nie kończy linii, więc „zdrowia” dokleja się zaraz po „
 Program miał pokazać komunikat z walki, ale się nie kompiluje.
 
 <Dlaczego>
-Każda instrukcja kończy się średnikiem. Kompilator nie patrzy na końce linii. Dla niego linie 7 i 8 to jedno długie zdanie bez kropki: `cout << … << endl cout << …`. Dlatego orientuje się dopiero tam, gdzie zaczyna się „drugie zdanie”. Clang i GCC pokazują wtedy koniec linii 7 z komunikatem *expected ';'*, a niektóre starsze kompilatory zgłaszają linię 8.
+Kompilator nie patrzy na końce linii. Dla niego linie 7 i 8 to jedno zdanie bez kropki. Po dopisaniu średnika program się kompiluje i wypisuje trzy linie.
 </Dlaczego>
 </ZnajdzBlad>
-
-## Twoja kolej
 
 <Cwiczenie
   plik="lekcja-2/menu-glowne"
@@ -174,11 +128,11 @@ Dokończ menu główne gry. Program ma wypisać dokładnie cztery linie:
 ```
 
 <Podpowiedz>
-Każda linia to osobny `cout` zakończony `endl` (albo napis zakończony `\n`). Uważaj na kropki i spacje: test porównuje tekst znak po znaku.
+Każda linia to osobny `cout` zakończony `endl`. Test porównuje tekst znak po znaku, więc uważaj na kropki i spacje.
 </Podpowiedz>
 
 <Dlaczego>
-Cztery instrukcje `cout` wykonują się po kolei, od góry do dołu, a `endl` na końcu każdej przenosi kursor do nowej linii. Ten sam efekt da jeden `cout` z napisem `"1. Nowa gra\n2. Wczytaj grę\n3. Wyjście\n"`.
+Instrukcje `cout` wykonują się po kolei, a `endl` przenosi kursor do nowej linii.
 </Dlaczego>
 </Cwiczenie>
 
@@ -188,42 +142,25 @@ Cztery instrukcje `cout` wykonują się po kolei, od góry do dołu, a `endl` na
     odpowiedzi={[
       "Dołącza bibliotekę, dzięki której działają cout i cin",
       "Rozpoczyna funkcję main",
-      "Kończy program",
       "To komentarz dla innych programistów",
     ]}
     poprawna={0}
-    wyjasnienie="To dyrektywa preprocesora. Wkleja opis biblioteki iostream, w której są cout i cin."
+    wyjasnienie="To dyrektywa preprocesora. Dołącza bibliotekę iostream, w której są cout i cin."
   />
   <Pytanie
     pytanie={'Co wypisze cout << "A" << "B";?'}
     odpowiedzi={["A B", "AB", "A i B w dwóch liniach"]}
     poprawna={1}
-    wyjasnienie="cout nie dodaje spacji ani końców linii. Wypisuje dokładnie to, co dostaje: AB."
+    wyjasnienie="cout nie dodaje spacji ani końców linii. Wypisze dokładnie AB."
   />
   <Pytanie
     pytanie="Co oznacza return 0; na końcu main?"
     odpowiedzi={[
-      "Program zwraca systemowi kod 0, czyli sukces",
+      "Program kończy się i zgłasza sukces",
       "Program wypisuje 0 na ekranie",
       "Program zaczyna się od nowa",
     ]}
     poprawna={0}
     wyjasnienie="Liczba po return to kod wyjścia programu. Zero oznacza, że wszystko poszło dobrze."
-  />
-  <Pytanie
-    pytanie="Jak wypisać cudzysłów wewnątrz napisu?"
-    odpowiedzi={['\\"', "''", '""']}
-    poprawna={0}
-    wyjasnienie="Ukośnik wsteczny przed cudzysłowem mówi, że to zwykły znak w tekście, a nie koniec napisu."
-  />
-  <Pytanie
-    pytanie="Czym jest using namespace std;?"
-    odpowiedzi={[
-      "Pozwala pisać cout zamiast std::cout",
-      "Dołącza plik iostream",
-      "Uruchamia przestrzeń nazw programu",
-    ]}
-    poprawna={0}
-    wyjasnienie="Nazwy z biblioteki standardowej należą do przestrzeni nazw std. Ta linia pozwala pisać je bez przedrostka std::."
   />
 </Quiz>
