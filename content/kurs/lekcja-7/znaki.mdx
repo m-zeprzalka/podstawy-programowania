@@ -1,0 +1,101 @@
+---
+title: Znaki
+nav: Znaki
+description: Typ char to jeden znak, a dla komputera liczba, czyli kod ASCII. Arytmetyka na znakach, znaki specjalne i rzutowanie między char a int.
+czas: 12
+---
+
+<Cel>Rozumieć, że znak to liczba (kod ASCII), i używać tego do obliczeń na literach.</Cel>
+
+<Pojecia
+  lista={[
+    ["znak", "character"],
+    ["kod ASCII", "ASCII code"],
+    ["znak specjalny", "escape sequence"],
+    ["rzutowanie", "cast"],
+    ["białe znaki", "whitespace"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `char litera = 'A';` | jeden znak, w **pojedynczym** cudzysłowie |
+| `(int)'A'` | kod znaku: 65 |
+| `(char)66` | znak o kodzie 66: `B` |
+| `'A' + 2` | liczba 67, czyli kod `C` |
+| `'0'`–`'9'` | kody 48–57 |
+| `'A'`–`'Z'` | kody 65–90 |
+| `'a'`–`'z'` | kody 97–122 (mała = wielka + 32) |
+| `\n`, `\t`, `\"`, `\\` | nowa linia, tabulator, cudzysłów, backslash |
+
+</Sciaga>
+
+## Znak to liczba
+
+Typ `char` przechowuje **jeden znak**: literę, cyfrę albo symbol. Zapisujemy go w pojedynczym cudzysłowie: `'A'`. Podwójny cudzysłów `"A"` to już napis.
+
+W pamięci każdy znak to liczba, czyli jego **kod ASCII**. `'A'` to 65, `'B'` to 66, a `'a'` to 97. Dlatego na znakach można liczyć: `'A' + 1` to kod litery `B`, a porównanie `'a' < 'b'` jest prawdziwe, bo 97 < 98.
+
+**Rzutowanie** zamienia jeden typ na inny: `(int)litera` pokazuje kod znaku, a `(char)77` zamienia kod na znak.
+
+## Znaki specjalne
+
+Niektórych znaków nie da się wpisać wprost do napisu. Zapisujemy je z backslashem `\`: `\n` to nowa linia, `\t` tabulator, `\"` cudzysłów w środku napisu, a `\\` sam backslash. Spacja, `\t` i `\n` to **białe znaki**.
+
+<Program plik="lekcja-7/kody-znakow" />
+
+<Przewidz
+  plik="lekcja-7/przewidz-znaki"
+  wynik={"C 32 1"}
+  poziom={2}
+>
+Co wypisze program?
+
+<Dlaczego>
+`c` to `'A'` (65). Po dodaniu 2 ma kod 67, a zmienna typu `char` wypisuje się jako znak: `C`. `'a' - 'A'` to 97 − 65 = 32. `'b' > 'a'` jest prawdą, a prawda wypisuje się jako 1.
+</Dlaczego>
+</Przewidz>
+
+## Szyfr Cezara
+
+Arytmetyka na znakach pozwala szyfrować. Szyfr Cezara przesuwa każdą literę o stałą liczbę miejsc w alfabecie: przy przesunięciu 3 `A` staje się `D`. Po `Z` wracamy na początek. Wybierz przesunięcie, wpisz tekst i kliknij literę, żeby zobaczyć rachunek na kodach:
+
+<SzyfrCezara />
+
+<NaWykladzie slajd="W06, slajdy 2–8" pojecie="Typ znakowy char, kod ASCII, rzutowanie typu">
+Na wykładzie: typ `char` „reprezentuje pojedynczy znak”, a „jeśli chcemy używać słów czy zdań musimy użyć typu string”. „Znaki mogą być traktowane jak liczby całkowite. To znaczy, że możemy wykonywać działania na zmiennych typu znakowego.” „Znając kod ASCII możemy łatwiej przetwarzać znaki i napisy.” Znaki `' '`, `'\t'`, `'\f'`, `'\r'` i `'\n'` prowadząca nazywa „białymi znakami”. Rzutowanie między typem znakowym a całkowitym w C++ „jest łatwe”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-7/kod-runy"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "K\n", oczekiwane: ["Kod: 75", "Następna: L"], opis: "K" },
+    { wejscie: "a\n", oczekiwane: ["Kod: 97", "Następna: b"], opis: "a" },
+    { wejscie: "7\n", oczekiwane: ["Kod: 55", "Następna: 8"], opis: "cyfra 7" },
+  ]}
+>
+Program wczytuje jeden znak, czyli runę. Wypisz jej kod jako liczbę („Kod: …”) i znak o kodzie większym o 1 („Następna: …”).
+
+<Podpowiedz>
+`(int)runa` daje kod. `(char)(runa + 1)` daje następny znak. Bez `(char)` wypisze się liczba.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Jaki znak wypisze cout << (char)('a' + 1);?"
+    odpowiedzi={["a1", "b", "98"]}
+    poprawna={1}
+    wyjasnienie="'a' ma kod 97, po dodaniu 1 jest 98, a rzutowanie na char zamienia kod na znak b."
+  />
+  <Pytanie
+    pytanie={"Czym różni się 'A' od \"A\"?"}
+    odpowiedzi={["Niczym", "'A' to znak (char), \"A\" to napis", "'A' to napis, \"A\" to znak"]}
+    poprawna={1}
+    wyjasnienie="Pojedynczy cudzysłów oznacza jeden znak, a podwójny napis."
+  />
+</Quiz>

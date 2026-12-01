@@ -1,0 +1,32 @@
+---
+title: Scenariusz zajęć
+nav: Scenariusz zajęć
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu.
+czas: 3
+dlaProwadzacego: true
+---
+
+<Ramka tytul="Dla prowadzącego">
+Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
+</Ramka>
+
+## Na sali
+
+| część | co robimy |
+|---|---|
+| Pierwsza funkcja | menu gry jako funkcja: „gdzie program skacze przy wywołaniu?” |
+| return, void i exit | zignorowany wynik `ulecz(zycie)` na żywo, potem `return;` i `exit` |
+| Parametry | stos wywołań krok po kroku: kopia argumentu |
+| Tablice w funkcjach | dlaczego funkcja zmienia tablicę, choć nie zmienia `int` |
+| Zasięg i static | zasięg na komponencie, licznik combo |
+| Ćwiczenia | 1–5 z zestawu końcowego |
+
+## Do domu
+
+Ćwiczenia 6–8, boss „Arena 2.0” i dwa zadania domowe.
+
+## Na co uważać
+
+- **Zignorowany wynik** to najczęstszy błąd: `ulecz(zycie);` zamiast `zycie = ulecz(zycie);`.
+- **Kolejność definicji:** funkcja nad `main`. Prototypy (deklaracje przed `main`) pojawiają się dopiero na kolejnym wykładzie.
+- **Referencje** (`int&`) nie są częścią tej lekcji. Zmianę wartości w `main` robimy przez `return`.

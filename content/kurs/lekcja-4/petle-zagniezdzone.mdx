@@ -1,0 +1,85 @@
+---
+title: Pętle zagnieżdżone
+nav: Pętle zagnieżdżone
+description: Komnaty, schody i choinki z liter i znaków. Pętla w pętli rysuje wiersze i kolumny jak piksele na obrazku.
+czas: 12
+---
+
+<Cel>Rysować wzory z liter i znaków dwiema pętlami: zewnętrzną dla wierszy i wewnętrzną dla kolumn.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| pętla zewnętrzna `i` | wiersze |
+| pętla wewnętrzna `j` | znaki w jednym wierszu (kolumny) |
+| `cout << endl;` po pętli wewnętrznej | koniec wiersza |
+| `j < szerokosc` | prostokąt |
+| `j <= i` | schodki (trójkąt) |
+| `i == j` | przekątna |
+
+</Sciaga>
+
+## Pętla w pętli
+
+W ciele pętli może stać kolejna pętla. Wtedy **na każdy obrót pętli zewnętrznej wewnętrzna wykonuje się od początku do końca**. Przy wzorach z liter i znaków to bardzo naturalne: pętla zewnętrzna przechodzi przez **wiersze**, a wewnętrzna rysuje **znaki w wierszu**. To jak piksele na obrazku: wiersz `i`, kolumna `j`.
+
+<Program plik="lekcja-4/mapa" />
+
+Wybierz kształt, zmień wymiary i zobacz, jak zmienia się kod. „Rysuj krok po kroku” pokazuje kolejność, w jakiej pojawiają się znaki:
+
+<GeneratorWzorow />
+
+Prostokąt i schodki różnią się tylko warunkiem pętli wewnętrznej. W prostokącie każdy wiersz ma tyle samo znaków (`j < szerokosc`), a w schodkach wiersz `i` (licząc od 0) ma `i + 1` znaków (`j <= i`).
+
+<Przewidz
+  plik="lekcja-4/przewidz-zagniezdzone"
+  wynik={"1\n12\n123"}
+  poziom={2}
+>
+Pętla wewnętrzna wypisuje kolejne liczby `j`. Co pojawi się na ekranie?
+
+<Dlaczego>
+Dla `i = 1` pętla wewnętrzna wypisuje tylko 1. Dla `i = 2` wypisuje 1 i 2, a dla `i = 3` liczby 1, 2, 3. Po każdym wierszu `endl` przenosi kursor niżej.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W03, slajdy 29–30" pojecie="Pętle zagnieżdżone">
+Na wykładzie: „pętle zagnieżdżone oznaczają, że w jednej pętli umieszczamy drugą”. Zwykle używa się dwóch albo trzech, więcej psuje czytelność. Przykład (`identityMatrix.cpp`) rysuje **macierz jednostkową**: jedynki na przekątnej (`i == j`), zera poza nią. To ten sam wzór co „Przekątna” w generatorze.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-4/prostokat"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "4 2\n", oczekiwane: "####\n####", opis: "4 × 2" },
+    { wejscie: "1 3\n", oczekiwane: "#\n#\n#", opis: "1 × 3" },
+    { wejscie: "6 1\n", oczekiwane: "######", nieOczekiwane: ["#######"], opis: "6 × 1" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Narysuj plan komnaty: prostokąt ze znaków `#`. Program wczytuje szerokość i wysokość. Dla 4 i 2:
+
+```text
+####
+####
+```
+
+<Podpowiedz>
+Pętla zewnętrzna od 0 do `wysokosc`, wewnętrzna od 0 do `szerokosc`. Po pętli wewnętrznej `cout << endl;`.
+</Podpowiedz>
+
+<Dlaczego>
+Każdy obrót pętli zewnętrznej rysuje jeden wiersz, a pętla wewnętrzna wypisuje w nim `szerokosc` znaków. `endl` stoi poza pętlą wewnętrzną, ale w zewnętrznej, więc kończy każdy wiersz.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile znaków # wypisze pętla: zewnętrzna 3 obroty, wewnętrzna 4 obroty?"
+    odpowiedzi={["7", "12", "4"]}
+    poprawna={1}
+    wyjasnienie="Na każdy z 3 obrotów zewnętrznych przypadają 4 wewnętrzne: 3 · 4 = 12."
+  />
+</Quiz>

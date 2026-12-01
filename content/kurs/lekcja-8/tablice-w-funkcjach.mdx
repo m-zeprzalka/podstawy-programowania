@@ -1,0 +1,61 @@
+---
+title: Tablice w funkcjach
+nav: Tablice w funkcjach
+description: Funkcje suma, wypisz i maksimum dla tablicy. Tablicę przekazujemy razem z rozmiarem, a funkcja pracuje na oryginale, a nie na kopii.
+czas: 10
+---
+
+<Cel>Pisać funkcje, które przyjmują tablicę i jej rozmiar.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `int suma(int t[], int rozmiar)` | parametr tablicowy: pusty nawias kwadratowy |
+| `suma(ataki, ROZMIAR)` | wywołanie: sama nazwa tablicy i rozmiar |
+| `t[i] += 2;` w funkcji | **zmienia oryginalną tablicę** |
+
+</Sciaga>
+
+## Tablica i rozmiar
+
+Funkcja, która ma pracować na tablicy, dostaje ją jako parametr z pustymi nawiasami: `int t[]`. Funkcja **nie zna rozmiaru tablicy**, więc przekazujemy go osobnym parametrem. W wywołaniu podajemy samą nazwę tablicy, bez nawiasów kwadratowych: `suma(ataki, ROZMIAR)`.
+
+Tu jest ważny wyjątek od zasady z poprzedniego modułu: **tablica nie jest kopiowana**. Funkcja dostaje dostęp do oryginału, więc gdy zmieni element, zmiana zostanie też w `main`.
+
+<Program plik="lekcja-8/tablica-w-funkcji" />
+
+<NaWykladzie slajd="W07, slajd 18" pojecie="Przekazywanie tablic do funkcji">
+Na wykładzie przykład „Przekazywanie tablic do funkcji” ma dwie funkcje: jedna wypełnia tablicę liczbami losowymi, druga ją wypisuje (`printArray`). Obie dostają tablicę i jej rozmiar jako osobny parametr. Funkcja wypełniająca zmienia oryginalną tablicę z `main`, bo tablica nie jest kopiowana.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-8/najwiekszy-cios"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "4 19 7 19 2\n", oczekiwane: "Największy cios: 19", opis: "19 dwa razy" },
+    { wejscie: "30 1 2 3 4\n", oczekiwane: "Największy cios: 30", opis: "na początku" },
+    { wejscie: "-5 -2 -9 -1 -7\n", oczekiwane: "Największy cios: -1", opis: "same ujemne" },
+  ]}
+  wymagania={{ zawiera: ["int maksimum"] }}
+>
+Napisz funkcję `maksimum(t, rozmiar)`, która zwraca największy element tablicy. Funkcja `main` wczytuje 5 ciosów i wypisuje wynik.
+
+<Podpowiedz>
+Tak jak w lekcji 5: `int maks = t[0];`, pętla od 1, `if (t[i] > maks)`. Na końcu `return maks;`.
+</Podpowiedz>
+
+<Dlaczego>
+Test z samymi ujemnymi liczbami sprawdza, czy maksimum zaczyna od pierwszego elementu. Gdyby zaczynało od 0, wynik byłby błędny, bo żaden cios nie jest większy od 0.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Funkcja ustawia t[0] = 0; dla tablicy przekazanej z main. Co się stanie z tablicą w main?"
+    odpowiedzi={["Nic, funkcja ma kopię", "Jej pierwszy element też będzie 0", "Program się nie skompiluje"]}
+    poprawna={1}
+    wyjasnienie="Tablica nie jest kopiowana przy przekazaniu do funkcji. Funkcja zmienia oryginał."
+  />
+</Quiz>

@@ -218,8 +218,10 @@ for (const { rodzaj, props, gdzie } of wszystkie) {
     const linie = kod.replace(/\n$/, "").split("\n").length
     const zle = Array.isArray(props.zlaLinia) ? props.zlaLinia : [props.zlaLinia]
     if (zle.some((n) => n < 1 || n > linie)) blad(nazwa, `zlaLinia poza kodem (linii: ${linie})`)
+    const tekst = kod.split("\n")
+    const puste = zle.filter((n) => tekst[n - 1]?.trim() === "")
+    if (puste.length) blad(nazwa, `zlaLinia wskazuje pustą linię: ${puste.join(", ")}`)
     if (process.env.LINIE) {
-      const tekst = kod.split("\n")
       console.log(`  · ${props.plik}: ${zle.map((n) => `${n}: ${tekst[n - 1]?.trim()}`).join(" | ")}`)
     }
   }

@@ -1,0 +1,179 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Liczenie obrotów, odliczanie, wartownik, pętla warunkowa i choinka z gwiazdek.
+czas: 45
+---
+
+<Cel>Przećwiczyć pętle `while`, `do-while` i `for`, rodzaje pętli z wykładu i pętle zagnieżdżone.</Cel>
+
+Przy pętlach zawsze sprawdzaj **pierwszy i ostatni obrót**. Gdy program się zawiesi, edytor zatrzyma go po kilku sekundach: to znak, że pętla nigdy się nie kończy.
+
+## 1. Ile razy?
+
+<Przewidz
+  plik="lekcja-4/cw-przewidz-ile-razy"
+  wynik={"5 5 0"}
+  poziom={1}
+>
+Trzy pętle liczą swoje obroty w zmiennych `a`, `b` i `c`. Co wypisze program?
+
+<Dlaczego>
+Pierwsza pętla: `i` od 0 do 4, czyli 5 obrotów. Druga: od 1 do 5 (`<=`), też 5. Trzecia startuje od 5 z warunkiem `i < 5`, który jest fałszywy od razu: 0 obrotów.
+</Dlaczego>
+</Przewidz>
+
+## 2. Rosnący skarb
+
+<Przewidz
+  plik="lekcja-4/cw-przewidz-mnozenie"
+  wynik={"4 81"}
+  poziom={2}
+>
+Złoto potraja się co turę, dopóki jest go mniej niż 50. Co wypisze program?
+
+<Dlaczego>
+1 → 3 → 9 → 27 → 81. Po czwartej turze złota jest 81, a warunek `81 < 50` jest fałszywy. Pętla wykonała się 4 razy.
+</Dlaczego>
+</Przewidz>
+
+## 3. Odliczanie bez jedynki
+
+<ZnajdzBlad
+  plik="lekcja-4/cw-odliczanie"
+  zlaLinia={6}
+  wyjasnienie="Warunek i > 1 kończy pętlę, zanim wypisze się 1. Odliczanie do 1 włącznie wymaga i >= 1."
+  poziom={1}
+  testy={[{ oczekiwane: "10 9 8 7 6 5 4 3 2 1\nStart!", tryb: "dokladnie" }]}
+>
+Odliczanie przed startem wyścigu kończy się na 2 zamiast na 1.
+
+<Dlaczego>
+To klasyczna pomyłka o jeden. Ostatni obrót to ten, w którym `i` jest równe 1, więc warunek musi go dopuszczać: `i >= 1` (albo `i > 0`).
+</Dlaczego>
+</ZnajdzBlad>
+
+## 4. Tabela obrażeń
+
+<Cwiczenie
+  plik="lekcja-4/cw-tabela-obrazen"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[
+    { wejscie: "7\n", oczekiwane: ["x1: 7", "x2: 14", "x3: 21", "x4: 28", "x5: 35"], opis: "atak 7" },
+    { wejscie: "3\n", oczekiwane: ["x1: 3", "x5: 15"], nieOczekiwane: ["x6"], opis: "atak 3" },
+  ]}
+>
+Program wypisuje obrażenia dla mnożników od 1 do 5, ale nagłówek pętli jest zepsuty i pętla nie wykonuje się ani razu. Popraw go.
+
+<Dlaczego>
+Pętla „od 1 do 5” to start `mnoznik = 1`, warunek `mnoznik <= 5` i krok `mnoznik++`.
+</Dlaczego>
+</Cwiczenie>
+
+## 5. Suma łupu
+
+<Cwiczenie
+  plik="lekcja-4/cw-suma-lupu"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "12\n30\n8\n0\n", oczekiwane: ["Przedmiotów: 3", "Suma: 50"], opis: "12, 30, 8, potem 0" },
+    { wejscie: "0\n", oczekiwane: ["Przedmiotów: 0", "Suma: 0"], opis: "od razu 0" },
+    { wejscie: "100\n0\n", oczekiwane: ["Przedmiotów: 1", "Suma: 100"], opis: "jeden przedmiot" },
+  ]}
+  wymagania={{ zawiera: ["while"] }}
+>
+Pętla z wartownikiem. Program wczytuje wartości przedmiotów, aż gracz wpisze 0, a potem wypisuje liczbę przedmiotów i ich sumę. Dla 12, 30, 8 i 0:
+
+```text
+Przedmiotów: 3
+Suma: 50
+```
+
+<Podpowiedz>
+Wczytaj pierwszą wartość przed pętlą. Warunek: `wartosc != 0`. W ciele dodaj wartość do sumy, zwiększ licznik i wczytaj następną.
+</Podpowiedz>
+
+<Dlaczego>
+0 to wartownik: oznacza koniec danych i nie liczy się do sumy. Gdy gracz od razu wpisze 0, pętla nie wykona się ani razu, a wyniki zostaną zerami.
+</Dlaczego>
+</Cwiczenie>
+
+## 6. Fale bossa
+
+<Cwiczenie
+  plik="lekcja-4/cw-fale"
+  typ="przerob"
+  poziom={2}
+  testy={[
+    { oczekiwane: ["21 42 63 84", "Fale bossa: 4"], nieOczekiwane: ["Fale bossa: 5"], opis: "tury 1–100" },
+  ]}
+  wymagania={{ zawiera: ["for", "%"] }}
+>
+Na wykładzie jest zadanie: policz liczby podzielne przez 3 i przez 7 w przedziale **od 1 do 100**. W grze boss pojawia się w turach podzielnych jednocześnie przez 3 i przez 7. Wypisz te tury w jednej linii, oddzielone spacjami, a pod spodem: „Fale bossa: N”.
+
+<Podpowiedz>
+Pętla `for` od 1 do 100 włącznie, a w niej `if` z warunkiem `tura % 3 == 0 && tura % 7 == 0`.
+</Podpowiedz>
+
+<Dlaczego>
+Takie tury to 21, 42, 63 i 84. Pętla musi zaczynać od 1: zero też dzieli się przez 3 i 7, więc pętla od 0 policzyłaby o jedną falę za dużo.
+</Dlaczego>
+</Cwiczenie>
+
+## 7. Choinka
+
+<Cwiczenie
+  plik="lekcja-4/cw-choinka"
+  typ="przerob"
+  poziom={3}
+  testy={[
+    { wejscie: "3\n", oczekiwane: "  *\n ***\n*****", opis: "wysokość 3" },
+    { wejscie: "4\n", oczekiwane: "   *\n  ***\n *****\n*******", opis: "wysokość 4" },
+    { wejscie: "1\n", oczekiwane: "*", nieOczekiwane: ["***"], opis: "wysokość 1" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Zadanie z przykładów do wykładu: choinka o wysokości podanej przez użytkownika. Dla wysokości 3:
+
+```text
+  *
+ ***
+*****
+```
+
+<Podpowiedz>
+W wierszu `i` (licząc od 0) najpierw wypisz `wysokosc - i - 1` spacji, potem `2 * i + 1` gwiazdek, a na koniec `endl`. To dwie pętle wewnętrzne, jedna po drugiej.
+</Podpowiedz>
+
+<Dlaczego>
+Każdy wiersz ma o 2 gwiazdki więcej i o 1 spację mniej niż poprzedni, dlatego choinka rośnie symetrycznie. Wzór na liczbę znaków najłatwiej znaleźć, rozpisując pierwsze wiersze w tabelce: wiersz, spacje, gwiazdki.
+</Dlaczego>
+</Cwiczenie>
+
+## 8. Rosnący smok
+
+<Cwiczenie
+  plik="lekcja-4/cw-smok"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "10\n", oczekiwane: "Lat: 4", opis: "10 metrów" },
+    { wejscie: "100\n", oczekiwane: "Lat: 7", opis: "100 metrów" },
+    { wejscie: "1\n", oczekiwane: "Lat: 0", opis: "1 metr" },
+  ]}
+  wymagania={{ zawiera: ["while"] }}
+>
+Pętla warunkowa. Młody smok ma 1 metr i co rok podwaja długość. Program pyta, ile metrów ma mieć smok, i wypisuje, po ilu latach będzie miał **co najmniej** tyle: „Lat: N”.
+
+<Podpowiedz>
+Dwie zmienne: `dlugosc = 1` i `lata = 0`. Dopóki `dlugosc < cel`, podwajaj długość i zwiększaj licznik lat.
+</Podpowiedz>
+
+<Dlaczego>
+Liczba obrotów wynika z obliczeń: 1, 2, 4, 8, 16. Przy celu 10 pętla kończy się po 4 latach. Gdy cel to 1 metr, warunek jest fałszywy od razu i wynik to 0 lat.
+</Dlaczego>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: arenę.

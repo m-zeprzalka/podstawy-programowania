@@ -1,0 +1,137 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Konstruktory, setter, kopia obiektu, średnik po klasie, pędzel z rysunku klasy, drużyna, potwór i sakiewka.
+czas: 45
+---
+
+<Cel>Przećwiczyć klasy, obiekty, konstruktory, enkapsulację i tablice obiektów.</Cel>
+
+Przy klasach pamiętaj o trzech rzeczach: **średnik** po klamrze klasy, **kropka** przy obiekcie i **`public:`** przed tym, czego używa `main`.
+
+## 1. Dwa liczniki
+
+<Przewidz
+  plik="lekcja-9/cw-przewidz-konstruktor"
+  wynik={"2 9"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`a` powstaje z konstruktora domyślnego, więc zaczyna od 0, a po jednym `dalej()` ma 2. `b` zaczyna od 5, a po dwóch `dalej()` ma 9.
+</Dlaczego>
+</Przewidz>
+
+## 2. Tarcza z setterem
+
+<Przewidz
+  plik="lekcja-9/cw-przewidz-setter"
+  wynik={"20 60"}
+  poziom={2}
+>
+Setter przyjmuje tylko wartości od 0 do 100. Co wypisze program?
+
+<Dlaczego>
+150 jest poza zakresem, więc setter niczego nie zmienia i zostaje 20. Potem 60 przechodzi, a −10 jest odrzucone, więc zostaje 60.
+</Dlaczego>
+</Przewidz>
+
+## 3. Kopia obiektu
+
+<Przewidz
+  plik="lekcja-9/cw-przewidz-kopia-obiektu"
+  wynik={"10 3 Aria"}
+  poziom={2}
+>
+`b` powstaje jako kopia `a`: `Bohater b = a;`. Co wypisze program?
+
+<Dlaczego>
+Taki zapis kopiuje wszystkie pola: `b` dostaje imię „Aria” i życie 10. Potem to osobny obiekt, więc zmiana `b.zycie` nie dotyka `a`. Obiekty kopiują się jak zwykłe zmienne typu `int`.
+</Dlaczego>
+</Przewidz>
+
+## 4. Brakujący znak
+
+<ZnajdzBlad
+  plik="lekcja-9/cw-srednik-klasy"
+  zlaLinia={10}
+  wyjasnienie="Po klamrze zamykającej klasę musi stać średnik: };."
+  poziom={1}
+  testy={[{ oczekiwane: "Wawel ma 3 głowy.", tryb: "dokladnie" }]}
+>
+Program się nie kompiluje: „expected ';' after class definition”. Znajdź linię z błędem.
+
+<Dlaczego>
+Definicja klasy to jedna długa instrukcja, a każda instrukcja kończy się średnikiem. Po klamrach funkcji, `if` i pętli średnika nie ma, ale po klamrze klasy jest obowiązkowy.
+</Dlaczego>
+</ZnajdzBlad>
+
+## 5. Pędzel z rysunku klasy
+
+<Cwiczenie
+  plik="lekcja-9/cw-pedzel"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Maluję kolorem czerwonym, grubość 5\nMaluję kolorem czerwonym, grubość 5\nMaluję kolorem czerwonym, grubość 12", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["class Pedzel", "private:", "setGrubosc"] }}
+>
+Rysunek klasy jest w komentarzu nad `main`. Napisz według niego klasę `Pedzel`: pola prywatne (`-`), konstruktor i metody publiczne (`+`). Setter przyjmuje grubość tylko od 1 do 50, a inne wartości ignoruje.
+
+<Podpowiedz>
+`+` to sekcja `public:`, a `-` to `private:`. Zapis `maluj(): void` oznacza metodę `void maluj()`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 6. Drużyna
+
+<Cwiczenie
+  plik="lekcja-9/cw-druzyna"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Aria: 30 HP\nBorin: 45 HP\nCeleste: 25 HP\nŁączne życie drużyny: 100", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for", "druzyna["] }}
+>
+Drużyna to tablica trzech obiektów `Bohater`. Wypisz każdego bohatera w osobnej linii („Aria: 30 HP”), a na końcu „Łączne życie drużyny: …”.
+
+<Podpowiedz>
+`druzyna[i]` to obiekt, więc jego pole to `druzyna[i].imie`. Najpierw indeks, potem kropka.
+</Podpowiedz>
+</Cwiczenie>
+
+## 7. Potwór do pokonania
+
+<Cwiczenie
+  plik="lekcja-9/cw-potwor"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "25 8\n", oczekiwane: "Potwór pokonany. Liczba ciosów: 4", opis: "25 HP, ciosy po 8" },
+    { wejscie: "8 8\n", oczekiwane: "Potwór pokonany. Liczba ciosów: 1", opis: "jeden cios" },
+    { wejscie: "100 30\n", oczekiwane: "Potwór pokonany. Liczba ciosów: 4", opis: "100 HP, ciosy po 30" },
+  ]}
+  wymagania={{ zawiera: ["class Potwor", "private:", "bool czyZyje"] }}
+>
+Napisz klasę `Potwor` z prywatnym polem `zycie`, konstruktorem `Potwor(int startoweZycie)` oraz metodami `otrzymajObrazenia(int ile)` (życie nie spada poniżej 0) i `bool czyZyje()` (prawda, gdy życie jest większe od 0). Funkcja `main` jest gotowa.
+</Cwiczenie>
+
+## 8. Sakiewka
+
+<Cwiczenie
+  plik="lekcja-9/cw-sakiewka"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[
+    { wejscie: "50\n80\n70\n0\n", oczekiwane: ["Kupione. Zostaje: 70", "Nie stać cię.", "Kupione. Zostaje: 0"], opis: "trzy zakupy" },
+    { wejscie: "121\n0\n", oczekiwane: "Nie stać cię.", nieOczekiwane: ["Kupione"], opis: "o 1 za drogo" },
+  ]}
+  wymagania={{ zawiera: ["bool stac"] }}
+>
+Dopisz do klasy `Sakiewka` metodę `bool stac(int cena)`, która zwraca `true`, gdy w sakiewce jest co najmniej tyle złota, ile wynosi cena.
+
+<Podpowiedz>
+Metoda może zwrócić od razu wynik porównania: `return zloto >= cena;`.
+</Podpowiedz>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: bohatera kontra potwora.

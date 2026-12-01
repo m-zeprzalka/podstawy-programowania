@@ -1,0 +1,39 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Licznik znaków w wiadomości i cennik kowala sformatowany jak tabela.
+czas: 30
+---
+
+<Cel>Samodzielnie przetworzyć napis znak po znaku i sformatować tabelę w konsoli.</Cel>
+
+## 1. Licznik znaków
+
+<Cwiczenie
+  plik="lekcja-7/dom-licznik-znakow"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "Smok ma 3 GLOWY\n", oczekiwane: ["Wielkie: 6", "Małe: 5", "Cyfry: 1", "Spacje: 3"], opis: "Smok ma 3 GLOWY" },
+    { wejscie: "abc DEF 123\n", oczekiwane: ["Wielkie: 3", "Małe: 3", "Cyfry: 3", "Spacje: 2"], opis: "po trzy" },
+  ]}
+  wymagania={{ zawiera: ["getline", "isupper", "isdigit"] }}
+>
+Program wczytuje całą linię wiadomości i liczy w niej wielkie litery, małe litery, cyfry i spacje. Wypisuje cztery linie: „Wielkie: …”, „Małe: …”, „Cyfry: …”, „Spacje: …”.
+</Cwiczenie>
+
+## 2. Cennik kowala
+
+<Cwiczenie
+  plik="lekcja-7/dom-cennik"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Miecz        120.00\nTarcza        85.50\nKolczuga      42.25\nSztylet       99.90\nRazem        347.65", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["setw", "fixed", "for"] }}
+>
+Kowal ma towary w dwóch tablicach: `nazwy` i `ceny`. Wypisz cennik: nazwa do lewej w polu na 10 znaków, cena do prawej w polu na 9 znaków z dwiema cyframi po przecinku. Na końcu linia „Razem” z sumą cen w tym samym formacie.
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

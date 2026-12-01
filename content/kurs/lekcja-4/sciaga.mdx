@@ -1,0 +1,58 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Wszystkie pętle na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o pętlach.</Cel>
+
+<Sciaga tytul="Pętle">
+
+| zapis | co znaczy |
+|---|---|
+| `while (w) { … }` | powtarzaj, dopóki warunek jest prawdziwy (może nie wykonać się ani razu) |
+| `do { … } while (w);` | wykonaj co najmniej raz, potem sprawdzaj (średnik!) |
+| `for (int i = 0; i < n; i++)` | n obrotów: `i` = 0 … n−1 |
+| `for (int i = 1; i <= n; i++)` | n obrotów: `i` = 1 … n |
+| `i += 2`, `i--` | krok co 2, odliczanie w dół |
+| `break;` | przerwij najbliższą pętlę (albo `switch`) |
+| `continue;` | przejdź do następnego obrotu |
+| `while (true) { … break; }` | pętla nieskończona przerwana przez `break` |
+| pętla w pętli | zewnętrzna: wiersze, wewnętrzna: znaki w wierszu |
+
+</Sciaga>
+
+<Sciaga tytul="Rodzaje pętli i błędy">
+
+| zapis | co znaczy |
+|---|---|
+| licznikowa | znamy liczbę powtórzeń |
+| z wartownikiem | do napotkania wartości, np. 0 kończy |
+| warunkowa | liczba powtórzeń wynika z obliczeń |
+| brak `i++` | pętla nieskończona |
+| `for (…);` | średnik po nawiasie: pusta pętla |
+| `<` czy `<=`? | sprawdź pierwszy i ostatni obrót |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["ciało pętli", "loop body"],
+    ["obrót pętli (iteracja)", "iteration"],
+    ["pętla", "loop"],
+    ["pętla licznikowa", "counting loop"],
+    ["pętla nieskończona", "infinite loop"],
+    ["pętla warunkowa", "conditional loop"],
+    ["pętla z wartownikiem", "sentinel loop"],
+    ["pętle zagnieżdżone", "nested loops"],
+    ["pomyłka o jeden", "off-by-one error"],
+    ["przerwanie pętli", "break"],
+    ["wartownik", "sentinel"],
+    ["zmienna sterująca", "loop variable"],
+  ]}
+/>

@@ -1,0 +1,56 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Liczby losowe i tablice na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o tablicach i liczbach losowych.</Cel>
+
+<Sciaga tytul="Liczby losowe i tablice">
+
+| zapis | co znaczy |
+|---|---|
+| `srand(time(NULL));` | ziarno, raz na początku (`<cstdlib>`, `<ctime>`) |
+| `a + rand() % (b - a + 1)` | liczba od `a` do `b` |
+| `const int ROZMIAR = 5;` | rozmiar tablicy jako stała |
+| `int t[ROZMIAR] = {1, 2};` | tablica, reszta to zera |
+| `t[0]`, `t[ROZMIAR - 1]` | pierwszy i ostatni element |
+| `for (int i = 0; i < ROZMIAR; i++)` | pętla po całej tablicy |
+| `t[ROZMIAR]` | **poza tablicą** |
+| `b = a;` dla tablic | **błąd**: kopiuj w pętli `b[i] = a[i];` |
+
+</Sciaga>
+
+<Sciaga tytul="Operacje na tablicy">
+
+| operacja | schemat |
+|---|---|
+| suma | `suma = 0;` w pętli `suma += t[i];` |
+| średnia | `static_cast<double>(suma) / ROZMIAR` |
+| maksimum | `maks = t[0];` pętla od 1, `if (t[i] > maks)` |
+| zamiana | `tmp = t[a]; t[a] = t[b]; t[b] = tmp;` |
+| odwracanie | zamiana `t[i]` z `t[ROZMIAR - 1 - i]` do połowy |
+| przesunięcie w lewo | `pierwszy = t[0];` przesuń resztę, `t[ROZMIAR - 1] = pierwszy;` |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["element tablicy", "array element"],
+    ["generator liczb losowych", "random number generator"],
+    ["indeks", "index"],
+    ["inicjalizacja tablicy", "array initialization"],
+    ["maksimum", "maximum"],
+    ["przesunięcie cykliczne", "rotation"],
+    ["rozmiar tablicy", "array size"],
+    ["tablica", "array"],
+    ["tasowanie", "shuffle"],
+    ["zamiana", "swap"],
+    ["ziarno generatora", "seed"],
+  ]}
+/>

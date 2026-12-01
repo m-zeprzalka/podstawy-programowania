@@ -1,0 +1,51 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Tabliczka mnożenia w tablicy 2D i pole zaklęcia obszarowego z cmath.
+czas: 30
+---
+
+<Cel>Samodzielnie wypełnić i wypisać tablicę 2D oraz policzyć coś z `<cmath>`.</Cel>
+
+## 1. Tabliczka mnożenia
+
+<Cwiczenie
+  plik="lekcja-6/dom-tabliczka"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "3\n", oczekiwane: "1 2 3\n2 4 6\n3 6 9", opis: "rozmiar 3" },
+    { wejscie: "5\n", oczekiwane: ["1 2 3 4 5", "5 10 15 20 25"], opis: "rozmiar 5" },
+    { wejscie: "1\n", oczekiwane: "1", nieOczekiwane: ["2"], opis: "rozmiar 1" },
+  ]}
+  wymagania={{ zawiera: ["tabliczka[", "for"] }}
+>
+Program pyta o rozmiar `n` (od 1 do 9), wypełnia tablicę tabliczką mnożenia `n × n` i wypisuje ją, liczby w wierszu oddzielone spacjami. Tablica ma stały rozmiar 9 × 9, a program używa tylko `n` wierszy i kolumn.
+
+<Podpowiedz>
+`tabliczka[w][k] = (w + 1) * (k + 1);`, bo indeksy liczymy od 0, a tabliczka zaczyna od 1.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Zaklęcie obszarowe
+
+<Cwiczenie
+  plik="lekcja-6/dom-zaklecie"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "3\n", oczekiwane: ["Pole: 28.27", "Obwód: 18.85"], opis: "promień 3" },
+    { wejscie: "1\n", oczekiwane: ["Pole: 3.14", "Obwód: 6.28"], opis: "promień 1" },
+  ]}
+  wymagania={{ zawiera: ["round", "PI"] }}
+>
+Zaklęcie razi wszystko w kole o podanym promieniu. Wypisz pole koła (π · r²) i obwód (2 · π · r), zaokrąglone do 2 miejsc po przecinku.
+
+<Podpowiedz>
+`round` zaokrągla do liczby całkowitej. Żeby zostawić dwa miejsca po przecinku, pomnóż przez 100, zaokrąglij i podziel przez 100: `round(pole * 100) / 100`.
+</Podpowiedz>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

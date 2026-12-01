@@ -1,0 +1,56 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Statystyki strzał w tarczę i 6000 rzutów kością policzonych w tablicy.
+czas: 30
+---
+
+<Cel>Samodzielnie napisać program liczący statystyki tablicy i program, który używa wyniku losowania jako indeksu.</Cel>
+
+## 1. Statystyki strzał
+
+<Cwiczenie
+  plik="lekcja-5/dom-statystyki"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: ["Najsłabsza: 2", "Najlepsza: 10", "Średnia: 6.875"], opis: "osiem strzał z tablicy" }]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Tablica zawiera punkty za 8 strzał w tarczę. Wypisz najsłabszą i najlepszą strzałę oraz średnią z ułamkiem:
+
+```text
+Najsłabsza: 2
+Najlepsza: 10
+Średnia: 6.875
+```
+
+<Podpowiedz>
+Minimum szukasz tak samo jak maksimum, tylko z `<`. Wszystkie trzy wartości można policzyć w jednej pętli.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Uczciwa kość
+
+<Cwiczenie
+  plik="lekcja-5/dom-kosci"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      oczekiwane: ["^1: \\d+$", "^2: \\d+$", "^3: \\d+$", "^4: \\d+$", "^5: \\d+$", "^6: \\d+$", "^Razem: 6000$"],
+      tryb: "regex",
+      opis: "sześć liczników i suma 6000",
+    },
+  ]}
+  wymagania={{ zawiera: ["rand", "for", "licznik["] }}
+>
+Rzuć kością 6000 razy i policz w tablicy `licznik`, ile razy wypadło każde oczko. Wypisz `1: …` do `6: …`, a na końcu `Razem: …`, czyli sumę liczników. Uczciwa kość da każde oczko mniej więcej 1000 razy.
+
+<Podpowiedz>
+Wynik rzutu od 1 do 6 to od razu numer szuflady: `licznik[rzut]++;`. Dlatego tablica ma 7 szuflad, a szuflada 0 zostaje nieużywana.
+</Podpowiedz>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

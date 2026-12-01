@@ -1,0 +1,166 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Indeksy, zera w tablicy, kopiowanie, liczenie, odwracanie, rotacja kolejki tur i szukanie.
+czas: 45
+---
+
+<Cel>Przećwiczyć tablice: indeksy, pętle po tablicy, liczenie, odwracanie, przesuwanie i szukanie.</Cel>
+
+Przy tablicach zawsze sprawdzaj **pierwszy i ostatni indeks**: 0 i `ROZMIAR - 1`.
+
+## 1. Indeksy
+
+<Przewidz
+  plik="lekcja-5/cw-przewidz-tablica"
+  wynik={"4 23 23"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`t[0]` to pierwszy element: 4. `t[4]` to piąty, czyli ostatni: 23. `t[1] + t[2]` to 8 + 15 = 23.
+</Dlaczego>
+</Przewidz>
+
+## 2. Zera w tablicy
+
+<Przewidz
+  plik="lekcja-5/cw-przewidz-zera"
+  wynik={"7 3 0 0 0"}
+  poziom={1}
+>
+Tablica ma 5 szuflad, ale tylko dwie wartości. Co wypisze program?
+
+<Dlaczego>
+Przy inicjalizacji klamrami brakujące elementy są zerami.
+</Dlaczego>
+</Przewidz>
+
+## 3. Klon bohatera
+
+<ZnajdzBlad
+  plik="lekcja-5/cw-kopiowanie"
+  zlaLinia={10}
+  wyjasnienie="Tablic nie da się przypisać znakiem =. Trzeba skopiować je element po elemencie w pętli."
+  poziom={1}
+  testy={[{ oczekiwane: "10 8 6 3", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Klon ma mieć te same statystyki co bohater, ale program się nie kompiluje.
+
+<Dlaczego>
+`klon = bohater;` to błąd kompilacji: C++ nie kopiuje całych tablic przypisaniem. Pętla `klon[i] = bohater[i];` przepisuje każdą szufladę osobno.
+</Dlaczego>
+</ZnajdzBlad>
+
+## 4. Wartość plecaka
+
+<Cwiczenie
+  plik="lekcja-5/cw-wartosc-plecaka"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[{ oczekiwane: "Wartość plecaka: 86", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for", "+="] }}
+>
+Dopisz pętlę, która doda wszystkie elementy tablicy do sumy.
+
+<Dlaczego>
+12 + 5 + 30 + 8 + 30 + 1 = 86. Suma zaczyna od 0, a pętla dodaje każdy element, od indeksu 0 do 5.
+</Dlaczego>
+</Cwiczenie>
+
+## 5. Ciosy krytyczne
+
+<Cwiczenie
+  plik="lekcja-5/cw-krytyki"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Ciosy krytyczne: 5", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for", "if"] }}
+>
+Tablica zawiera obrażenia 10 ciosów. Policz ciosy krytyczne, czyli **większe od 15**, i wypisz „Ciosy krytyczne: N”.
+
+<Podpowiedz>
+Licznik zaczyna od 0. W pętli: `if (ciosy[i] > 15) { krytyczne++; }`.
+</Podpowiedz>
+
+<Dlaczego>
+Większe od 15 są: 18, 22, 16, 30 i 16, czyli 5 ciosów. 15 nie jest większe od 15, więc się nie liczy.
+</Dlaczego>
+</Cwiczenie>
+
+## 6. Kolejka od końca
+
+<Cwiczenie
+  plik="lekcja-5/cw-odwrotnie"
+  typ="przerob"
+  poziom={2}
+  testy={[
+    { wejscie: "1 2 3 4 5\n", oczekiwane: "5 4 3 2 1", opis: "1 2 3 4 5" },
+    { wejscie: "10 20 30 40 50\n", oczekiwane: "50 40 30 20 10", opis: "10 … 50" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+W przykładach do wykładu jest zadanie „odwróć tablicę”. Program wczytuje numery 5 graczy w kolejce do karczmy i wypisuje je od końca w jednej linii, oddzielone spacjami, np. `5 4 3 2 1`.
+
+<Podpowiedz>
+Pętla od ostatniego indeksu w dół: `for (int i = ROZMIAR - 1; i >= 0; i--)`.
+</Podpowiedz>
+
+<Dlaczego>
+Ostatni indeks to `ROZMIAR - 1`, a pierwszy to 0, więc warunek `i >= 0` obejmuje także pierwszy element.
+</Dlaczego>
+</Cwiczenie>
+
+## 7. Rotacja kolejki tur
+
+<Cwiczenie
+  plik="lekcja-5/cw-rotacja"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    { wejscie: "1\n", oczekiwane: "2 3 4 5 1", opis: "1 przesunięcie" },
+    { wejscie: "2\n", oczekiwane: "3 4 5 1 2", opis: "2 przesunięcia" },
+    { wejscie: "5\n", oczekiwane: "1 2 3 4 5", opis: "5 przesunięć: pełne koło" },
+    { wejscie: "0\n", oczekiwane: "1 2 3 4 5", opis: "bez przesunięcia" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+W kolejce tur stoi 5 postaci: `1 2 3 4 5`. Po każdej turze pierwsza postać idzie na koniec. Program pyta, ile tur minęło, przesuwa kolejkę tyle razy i wypisuje ją w jednej linii, numery oddzielone spacjami.
+
+<Podpowiedz>
+Jedno przesunięcie to: zapamiętaj `tury[0]`, przesuń resztę w lewo pętlą do `ROZMIAR - 1`, wstaw zapamiętaną wartość na koniec. Całość weź w drugą pętlę, która powtórzy to `ile` razy.
+</Podpowiedz>
+
+<Dlaczego>
+Pętla zewnętrzna liczy przesunięcia, a wewnętrzna przesuwa elementy. Po 5 przesunięciach kolejka wraca do początku, bo każda postać raz obeszła koło.
+</Dlaczego>
+</Cwiczenie>
+
+## 8. Szukanie w plecaku
+
+<Cwiczenie
+  plik="lekcja-5/cw-szukaj"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "8\n", oczekiwane: "Znaleziono w szufladzie 3", opis: "szukane 8" },
+    { wejscie: "30\n", oczekiwane: "Znaleziono w szufladzie 2", nieOczekiwane: ["szufladzie 4"], opis: "30 występuje dwa razy" },
+    { wejscie: "12\n", oczekiwane: "Znaleziono w szufladzie 0", opis: "pierwsza szuflada" },
+    { wejscie: "7\n", oczekiwane: "Nie ma takiego przedmiotu.", nieOczekiwane: ["Znaleziono"], opis: "brak w plecaku" },
+  ]}
+  wymagania={{ zawiera: ["for", "if"] }}
+>
+Gracz podaje wartość przedmiotu, a program sprawdza, czy taki jest w plecaku. Jeśli jest, wypisuje „Znaleziono w szufladzie I” (pierwsze wystąpienie). Jeśli nie, wypisuje „Nie ma takiego przedmiotu.”.
+
+<Podpowiedz>
+Zmienna `znaleziony` zaczyna od `-1`, czyli „nie znaleziono”, bo żadna szuflada nie ma takiego numeru. W pętli: gdy `plecak[i] == szukana`, zapamiętaj `i` i przerwij pętlę przez `break`. Po pętli sprawdź, czy `znaleziony` nadal jest równe `-1`.
+</Podpowiedz>
+
+<Dlaczego>
+Komunikat „Nie ma” można wypisać dopiero **po** pętli, gdy sprawdzone są wszystkie szuflady. Wypisany w `else` wewnątrz pętli pojawiłby się przy każdej niepasującej szufladzie. `break` zatrzymuje szukanie na pierwszym trafieniu, dlatego dla 30 wynik to szuflada 2, a nie 4.
+</Dlaczego>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: skrzynię łupów.

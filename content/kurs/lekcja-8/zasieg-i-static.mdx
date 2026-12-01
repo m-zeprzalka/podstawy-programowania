@@ -1,0 +1,86 @@
+---
+title: Zasięg zmiennych i static
+nav: Zasięg i static
+description: Które zmienne widać w danym miejscu kodu? Zmienne lokalne, globalne i stałe globalne oraz licznik combo ze zmienną static.
+czas: 12
+---
+
+<Cel>Wiedzieć, gdzie zmienna jest widoczna, i używać `static` do zapamiętania wartości między wywołaniami.</Cel>
+
+<Pojecia
+  lista={[
+    ["zasięg", "scope"],
+    ["zmienna lokalna", "local variable"],
+    ["zmienna globalna", "global variable"],
+    ["statyczna zmienna lokalna", "static local variable"],
+  ]}
+/>
+
+<Sciaga>
+
+| rodzaj | gdzie widać | jak długo żyje |
+|---|---|---|
+| lokalna (w funkcji) | tylko w tej funkcji | do końca wywołania |
+| w bloku `{ }`, np. `i` w `for` | tylko w tym bloku | do końca bloku |
+| globalna (poza funkcjami) | wszędzie | cały program, lepiej unikać |
+| stała globalna `const` | wszędzie | cały program, w porządku |
+| `static` w funkcji | tylko w tej funkcji | cały program: pamięta wartość |
+
+</Sciaga>
+
+## Gdzie widać zmienną
+
+**Zasięg** zmiennej to miejsca w kodzie, w których można jej używać. Zmienna jest widoczna od miejsca deklaracji do końca bloku `{ }`, w którym ją zadeklarowano.
+
+- **Zmienna lokalna** jest zadeklarowana w funkcji. Inne funkcje jej nie widzą, a po zakończeniu funkcji znika.
+- **Zmienna globalna** jest zadeklarowana poza funkcjami i widać ją wszędzie. Każda funkcja może ją zmienić, więc trudno potem znaleźć, kto zepsuł wartość. Lepiej ich unikać.
+- **Stała globalna**, np. `const int MAKS_ZYCIE = 100;`, jest w porządku, bo nikt jej nie zmieni.
+
+Kliknij linię kodu i sprawdź, które zmienne są tam widoczne:
+
+<Zasieg czesc="zasieg" />
+
+<Program plik="lekcja-8/zasieg" />
+
+## static: pamięć funkcji
+
+Zwykła zmienna lokalna rodzi się przy każdym wywołaniu od nowa. Zmienna z **`static`** jest tworzona raz i **pamięta wartość** między wywołaniami. Idealna do licznika combo albo liczby rzuconych zaklęć.
+
+Wywołaj obie wersje funkcji kilka razy i porównaj wyniki:
+
+<Zasieg czesc="static" />
+
+<Przewidz
+  plik="lekcja-8/przewidz-static"
+  wynik={"11 21 31"}
+  poziom={2}
+>
+Funkcja ma zmienną `static` i zwykłą. Co wypisze program?
+
+<Dlaczego>
+`ile` jest `static`: linia `static int ile = 0;` działa tylko przy pierwszym wywołaniu, a potem wartość rośnie: 1, 2, 3. `raz` przy każdym wywołaniu zaczyna od 0 i po `raz++` ma zawsze 1. Program wypisuje je obok siebie: 11, 21, 31.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W07, slajdy 21–24" pojecie="Zasięg zmiennych, statyczne zmienne lokalne">
+Na wykładzie zasięg, „inaczej zwany widoczność zmiennych”, mówi, gdzie mamy dostęp do zmiennej. Zmienne dzielą się na „lokalne”, „globalne” i „statyczne lokalne”. „Lepiej unikać zmiennych globalnych a jeśli już potrzebujemy to możemy użyć stałych globalnych”, bo „zmienne globalne mogą być zmieniane przez inne funkcje i wtedy może być trudno znaleźć błąd”. „Zmienne lokalne są niszczone po wykonaniu bloku do którego się odnoszą.” „Czasami jednak potrzebujemy zapamiętać wartość ze zmiennej lokalnej i wtedy możemy użyć słowa static.”
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Zmienna i jest zadeklarowana w nagłówku pętli for. Czy można jej użyć po pętli?"
+    odpowiedzi={["Tak", "Nie, istnieje tylko w pętli", "Tylko gdy jest static"]}
+    poprawna={1}
+    wyjasnienie="Zmienna z nagłówka for jest widoczna tylko w tej pętli."
+  />
+  <Pytanie
+    pytanie="Dlaczego lepiej unikać zmiennych globalnych?"
+    odpowiedzi={[
+      "Bo zajmują więcej pamięci",
+      "Bo każda funkcja może je zmienić i trudno znaleźć błąd",
+      "Bo nie działają z cout",
+    ]}
+    poprawna={1}
+    wyjasnienie="Gdy wiele funkcji może zmienić tę samą zmienną, trudno ustalić, która zepsuła wartość."
+  />
+</Quiz>

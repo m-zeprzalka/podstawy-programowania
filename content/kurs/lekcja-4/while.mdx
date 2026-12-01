@@ -1,0 +1,111 @@
+---
+title: Pętla while
+nav: while
+description: Rundy walki i odliczanie do startu. Pętla powtarza blok instrukcji, dopóki warunek jest prawdziwy.
+czas: 12
+---
+
+<Cel>Powtarzać fragment programu pętlą `while` i wiedzieć, kiedy pętla się kończy.</Cel>
+
+<Pojecia
+  lista={[
+    ["pętla", "loop"],
+    ["zmienna sterująca", "loop variable"],
+    ["ciało pętli", "loop body"],
+    ["obrót pętli (iteracja)", "iteration"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `while (warunek) { … }` | powtarzaj blok, **dopóki** warunek jest prawdziwy |
+| zmienna sterująca | zmienna, od której zależy warunek, np. `runda` |
+| ciało | instrukcje w klamrach, powtarzane w każdym obrocie |
+| `runda++;` w ciele | zmiana, dzięki której pętla kiedyś się skończy |
+| warunek fałszywy od początku | ciało nie wykona się ani razu |
+
+</Sciaga>
+
+## Powtarzaj, dopóki…
+
+Pętla **`while`** („dopóki”) sprawdza warunek. Gdy jest prawdziwy, wykonuje **ciało** w klamrach i wraca do warunku. Gdy warunek stanie się fałszywy, pętla się kończy, a program idzie dalej.
+
+```cpp
+while (warunek)
+{
+    // ciało: powtarzane, dopóki warunek jest prawdziwy
+}
+```
+
+Typowa pętla ma trzy elementy: **zmienną sterującą** (np. `runda`), **warunek** (np. `runda <= 3`) i **zmianę** zmiennej w ciele (np. `runda++`). Bez zmiany warunek zostałby prawdziwy na zawsze.
+
+Na schemacie blokowym pętla to strzałka, która wraca do warunku. Ustaw liczbę rund i przejdź walkę krok po kroku. Sprawdź też 0 rund:
+
+<SchematBlokowy program="while" />
+
+Przy 0 rund warunek `1 <= 0` jest fałszywy od razu, więc ciało nie wykona się ani razu.
+
+<Program plik="lekcja-4/odliczanie" />
+
+<Przewidz
+  plik="lekcja-4/przewidz-co-dwa"
+  wynik={"5 3 1"}
+  poziom={1}
+>
+Bohater ma 5 HP, a trucizna zabiera mu 2 HP w każdej turze. Pętla wypisuje życie, dopóki jest większe od zera. Co wypisze program?
+
+<Dlaczego>
+5 > 0, więc wypisuje 5 i zostaje 3. Potem 3, zostaje 1. Potem 1, zostaje −1. Warunek −1 > 0 jest fałszywy, więc pętla się kończy.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W03, slajdy 2–6" pojecie="Pętla while">
+Na wykładzie pętla `while` to „dopóki warunek jest prawdziwy, wykonuj…”. Elementy pętli: „zmienna sterująca (zwykle i, j, k)”, „ciało” i warunek. Przykład (`whileLoopExample.cpp`) wypisuje liczby od 1 do 100: `int i=1; while (i<101) { cout << i << "\n"; i++; }`.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-4/ladowanie"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "25\n", oczekiwane: ["Ładowanie: 0%", "Ładowanie: 25%", "Ładowanie: 50%", "Ładowanie: 75%", "Ładowanie: 100%"], opis: "krok 25" },
+    { wejscie: "50\n", oczekiwane: ["Ładowanie: 0%", "Ładowanie: 50%", "Ładowanie: 100%"], nieOczekiwane: ["25%"], opis: "krok 50" },
+    { wejscie: "30\n", oczekiwane: ["Ładowanie: 0%", "Ładowanie: 30%", "Ładowanie: 60%", "Ładowanie: 90%"], nieOczekiwane: ["120%", "100%"], opis: "krok 30" },
+  ]}
+  wymagania={{ zawiera: ["while"] }}
+>
+Gra wczytuje poziom i pokazuje pasek ładowania. Program pyta o krok, a potem wypisuje kolejne wartości od 0, co krok, dopóki nie przekroczą 100. Dla kroku 25:
+
+```text
+Ładowanie: 0%
+Ładowanie: 25%
+Ładowanie: 50%
+Ładowanie: 75%
+Ładowanie: 100%
+```
+
+<Podpowiedz>
+Zmienna sterująca `procent` zaczyna od 0. Warunek: `procent <= 100`. W ciele wypisz linię i zwiększ `procent` o `krok`.
+</Podpowiedz>
+
+<Dlaczego>
+Dla kroku 30 po 90 przychodzi 120, a 120 nie spełnia warunku `<= 100`, więc pętla kończy się przed wypisaniem. Test sprawdza, że 120% się nie pojawia.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Kiedy kończy się pętla while?"
+    odpowiedzi={["Po 10 obrotach", "Gdy warunek stanie się fałszywy", "Gdy warunek stanie się prawdziwy"]}
+    poprawna={1}
+    wyjasnienie="while powtarza ciało, dopóki warunek jest prawdziwy."
+  />
+  <Pytanie
+    pytanie="Ile razy wykona się ciało pętli while (x > 10) { … }, gdy x = 5?"
+    odpowiedzi={["Ani razu", "Raz", "Nieskończenie wiele razy"]}
+    poprawna={0}
+    wyjasnienie="Warunek jest fałszywy od początku, więc while nie wejdzie do ciała."
+  />
+</Quiz>

@@ -1,0 +1,72 @@
+---
+title: Porównywanie i wczytywanie napisów
+nav: Porównywanie i wczytywanie
+description: Hasło do bramy i imię z przydomkiem. Porównywanie napisów jak w słowniku oraz różnica między cin a getline.
+czas: 12
+---
+
+<Cel>Porównywać napisy i wczytywać całe linie tekstu funkcją `getline`.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `haslo == "smok"` | czy napisy są identyczne (wielkość liter ma znaczenie) |
+| `a < b` | czy `a` jest wcześniej „w słowniku” (według kodów znaków) |
+| `cin >> slowo;` | jedno słowo: do pierwszej spacji |
+| `getline(cin, linia);` | cała linia, razem ze spacjami |
+| `getline(cin >> ws, linia);` | cała linia po wcześniejszym `cin >>` |
+
+</Sciaga>
+
+## Porównywanie
+
+Napisy porównujemy tymi samymi operatorami co liczby: `==`, `!=`, `<`, `>`. Porównanie idzie **znak po znaku od lewej**, według kodów ASCII, jak w słowniku. Pierwszy różny znak rozstrzyga.
+
+Wielkość liter ma znaczenie: `"Smok"` i `"smok"` to różne napisy, bo `S` ma inny kod niż `s`. Wielkie litery mają mniejsze kody niż małe, więc dla `string a = "Zamek";` porównanie `a < "akwen"` jest prawdą. Tak jak przy sklejaniu, przynajmniej jedna strona musi być typu `string`.
+
+<Przewidz
+  plik="lekcja-7/przewidz-porownanie"
+  wynik={"0 0 1"}
+  poziom={2}
+>
+Co wypisze program?
+
+<Dlaczego>
+`a == b` to fałsz (0), bo `S` i `s` mają różne kody. `a < c` („Smok” i „Smoczek”): pierwsze trzy znaki są równe, a potem `k` (107) jest większe od `c` (99), więc to fałsz (0). `c < "T"` („Smoczek” i „T”): `S` (83) jest mniejsze od `T` (84), więc prawda (1).
+</Dlaczego>
+</Przewidz>
+
+## Cała linia: getline
+
+`cin >> zmienna` czyta tylko **do pierwszej spacji** (ogólnie: do białego znaku). Gdy gracz wpisze „Aria Gwiazda”, do zmiennej trafi samo „Aria”. Całą linię czyta `getline(cin, zmienna)`.
+
+Uwaga na jedną pułapkę: po `cin >> liczba` w wejściu zostaje znak końca linii. Następny `getline` przeczyta wtedy pustą resztę linii. W takiej sytuacji pisz `getline(cin >> ws, zmienna)`, bo `ws` pomija białe znaki.
+
+<Program plik="lekcja-7/haslo" podpowiedzKonsoli="Kliknij „Uruchom”. Wpisz imię z przydomkiem, potem hasło." />
+
+<NaWykladzie slajd="W06, slajdy 20–22" pojecie="Porównywanie napisów, odczytywanie wartości od użytkownika">
+Na wykładzie napisy porównujemy operatorami relacji, a „porównanie odbywa się przez porównywanie odpowiadających sobie znaków w kierunku od lewej do prawej”. Przy wczytywaniu: „Jeśli chcemy odczytać całe zdanie, składające się z kilku wyrazów musimy użyć komendy `getline(cin, zmienna, znakKoncaZdania)`”. Trzeci argument jest opcjonalny: bez niego `getline` czyta do końca linii.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-7/cala-linia"
+  typ="przerob"
+  poziom={1}
+  testy={[
+    { wejscie: "Aria Gwiazda\n", oczekiwane: "Witaj, Aria Gwiazda!", opis: "dwa słowa" },
+    { wejscie: "Borin\n", oczekiwane: "Witaj, Borin!", opis: "jedno słowo" },
+  ]}
+  wymagania={{ zawiera: ["getline"] }}
+>
+Program wita bohatera, ale z „Aria Gwiazda” zostaje samo „Aria”. Popraw wczytywanie.
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Gracz wpisuje: Mroczny Rycerz. Co trafi do zmiennej po cin >> tytul;?"
+    odpowiedzi={["Mroczny Rycerz", "Mroczny", "Nic"]}
+    poprawna={1}
+    wyjasnienie="cin >> czyta do pierwszego białego znaku. Całą linię czyta getline."
+  />
+</Quiz>

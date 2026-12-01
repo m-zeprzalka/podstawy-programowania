@@ -1,0 +1,60 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Funkcje na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o funkcjach.</Cel>
+
+<Sciaga tytul="Funkcje">
+
+| zapis | co znaczy |
+|---|---|
+| `typ nazwa(parametry) { ciało }` | definicja funkcji, **przed** `main` |
+| `void pokazMenu()` | funkcja bez parametrów, nic nie zwraca |
+| `int obrazenia(int atak, int obrona)` | dwa parametry, zwraca `int` |
+| `return wynik;` | oddaj wynik i wróć do miejsca wywołania |
+| `return;` | zakończ funkcję `void` |
+| `exit(0);` | zakończ cały program (`<cstdlib>`) |
+| `int x = f(3);` | wywołanie i zapisanie wyniku |
+| `int suma(int t[], int rozmiar)` | tablica i jej rozmiar jako parametry |
+
+</Sciaga>
+
+<Sciaga tytul="Parametry i zasięg">
+
+| zasada | co znaczy |
+|---|---|
+| przez wartość | parametr to kopia, oryginał się nie zmienia |
+| tablica | nie jest kopiowana, funkcja zmienia oryginał |
+| kolejność argumentów | taka jak kolejność parametrów |
+| zmienna lokalna | widać ją tylko w jej funkcji (bloku) |
+| zmienna globalna | widać wszędzie, lepiej unikać |
+| `const` globalna | w porządku |
+| `static int licznik = 0;` | pamięta wartość między wywołaniami |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["argument", "argument"],
+    ["ciało funkcji", "function body"],
+    ["definicja funkcji", "function definition"],
+    ["funkcja", "function"],
+    ["nagłówek funkcji", "function header"],
+    ["parametr", "parameter"],
+    ["przekazywanie przez wartość", "pass by value"],
+    ["refaktoryzacja", "refactoring"],
+    ["statyczna zmienna lokalna", "static local variable"],
+    ["typ zwracany", "return type"],
+    ["wywołanie funkcji", "function call"],
+    ["zasięg", "scope"],
+    ["zmienna globalna", "global variable"],
+    ["zmienna lokalna", "local variable"],
+  ]}
+/>

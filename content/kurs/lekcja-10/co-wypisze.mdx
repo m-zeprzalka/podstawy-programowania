@@ -1,0 +1,120 @@
+---
+title: Co wypisze program?
+nav: Co wypisze program?
+description: Jedenaście krótkich programów z lekcji 2–9. Przewidź wynik, zanim go uruchomisz, a potem sprawdź wyjaśnienie.
+czas: 30
+---
+
+<Cel>Sprawdzić, czy umiesz prześledzić program w głowie, tak jak w pytaniach „co wypisze” na egzaminie.</Cel>
+
+Najpierw wpisz swoją odpowiedź, a dopiero potem sprawdzaj. Przy pomyłce wróć do lekcji podanej w nagłówku.
+
+## 1. Dzielenie (lekcja 2)
+
+<Przewidz plik="lekcja-10/co-dzielenie" wynik={"3 1 3.5"} poziom={1}>
+Co wypisze program?
+
+<Dlaczego>
+7 / 2 na liczbach całkowitych to 3 (część ułamkowa jest obcinana), a 7 % 2 to reszta: 1. `7.0 / 2` ma liczbę z ułamkiem, więc wynik to 3.5.
+</Dlaczego>
+</Przewidz>
+
+## 2. Inkrementacja (lekcja 2)
+
+<Przewidz plik="lekcja-10/co-inkrementacja" wynik={"7 5 7"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+`y = x++` najpierw przypisuje 5, potem zwiększa `x` do 6. `z = ++x` najpierw zwiększa `x` do 7, potem przypisuje 7.
+</Dlaczego>
+</Przewidz>
+
+## 3. Warunki złożone (lekcja 3)
+
+<Przewidz plik="lekcja-10/co-warunki" wynik={"Ranny"} poziom={1}>
+Co wypisze program?
+
+<Dlaczego>
+`hp > 50 || tarcza` to fałsz lub fałsz, czyli fałsz. `hp > 30 && !tarcza` to prawda i prawda, czyli prawda.
+</Dlaczego>
+</Przewidz>
+
+## 4. switch bez break (lekcja 3)
+
+<Przewidz plik="lekcja-10/co-switch" wynik={"BC"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+`switch` skacze do `case 2` i wykonuje kolejne instrukcje, aż trafi na `break`. Po B wykonuje się też `case 3` z C, a dopiero potem `break`.
+</Dlaczego>
+</Przewidz>
+
+## 5. Pętla z krokiem (lekcja 4)
+
+<Przewidz plik="lekcja-10/co-petla" wynik={"22"} poziom={1}>
+Co wypisze program?
+
+<Dlaczego>
+`i` przyjmuje wartości 1, 4, 7 i 10 (następne byłoby 13 > 10). 1 + 4 + 7 + 10 = 22.
+</Dlaczego>
+</Przewidz>
+
+## 6. break i continue (lekcja 4)
+
+<Przewidz plik="lekcja-10/co-break-continue" wynik={"1 3 5 7"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+Liczby parzyste są pomijane przez `continue`. Nieparzyste wypisują się, dopóki nie przekroczą 7. Przy `i = 9` działa `break`.
+</Dlaczego>
+</Przewidz>
+
+## 7. Indeks maksimum (lekcja 5)
+
+<Przewidz plik="lekcja-10/co-tablica" wynik={"4 5"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+`m` pamięta indeks największego elementu: najpierw 0 (3), potem 2 (4), na końcu 4 (5). Program wypisuje indeks i wartość.
+</Dlaczego>
+</Przewidz>
+
+## 8. Wiersz tablicy 2D (lekcja 6)
+
+<Przewidz plik="lekcja-10/co-tablica-2d" wynik={"15 12"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+Pętla dodaje cały wiersz 1: 4 + 5 + 6 = 15. `t[0][2]` to 3, a `t[1][0]` to 4, więc iloczyn wynosi 12.
+</Dlaczego>
+</Przewidz>
+
+## 9. Napis (lekcja 7)
+
+<Przewidz plik="lekcja-10/co-napis" wynik={"9 d W"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+„Kodowanie” ma 9 liter. `s[2]` to trzecia litera, czyli d, a `s[4]` to w, które `toupper` zamienia na W.
+</Dlaczego>
+</Przewidz>
+
+## 10. static i kopia (lekcja 8)
+
+<Przewidz plik="lekcja-10/co-funkcja" wynik={"1 3 1"} poziom={3}>
+Co wypisze program?
+
+<Dlaczego>
+`n` jest `static`, więc pamięta sumę: najpierw 0 + 1 = 1, potem 1 + 2 = 3. `x` w `main` się nie zmienia, bo funkcja dostaje kopię, a `x + 1` to tylko wartość.
+</Dlaczego>
+</Przewidz>
+
+## 11. Dwa obiekty (lekcja 9)
+
+<Przewidz plik="lekcja-10/co-obiekt" wynik={"6 12"} poziom={2}>
+Co wypisze program?
+
+<Dlaczego>
+`b = a` kopiuje obiekt z wartością 3. Potem to dwa osobne obiekty: `a` podwaja się raz (6), a `b` dwa razy (12).
+</Dlaczego>
+</Przewidz>

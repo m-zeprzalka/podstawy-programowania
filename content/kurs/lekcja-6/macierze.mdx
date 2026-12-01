@@ -1,0 +1,91 @@
+---
+title: Macierze
+nav: Macierze
+description: Macierz jednostkowa, transpozycja i mnożenie macierzy wiersz razy kolumna, czyli to, jak gry obracają i skalują grafikę.
+czas: 14
+---
+
+<Cel>Tworzyć macierz jednostkową, transponować macierz i mnożyć dwie macierze.</Cel>
+
+<Pojecia
+  lista={[
+    ["macierz", "matrix"],
+    ["macierz jednostkowa", "identity matrix"],
+    ["transpozycja", "transpose"],
+    ["mnożenie macierzy", "matrix multiplication"],
+  ]}
+/>
+
+<Sciaga>
+
+| operacja | jak |
+|---|---|
+| jednostkowa | `1` gdy `w == k`, w przeciwnym razie `0` |
+| górnotrójkątna | tablica `= {}`, potem wewnętrzna pętla od `k = w` |
+| transpozycja | `nowa[k][w] = stara[w][k];` wiersze stają się kolumnami |
+| mnożenie | `c[i][j] += a[i][k] * b[k][j];` w trzech pętlach |
+| zasada wymiarów | kolumny pierwszej = wiersze drugiej |
+
+</Sciaga>
+
+## Macierz to tablica 2D
+
+W matematyce tablicę liczb z wierszami i kolumnami nazywamy **macierzą**. W C++ to po prostu tablica 2D. Gry i programy graficzne używają macierzy cały czas: obrót, skalowanie i przesunięcie obiektu na ekranie to mnożenie macierzy.
+
+**Macierz jednostkowa** ma jedynki na przekątnej i zera wszędzie indziej. Przekątna to pola, w których numer wiersza równa się numerowi kolumny:
+
+<Program plik="lekcja-6/jednostkowa" />
+
+**Transpozycja** zamienia wiersze z kolumnami: pierwszy wiersz staje się pierwszą kolumną. Na obrazku to odbicie względem przekątnej. **Macierz górnotrójkątna** ma zera pod przekątną. Najpierw wyzeruj tablicę (`int m[N][N] = {};`), a potem wypełniaj ją pętlą wewnętrzną, która zaczyna od `k = w`.
+
+## Mnożenie: wiersz razy kolumna
+
+Element `c[i][j]` wyniku to **wiersz `i` pierwszej macierzy razy kolumna `j` drugiej**. Mnożymy pary liczb, pierwszą z pierwszą, drugą z drugą i tak dalej, a wyniki dodajemy. Dlatego liczba kolumn pierwszej macierzy musi być równa liczbie wierszy drugiej.
+
+Przejdź mnożenie krok po kroku i obserwuj, który wiersz i która kolumna biorą udział:
+
+<MnozenieMacierzy />
+
+<Program plik="lekcja-6/mnozenie" />
+
+<Przewidz
+  plik="lekcja-6/przewidz-macierz"
+  wynik={"2 1\n4 3"}
+  poziom={3}
+>
+Macierz `b` ma jedynki na „odwrotnej” przekątnej. Co wypisze program?
+
+<Dlaczego>
+`c[0][0]` = 1 · 0 + 2 · 1 = 2, a `c[0][1]` = 1 · 1 + 2 · 0 = 1. W drugim wierszu tak samo: 4 i 3. Mnożenie przez taką macierz zamienia kolumny miejscami, czyli odbija obraz w poziomie.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W05, slajdy 17–20" pojecie="Macierze, mnożenie macierzy">
+Na wykładzie: „Mnożenie macierzy – algorytm” z zasadą „Liczba kolumn w pierwszej macierzy musi się zgadzać z liczbą wierszy w drugiej macierzy”. Program z wykładu (slajd 19) sprawdza tę zasadę przed mnożeniem i używa trzech pętli. Slajd 20 to „Generowanie macierzy górnotrójkątnej”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-6/transpozycja"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1 2 3\n4 5 6\n", oczekiwane: "1 4\n2 5\n3 6", opis: "1–6" },
+    { wejscie: "7 0 0\n0 8 9\n", oczekiwane: "7 0\n0 8\n0 9", opis: "z zerami" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program wczytuje mapę 2 × 3. Wypisz ją po transpozycji: 3 wiersze po 2 liczby, liczby oddzielone spacjami.
+
+<Podpowiedz>
+Nie potrzebujesz nowej tablicy. Wystarczy zamienić pętle: zewnętrzna po kolumnach `k`, wewnętrzna po wierszach `w`, a wypisujesz `mapa[w][k]`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Czy da się pomnożyć macierz 2 × 3 przez macierz 2 × 3?"
+    odpowiedzi={["Tak, wynik ma wymiar 2 × 3", "Nie, bo pierwsza ma 3 kolumny, a druga 2 wiersze", "Tak, wynik ma wymiar 3 × 3"]}
+    poprawna={1}
+    wyjasnienie="Liczba kolumn pierwszej macierzy (3) musi być równa liczbie wierszy drugiej (2)."
+  />
+</Quiz>

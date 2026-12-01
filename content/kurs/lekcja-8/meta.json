@@ -1,0 +1,16 @@
+{
+  "title": "Funkcje",
+  "pages": [
+    "index",
+    "pierwsza-funkcja",
+    "return-void-exit",
+    "parametry",
+    "tablice-w-funkcjach",
+    "zasieg-i-static",
+    "cwiczenia",
+    "boss",
+    "sciaga",
+    "zadanie-domowe",
+    "scenariusz-zajec"
+  ]
+}

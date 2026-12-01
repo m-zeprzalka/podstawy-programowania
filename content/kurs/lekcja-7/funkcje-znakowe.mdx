@@ -1,0 +1,64 @@
+---
+title: Funkcje znakowe
+nav: Funkcje znakowe
+description: Czy to cyfra, czy litera, wielka czy mała? Funkcje z biblioteki cctype rozpoznają znaki i zamieniają wielkość liter.
+czas: 10
+---
+
+<Cel>Rozpoznawać rodzaj znaku i zamieniać wielkość liter funkcjami z `<cctype>`.</Cel>
+
+<Sciaga>
+
+| funkcja | pytanie albo działanie |
+|---|---|
+| `isdigit(c)` | czy to cyfra 0–9? |
+| `isalpha(c)` | czy to litera? |
+| `isalnum(c)` | czy to litera albo cyfra? |
+| `isupper(c)`, `islower(c)` | czy wielka? czy mała? |
+| `toupper(c)` | wielka wersja litery |
+| `tolower(c)` | mała wersja litery |
+| `#include <cctype>` | biblioteka z tymi funkcjami |
+
+</Sciaga>
+
+## Pytania o znak
+
+Biblioteka `<cctype>` ma funkcje, które odpowiadają na pytania o znak: `isdigit` („czy to cyfra?”), `isalpha` („czy litera?”), `isupper` i `islower` („czy wielka?”, „czy mała?”). Każda zwraca prawdę albo fałsz, więc pasuje prosto do `if`.
+
+`toupper` zamienia małą literę na wielką, a `tolower` wielką na małą. Inne znaki, np. cyfry, zostawiają bez zmian. Zwracają liczbę (kod), więc przy wypisywaniu trzeba ją zamienić z powrotem na znak: `(char)toupper(c)`. Przy zapisie do zmiennej typu `char`, np. `c = toupper(c);`, zamiana na znak dzieje się sama.
+
+Funkcje z `<cctype>` znają tylko litery angielskiego alfabetu. Polskie znaki, np. `ą` czy `Ż`, nie są dla nich literami.
+
+<Program plik="lekcja-7/rozpoznaj-znak" podpowiedzKonsoli="Kliknij „Uruchom” i wpisz jeden znak." />
+
+<NaWykladzie slajd="W06, slajdy 9–11" pojecie="Funkcje znakowe">
+Na wykładzie funkcje znakowe to `isdigit` (czy znak jest cyfrą), `isalpha` (czy literą), `islower`, `isupper`, `tolower` i `toupper`. Przykłady z wykładu sprawdzają, czy wpisany znak to cyfra, oraz zamieniają litery w imieniu na wielkie.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-7/klasyfikacja"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "7\n", oczekiwane: "Cyfra", tryb: "dokladnie", opis: "7" },
+    { wejscie: "G\n", oczekiwane: "Wielka litera", tryb: "dokladnie", opis: "G" },
+    { wejscie: "g\n", oczekiwane: "Mała litera", tryb: "dokladnie", opis: "g" },
+    { wejscie: "#\n", oczekiwane: "Inny znak", tryb: "dokladnie", opis: "#" },
+  ]}
+  wymagania={{ zawiera: ["isdigit"] }}
+>
+Strażnik sprawdza runy wyryte na bramie. Program wczytuje jeden znak i wypisuje dokładnie jedno: „Cyfra”, „Wielka litera”, „Mała litera” albo „Inny znak”.
+
+<Podpowiedz>
+Łańcuch `if` / `else if` / `else` z lekcji 3: `isdigit`, potem `isupper`, potem `islower`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co zwróci toupper('5')?"
+    odpowiedzi={["Błąd", "Kod znaku '5', bez zmian", "Kod znaku 'S'"]}
+    poprawna={1}
+    wyjasnienie="toupper zmienia tylko małe litery. Inne znaki zwraca bez zmian."
+  />
+</Quiz>

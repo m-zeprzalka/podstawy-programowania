@@ -1,0 +1,66 @@
+---
+title: Konstruktor
+nav: Konstruktor
+description: Potwór od razu z nazwą i życiem. Konstruktor domyślny i konstruktor z parametrami nadają polom wartości przy tworzeniu obiektu.
+czas: 10
+---
+
+<Cel>Pisać konstruktory, które ustawiają pola przy tworzeniu obiektu.</Cel>
+
+<Pojecia
+  lista={[
+    ["konstruktor", "constructor"],
+    ["konstruktor domyślny", "default constructor"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `Potwor() { … }` | konstruktor domyślny: nazwa klasy, bez typu, bez parametrów |
+| `Potwor(string n, int z) { … }` | konstruktor z parametrami |
+| `Potwor szczur;` | wywołuje konstruktor domyślny (**bez** nawiasów) |
+| `Potwor smok("Smok", 200);` | wywołuje konstruktor z parametrami |
+
+</Sciaga>
+
+## Obiekt od razu gotowy
+
+W obiekcie bez konstruktora pola liczbowe (`int`, `double`) mają na start przypadkowe wartości, a pola `string` są puste, dopóki ich nie ustawimy. **Konstruktor** to specjalna metoda, która uruchamia się sama przy tworzeniu obiektu i nadaje polom wartości.
+
+- Konstruktor nazywa się **tak samo jak klasa** i **nie ma typu zwracanego**, nawet `void`.
+- **Konstruktor domyślny** nie ma parametrów i ustawia wartości domyślne. Działa przy `Potwor szczur;`.
+- **Konstruktor z parametrami** dostaje wartości z zewnątrz: `Potwor smok("Smok", 200);`.
+- Klasa może mieć kilka konstruktorów, jeśli różnią się parametrami.
+
+Obiekt z konstruktorem domyślnym tworzymy **bez nawiasów**: `Potwor szczur;`. Zapis `Potwor szczur();` nie tworzy obiektu.
+
+<Program plik="lekcja-9/konstruktor" />
+
+<NaWykladzie slajd="Kod z wykładu: classRectangle.cpp, kwadratKonstruktor.cpp" pojecie="Konstruktor">
+W przykładzie z wykładu klasa `Rectangle` ma dwa konstruktory: bez parametrów (boki 1 × 1) i z parametrami `newA`, `newB`. Obiekty powstają jako `Rectangle R1;` oraz `Rectangle R2(2.0,5.0);`. W przykładzie z kwadratem komunikaty mówią: „Obiekt, gdzie używamy konstruktora, który nadaje wartości domyślne” i „Obiekt, gdzie używamy konstruktora z parametrem”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-9/kolko"
+  typ="uzupelnij"
+  poziom={2}
+  testy={[{ oczekiwane: "Kółko żółte, wielkość 40\nKółko srebrne, wielkość 25", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["Kolko(", "skaluj("] }}
+>
+Klasa `Kolko` z przykładów do wykładu. Dopisz konstruktor `Kolko(string nowyKolor, double nowaWielkosc)` i metodę `skaluj(double oIle)`, która mnoży wielkość przez `oIle`. W tym zadaniu wielkość jest typu `double`, żeby skalowanie nie obcinało ułamków. Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+W konstruktorze przepisz parametry do pól: `kolor = nowyKolor;`. W `skaluj` wystarczy `wielkosc *= oIle;`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Który nagłówek to poprawny konstruktor klasy Smok?"
+    odpowiedzi={["void Smok()", "Smok()", "int Smok()"]}
+    poprawna={1}
+    wyjasnienie="Konstruktor nazywa się tak jak klasa i nie ma typu zwracanego, nawet void."
+  />
+</Quiz>

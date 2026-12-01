@@ -1,0 +1,58 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Klasy i obiekty na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o klasach i obiektach.</Cel>
+
+<Sciaga tytul="Klasy i obiekty">
+
+| zapis | co znaczy |
+|---|---|
+| `class Bohater { … };` | definicja klasy, średnik na końcu |
+| `public:` / `private:` | widać wszędzie / tylko w metodach klasy |
+| `int zycie;` w klasie | pole |
+| `void atak() { … }` w klasie | metoda (widzi pola swojego obiektu) |
+| `Bohater() { … }` | konstruktor domyślny: nazwa klasy, bez typu |
+| `Bohater(string i, int z) { … }` | konstruktor z parametrami |
+| `Bohater aria;` | obiekt z konstruktora domyślnego (bez nawiasów) |
+| `Bohater aria("Aria", 30);` | obiekt z konstruktora z parametrami |
+| `aria.zycie`, `aria.atak()` | pole i metoda obiektu: kropka |
+| `int getZycie()` / `void setZycie(int z)` | getter / setter ze sprawdzeniem |
+| `Bohater druzyna[3] = { … };` | tablica obiektów, `druzyna[i].imie` |
+
+</Sciaga>
+
+<Sciaga tytul="Rysunek klasy">
+
+| część | przykład |
+|---|---|
+| nazwa | `Bohater` |
+| pola | `-zycie: int` |
+| metody | `+setZycie(noweZycie: int): void` |
+| `+` | publiczne (`public:`) |
+| `-` | prywatne (`private:`) |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["enkapsulacja (hermetyzacja)", "encapsulation"],
+    ["getter", "getter"],
+    ["klasa", "class"],
+    ["konstruktor", "constructor"],
+    ["konstruktor domyślny", "default constructor"],
+    ["metoda", "method"],
+    ["obiekt", "object"],
+    ["pole (własność)", "field, attribute"],
+    ["pole prywatne", "private field"],
+    ["rysunek klasy (diagram klasy)", "class diagram"],
+    ["setter", "setter"],
+  ]}
+/>

@@ -1,0 +1,64 @@
+---
+title: "Boss: skrzynia łupów"
+nav: "Boss: skrzynia łupów"
+description: Drużyna otwiera skrzynię z 8 przedmiotami. Program wypisuje zawartość, znajduje najcenniejszy przedmiot, liczy wartość skrzyni i rozdaje łup dwóm graczom.
+czas: 30
+---
+
+<Cel>Połączyć w jednym programie najważniejsze operacje na tablicy: wczytywanie, wypisywanie, maksimum, sumę i rozdawanie według indeksu.</Cel>
+
+## Zadanie
+
+Program wczytuje wartości 8 przedmiotów ze skrzyni (w jednej linii), a potem:
+
+1. wypisuje „Skrzynia: ” i wszystkie wartości oddzielone spacjami,
+2. znajduje najcenniejszy przedmiot: „Najcenniejszy: 44 (szuflada 6)” (przy remisie pierwszy),
+3. liczy wartość skrzyni: „Wartość skrzyni: 139”,
+4. rozdaje przedmioty na zmianę, jak karty: szuflady o parzystych indeksach (0, 2, 4, 6) dostaje gracz 1, a o nieparzystych gracz 2. Wypisuje łączną wartość przedmiotów każdego gracza („Gracz 1: 116”, „Gracz 2: 23”) i kto dostaje więcej: „Więcej dostaje gracz 1.”, „Więcej dostaje gracz 2.” albo „Podział jest równy.”.
+
+Dla przedmiotów `12 5 30 8 30 1 44 9`:
+
+```text
+Skrzynia: 12 5 30 8 30 1 44 9
+Najcenniejszy: 44 (szuflada 6)
+Wartość skrzyni: 139
+Gracz 1: 116
+Gracz 2: 23
+Więcej dostaje gracz 1.
+```
+
+<Cwiczenie
+  plik="lekcja-5/skrzynia"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "12 5 30 8 30 1 44 9\n",
+      oczekiwane: ["Skrzynia: 12 5 30 8 30 1 44 9", "Najcenniejszy: 44 (szuflada 6)", "Wartość skrzyni: 139", "Gracz 1: 116", "Gracz 2: 23", "Więcej dostaje gracz 1."],
+      opis: "przykład z treści",
+    },
+    {
+      wejscie: "1 50 2 50 3 50 4 50\n",
+      oczekiwane: ["Najcenniejszy: 50 (szuflada 1)", "Wartość skrzyni: 210", "Gracz 1: 10", "Gracz 2: 200", "Więcej dostaje gracz 2."],
+      opis: "remis wartości, przewaga gracza 2",
+    },
+    {
+      wejscie: "5 5 5 5 5 5 5 5\n",
+      oczekiwane: ["Najcenniejszy: 5 (szuflada 0)", "Wartość skrzyni: 40", "Gracz 1: 20", "Gracz 2: 20", "Podział jest równy."],
+      opis: "wszystko po równo",
+    },
+  ]}
+  wymagania={{ zawiera: ["for", "%", "["] }}
+>
+Kod startowy wczytuje już wartości do tablicy. Dopisuj po jednym punkcie zadania i po każdym uruchamiaj program.
+
+<Podpowiedz tytul="Podpowiedź: rozdawanie">
+Gracza wskazuje reszta z dzielenia indeksu przez 2: `if (i % 2 == 0)` to gracz 1, w przeciwnym razie gracz 2.
+</Podpowiedz>
+
+<Dlaczego>
+Każdy punkt zadania to osobna pętla po tej samej tablicy. W maksimum zaczynamy od `skrzynia[0]`, a w sumie od 0. Rozdawanie korzysta z `%` z lekcji 2: parzysty indeks oznacza gracza 1. W drugim teście 50 pojawia się cztery razy, a znak `>` zostawia pierwsze wystąpienie, czyli szufladę 1.
+</Dlaczego>
+</Cwiczenie>
+
+Dla chętnych: zamiast wczytywać wartości, wylosuj je (`1 + rand() % 100`) i potasuj skrzynię przed rozdaniem.

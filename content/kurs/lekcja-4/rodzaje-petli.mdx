@@ -1,0 +1,103 @@
+---
+title: Rodzaje pętli, break i continue
+nav: Rodzaje pętli
+description: Pętla licznikowa, z wartownikiem, warunkowa i nieskończona, czyli podział z wykładu. Do tego break, który przerywa pętlę, i continue, który pomija obrót.
+czas: 14
+---
+
+<Cel>Rozpoznawać rodzaje pętli z wykładu i używać `break` oraz `continue`.</Cel>
+
+<Pojecia
+  lista={[
+    ["pętla licznikowa", "counting loop"],
+    ["pętla z wartownikiem", "sentinel loop"],
+    ["pętla warunkowa", "conditional loop"],
+    ["pętla nieskończona", "infinite loop"],
+  ]}
+/>
+
+<Sciaga>
+
+| rodzaj | kiedy | przykład z gry |
+|---|---|---|
+| **licznikowa** | znamy liczbę powtórzeń | 3 rundy walki |
+| **z wartownikiem** | działa do napotkania określonej wartości | „wpisz 0, żeby skończyć” |
+| **warunkowa** | liczba powtórzeń wynika z obliczeń | po ilu turach starczy złota na miecz |
+| **nieskończona** | `while (true)`, kończy ją `break` | pętla gry |
+| `break;` | przerwij całą pętlę | |
+| `continue;` | pomiń resztę tego obrotu, przejdź do następnego | |
+
+</Sciaga>
+
+## Cztery rodzaje pętli
+
+Na wykładzie pętle dzielą się według tego, **skąd wiadomo, kiedy skończyć**. To nie są osobne słowa kluczowe: każdą z nich można zapisać przez `while`, `do-while` albo `for`.
+
+- **Pętla licznikowa:** znamy liczbę powtórzeń z góry albo od gracza, np. 3 rundy walki. Najczęściej `for`.
+- **Pętla z wartownikiem:** działa, dopóki nie pojawi się określona wartość, tak zwany **wartownik**. Np. gracz wpisuje wartości łupu, a 0 kończy wczytywanie. Wartownikiem może być też przedział, np. pętla pyta o poziom trudności, dopóki gracz nie wpisze liczby od 1 do 3.
+- **Pętla warunkowa:** liczba powtórzeń wynika z obliczeń. Np. skarbiec rośnie o 2% na turę: po ilu turach będzie w nim 1000 złota?
+- **Pętla nieskończona:** warunek jest zawsze prawdziwy, np. `while (true)`. Zwykle to błąd, ale czasem celowo tak pisze się pętlę gry i przerywa ją `break`.
+
+<Program plik="lekcja-4/skarbiec" />
+
+## break i continue
+
+- **`break;`** natychmiast **przerywa najbliższą pętlę** (albo `switch`), w której stoi. Program idzie do pierwszej instrukcji za nią. Znasz go już ze `switch`.
+- **`continue;`** pomija **resztę bieżącego obrotu** i przechodzi do następnego.
+
+Pętla nieskończona z `break` to wygodny sposób na wartownika:
+
+<Program plik="lekcja-4/wartownik-break" podpowiedzKonsoli="Wpisuj wartości przedmiotów, a na koniec 0." />
+
+<Przewidz
+  plik="lekcja-4/przewidz-continue"
+  wynik={"1 2 4 5"}
+  poziom={2}
+>
+W co trzeciej turze bohater odpoczywa. Co wypisze program?
+
+<Dlaczego>
+Dla tur 3 i 6 warunek `tura % 3 == 0` jest prawdziwy, więc `continue` pomija `cout` i pętla przechodzi do następnej tury. Pozostałe tury się wypisują.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W03, slajdy 16–26 i 31–33" pojecie="Typy pętli: licznikowe, z wartownikiem, warunkowe">
+Na wykładzie: pętla licznikowa to ta, której „używamy, gdy znamy liczbę powtórzeń”. Pętla z wartownikiem „działa do momentu spotkania określonej wartości”, a wartownik „może być jedną wartością lub przedziałem”. Pętla warunkowa to przykład z oszczędzaniem: ile lat trzeba odkładać pieniądze przy stałym oprocentowaniu. Pętla nieskończona „nigdy się nie zatrzymuje” i „zwykle traktujemy ją jako błąd”. Slajdy 25–26 pokazują, że ten sam program da się zapisać pętlami `for`, `while` i `do-while`. `break` przerywa pętlę (przykład: sumowanie 1 + 2 + 3 + …, aż suma przekroczy 100), a `continue` kończy bieżący obrót.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-4/poziom-trudnosci"
+  typ="uzupelnij"
+  poziom={2}
+  testy={[
+    { wejscie: "2\n", oczekiwane: "Wybrany poziom: 2", nieOczekiwane: ["Niepoprawny"], opis: "od razu 2" },
+    { wejscie: "5\n0\n3\n", oczekiwane: ["Niepoprawny wybór.", "Niepoprawny wybór.", "Wybrany poziom: 3"], opis: "5, 0, potem 3" },
+    { wejscie: "4\n1\n", oczekiwane: ["Niepoprawny wybór.", "Wybrany poziom: 1"], opis: "4, potem 1" },
+  ]}
+  wymagania={{ zawiera: ["while"] }}
+>
+Pętla z wartownikiem do sprawdzania danych. Program pyta o poziom trudności od 1 do 3. Dopóki gracz wpisuje coś spoza zakresu, wypisuje „Niepoprawny wybór.” i pyta jeszcze raz. Dopisz tę pętlę.
+
+<Podpowiedz>
+„Spoza zakresu 1–3” to `poziom < 1 || poziom > 3`. W ciele pętli wypisz komunikat i wczytaj poziom jeszcze raz.
+</Podpowiedz>
+
+<Dlaczego>
+Wartownikiem jest tu przedział: pętla kończy się dopiero wtedy, gdy wartość do niego trafi. Gdy gracz od razu wpisze dobrą liczbę, ciało nie wykona się ani razu.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Gracz wpisuje kolejne liczby, a 0 kończy wczytywanie. Jaki to rodzaj pętli?"
+    odpowiedzi={["Licznikowa", "Z wartownikiem", "Nieskończona"]}
+    poprawna={1}
+    wyjasnienie="Pętla działa do napotkania określonej wartości (0), czyli wartownika."
+  />
+  <Pytanie
+    pytanie="Co robi continue w pętli?"
+    odpowiedzi={["Kończy całą pętlę", "Pomija resztę bieżącego obrotu", "Wraca na początek programu"]}
+    poprawna={1}
+    wyjasnienie="continue przechodzi od razu do następnego obrotu. Pętlę przerywa break."
+  />
+</Quiz>

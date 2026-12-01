@@ -1,0 +1,95 @@
+---
+title: Próbny test
+nav: Próbny test
+description: Cztery programy jak na teście, z automatycznym sprawdzaniem. Funkcja na tablicy, liczenie słów, macierz symetryczna i klasa Zegar.
+czas: 60
+---
+
+<Cel>Napisać samodzielnie cztery programy łączące materiał z kilku lekcji, w czasie około godziny.</Cel>
+
+Spróbuj bez podpowiedzi i bez zaglądania do lekcji. Każde zadanie łączy co najmniej dwa tematy. Testy sprawdzają też przypadki brzegowe, więc czytaj treść uważnie.
+
+## 1. Wyniki powyżej progu (funkcje i tablice)
+
+<Cwiczenie
+  plik="lekcja-10/test-funkcja"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "5 12 8 20 3 9\n8\n", oczekiwane: "Powyżej progu: 3", opis: "próg 8" },
+    { wejscie: "1 1 1 1 1 1\n1\n", oczekiwane: "Powyżej progu: 0", opis: "równe progowi się nie liczą" },
+    { wejscie: "-5 -2 0 4 7 -9\n-3\n", oczekiwane: "Powyżej progu: 4", opis: "liczby ujemne" },
+  ]}
+  wymagania={{ zawiera: ["int ilePowyzej", "return"] }}
+>
+Napisz funkcję `ilePowyzej(t, rozmiar, prog)`, która zwraca, ile elementów tablicy jest **większych** od progu. Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Licznik od 0, pętla po tablicy, `if (t[i] > prog)`, a na końcu `return`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Liczba słów (napisy i pętle)
+
+<Cwiczenie
+  plik="lekcja-10/test-slowa"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    { wejscie: "Smok spi w jaskini\n", oczekiwane: "Słowa: 4", opis: "zwykłe zdanie" },
+    { wejscie: "  dwa   slowa \n", oczekiwane: "Słowa: 2", opis: "wiele spacji" },
+    { wejscie: "\n", oczekiwane: "Słowa: 0", opis: "pusta linia" },
+    { wejscie: "jedno\n", oczekiwane: "Słowa: 1", opis: "jedno słowo" },
+  ]}
+  wymagania={{ zawiera: ["getline", "for"] }}
+>
+Program wczytuje całą linię i liczy w niej słowa. Słowa oddzielają spacje, ale spacji może być kilka obok siebie, także na początku i na końcu linii. Wypisz „Słowa: N”.
+
+<Podpowiedz>
+Nie licz spacji, tylko początki słów. Słowo zaczyna się tam, gdzie znak nie jest spacją, a poprzedni znak był spacją albo to początek napisu.
+</Podpowiedz>
+</Cwiczenie>
+
+## 3. Macierz symetryczna (tablice 2D)
+
+<Cwiczenie
+  plik="lekcja-10/test-macierz"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1 2 3\n2 5 6\n3 6 9\n", oczekiwane: ["Przekątna: 15", "Symetryczna"], nieOczekiwane: ["Niesymetryczna"], opis: "symetryczna" },
+    { wejscie: "1 0 0\n7 1 0\n0 0 1\n", oczekiwane: ["Przekątna: 3", "Niesymetryczna"], opis: "jedna różnica" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program wczytuje macierz 3 × 3. Wypisz sumę elementów na przekątnej („Przekątna: S”), a pod spodem „Symetryczna”, gdy `t[w][k] == t[k][w]` dla wszystkich par, albo „Niesymetryczna”.
+
+<Podpowiedz>
+Symetrię sprawdzaj zmienną `bool`, która zaczyna od `true` i zmienia się na `false` przy pierwszej różnicy.
+</Podpowiedz>
+</Cwiczenie>
+
+## 4. Zegar w grze (klasy i formatowanie)
+
+<Cwiczenie
+  plik="lekcja-10/test-zegar"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    { wejscie: "23 30 45\n", oczekiwane: "23:30\n00:15", opis: "przez północ" },
+    { wejscie: "7 5 0\n", oczekiwane: "07:05\n07:05", opis: "zera z przodu" },
+    { wejscie: "0 0 1500\n", oczekiwane: "00:00\n01:00", opis: "ponad doba" },
+  ]}
+  wymagania={{ zawiera: ["class Zegar", "private:", "setw"] }}
+>
+Napisz klasę `Zegar` z prywatnym polem `minuty` (minuty od północy, od 0 do 1439), konstruktorem `Zegar(int godziny, int noweMinuty)` i metodami:
+
+- `dodajMinuty(int ile)`: po 23:59 zegar wraca do 00:00,
+- `pokaz()`: wypisuje czas jako `GG:MM` z zerami z przodu, np. `07:05`, i kończy linię (`endl`).
+
+Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Doba ma 1440 minut, więc `(minuty + ile) % 1440` zawija czas. Godziny to `minuty / 60`, a minuty `minuty % 60`. Zera z przodu da `setfill('0')` razem z `setw(2)`.
+</Podpowiedz>
+</Cwiczenie>

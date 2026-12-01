@@ -1,0 +1,31 @@
+---
+title: Scenariusz zajęć
+nav: Scenariusz zajęć
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu.
+czas: 3
+dlaProwadzacego: true
+---
+
+<Ramka tytul="Dla prowadzącego">
+Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
+</Ramka>
+
+## Na sali
+
+| część | co robimy |
+|---|---|
+| Tablice 2D | pixel art: sala maluje obrazek, a kod zmienia się na żywo. Pytanie: „który indeks to wiersz?” |
+| Przetwarzanie | punkty drużyn: suma wiersza a suma kolumny, czyli która pętla jest zewnętrzna |
+| Macierze | mnożenie krok po kroku na komponencie, zasada wymiarów |
+| Funkcje matematyczne | odległość do wroga, potem okrąg: dlaczego radiany |
+| Ćwiczenia | 1–5 z zestawu końcowego |
+
+## Do domu
+
+Ćwiczenia 6–8, boss „Mapa lochu” i dwa zadania domowe.
+
+## Na co uważać
+
+- **Kolejność indeksów:** `[wiersz][kolumna]`. Zamiana indeksów to najczęstszy błąd i często nie daje błędu kompilacji, tylko dziwne liczby.
+- **`^` to nie potęga.** Kompilator przyjmie `x ^ 2` bez ostrzeżenia.
+- **Rozmiary tablic** podajemy jako stałe. Tablica z rozmiarem wczytanym z klawiatury działa w Dev-C++, ale nie jest standardem C++.

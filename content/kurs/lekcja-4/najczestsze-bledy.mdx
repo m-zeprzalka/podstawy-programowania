@@ -1,0 +1,73 @@
+---
+title: Najczęstsze błędy w pętlach
+nav: Najczęstsze błędy
+description: Pętla, która nigdy się nie kończy, średnik po for i pomyłka o jeden. Każdy błąd z przykładem i poprawką.
+czas: 8
+---
+
+<Cel>Rozpoznawać i poprawiać najczęstsze błędy w pętlach.</Cel>
+
+<Sciaga>
+
+| błąd | ✗ | ✓ |
+|---|---|---|
+| brak zmiany zmiennej | `while (i < 10) { cout << i; }` | dopisz `i++;` |
+| średnik po `for` albo `while` | `for (…);` | `for (…)` |
+| puste ciało | `while (i < 10) {} { i++; }` | `while (i < 10) { i++; }` |
+| pomyłka o jeden | `i < 10` zamiast `i <= 10` | sprawdź pierwszy i ostatni obrót |
+| brak średnika w `do-while` | `} while (x > 0)` | `} while (x > 0);` |
+
+</Sciaga>
+
+## Pętla, która się nie kończy
+
+Gdy w ciele nic nie zmienia zmiennej z warunku, warunek zostaje prawdziwy na zawsze. Program się zawiesza. W naszym edytorze zatrzyma go limit czasu, a w zwykłej konsoli trzeba go przerwać (Ctrl+C).
+
+<ZnajdzBlad
+  plik="lekcja-4/brak-zmiany"
+  zlaLinia={[7, 8, 9, 10]}
+  wyjasnienie="W ciele pętli nic nie zmienia zmiennej runda, więc warunek runda <= 3 jest zawsze prawdziwy. Brakuje runda++."
+  poziom={1}
+  testy={[{ oczekiwane: "Runda 1\nRunda 2\nRunda 3\nKoniec walki.", tryb: "dokladnie" }]}
+>
+Walka miała mieć 3 rundy, a program wypisuje „Runda 1” bez końca. Kliknij linię, w której powinna być zmiana, albo samą pętlę, i popraw kod.
+
+<Dlaczego>
+Pętla potrzebuje zmiany, dzięki której warunek kiedyś stanie się fałszywy. Po dopisaniu `runda++;` w ciele `runda` rośnie do 4 i pętla się kończy.
+</Dlaczego>
+</ZnajdzBlad>
+
+## Średnik po for
+
+Średnik zaraz po nawiasie pętli tworzy pustą instrukcję: pętla kręci się „na pusto”, a blok w klamrach pod spodem wykonuje się tylko raz, już po pętli. To ten sam błąd co średnik po `if`.
+
+<ZnajdzBlad
+  plik="lekcja-4/srednik-po-for"
+  zlaLinia={7}
+  wyjasnienie="Średnik po nawiasie for kończy pętlę. Blok z zloto += 10 nie jest jej ciałem i wykonuje się tylko raz."
+  poziom={2}
+  testy={[{ oczekiwane: "Złoto po 5 dniach: 50", tryb: "dokladnie" }]}
+>
+Przez 5 dni bohater zbiera po 10 sztuk złota, a program pokazuje tylko 10.
+
+<Dlaczego>
+Dla kompilatora to `for (…) ;` i osobny blok `{ zloto += 10; }`. Pętla wykonuje pustą instrukcję 5 razy, a blok raz. Po usunięciu średnika blok wraca do pętli.
+</Dlaczego>
+</ZnajdzBlad>
+
+## Pomyłka o jeden
+
+Najczęstszy błąd w pętlach licznikowych to jeden obrót za dużo albo za mało: `<` zamiast `<=`, start od 0 zamiast od 1. Zawsze sprawdź **pierwszy i ostatni obrót**: od jakiej wartości pętla zaczyna i na jakiej kończy.
+
+<NaWykladzie slajd="W03, slajdy 27–28" pojecie="Najczęstsze błędy">
+Lista z wykładu: „koniec linii przed ciałem pętli” (średnik po `for` albo `while`), „puste ciało” (`{}` zaraz po warunku), „zapomniany średnik” w `do-while` oraz „pętla nieskończona: brak zwiększania zmiennej i”. Średnik lub puste `{}` po `while (…)` też dają pętlę nieskończoną, bo blok, który zmienia `i`, nie należy już do pętli.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co się stanie z pętlą while (x < 10) { cout << x; }, gdy x = 0?"
+    odpowiedzi={["Wypisze 0 i się skończy", "Będzie działać bez końca", "Nie wykona się ani razu"]}
+    poprawna={1}
+    wyjasnienie="Nic w ciele nie zmienia x, więc warunek 0 < 10 jest zawsze prawdziwy."
+  />
+</Quiz>

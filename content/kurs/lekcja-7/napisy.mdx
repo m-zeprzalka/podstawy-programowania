@@ -1,0 +1,94 @@
+---
+title: Napisy (string)
+nav: Napisy
+description: Typ string przechowuje imię, zaklęcie albo całe zdanie. Długość napisu, znak na wybranej pozycji i sklejanie napisów.
+czas: 14
+---
+
+<Cel>Tworzyć napisy typu `string`, odczytywać ich znaki, długość i sklejać je.</Cel>
+
+<Pojecia
+  lista={[
+    ["napis, łańcuch znaków", "string"],
+    ["długość napisu", "length"],
+    ["konkatenacja (sklejanie)", "concatenation"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `#include <string>` | biblioteka z typem `string` |
+| `string imie = "Aria";` | napis w **podwójnym** cudzysłowie |
+| `imie.length()` lub `imie.size()` | długość: 4 |
+| `imie[0]` | pierwszy znak: `'A'` |
+| `imie.at(i)` | znak `i`, ze sprawdzeniem zakresu |
+| `imie[imie.length() - 1]` | ostatni znak |
+| `a + b`, `a += b` | sklejanie |
+| `"Ala" + "kot"` | **błąd**: dwa literały bez `string` |
+
+</Sciaga>
+
+## Rząd znaków
+
+Napis typu `string` to rząd znaków z indeksami **od 0**, tak jak tablica. `imie[0]` to pierwszy znak, a ostatni ma indeks `imie.length() - 1`. Długość podają `length()` i `size()`, które działają tak samo.
+
+Do znaku można dostać się na dwa sposoby. `imie[i]` działa szybko, ale nie sprawdza zakresu, tak jak tablica. `imie.at(i)` sprawdza zakres i zatrzymuje program, gdy indeks wychodzi poza napis.
+
+Wpisz imię i kliknij szuflady. Sprawdź też słowo z polską literą:
+
+<StringIndeksy />
+
+Polskie litery w kodowaniu UTF-8 zajmują **dwa bajty**, a `length()` liczy bajty. `"Żmija".length()` to 6, a nie 5. W zadaniach, które liczą znaki, używaj słów bez polskich liter.
+
+## Sklejanie
+
+Znak `+` skleja napisy, a `+=` dopisuje na końcu. Przynajmniej jedna strona `+` musi być typu `string`. Dwa teksty w cudzysłowie, np. `"Witaj, " + "bohaterze"`, to nie są stringi, więc C++ ich nie sklei.
+
+<Program plik="lekcja-7/napisy" />
+
+<Przewidz
+  plik="lekcja-7/przewidz-napisy"
+  wynik={"5 Si"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+Po dopisaniu `"i"` napis to `Smoki`, czyli 5 znaków. `s[0]` to `S`, a `s[s.length() - 1]`, czyli `s[4]`, to `i`.
+</Dlaczego>
+</Przewidz>
+
+<ZnajdzBlad
+  plik="lekcja-7/literaly"
+  zlaLinia={8}
+  wyjasnienie="Dwa literały w cudzysłowie nie są typu string, więc nie da się ich skleić znakiem +. Wystarczy jeden wspólny tekst albo string po jednej stronie +."
+  poziom={2}
+  testy={[{ oczekiwane: "Witaj, bohaterze Aria", tryb: "dokladnie" }]}
+>
+Program się nie kompiluje. Znajdź linię z błędem i popraw ją.
+
+<Dlaczego>
+`"Witaj, "` i `"bohaterze "` to zwykłe teksty, a nie obiekty `string`. Operator `+` działa dla stringów. Dlatego `powitanie + imie` w następnej linii jest w porządku, bo `powitanie` to już `string`.
+</Dlaczego>
+</ZnajdzBlad>
+
+<NaWykladzie slajd="W06, slajdy 12–19" pojecie="String, konkatenacja">
+Na wykładzie `string` „jest to łańcuch znaków”, który „nie zachowuje się jak typ prosty (np. char czy int) i jest traktowany jak obiekt”. Do znaku na wybranej pozycji dostajemy się „operatorem znanym z tablic [ ]” albo metodą `at()`. Konkatenacja (złączenie) to operator „+” lub „+=”, a „zabronione jest bezpośrednie łączenie łańcuchów znaków”, czyli dwóch tekstów w cudzysłowie.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie={"Ile wynosi string(\"Smok\").length()?"}
+    odpowiedzi={["3", "4", "5"]}
+    poprawna={1}
+    wyjasnienie="S, m, o, k: 4 znaki. Indeksy to 0–3."
+  />
+  <Pytanie
+    pytanie="Który zapis da ostatni znak napisu s?"
+    odpowiedzi={["s[s.length()]", "s[s.length() - 1]", "s[-1]"]}
+    poprawna={1}
+    wyjasnienie="Indeksy liczymy od 0, więc ostatni ma numer length() − 1."
+  />
+</Quiz>

@@ -1,0 +1,99 @@
+---
+title: Enkapsulacja, gettery i settery
+nav: Enkapsulacja
+description: Życie bohatera nie może spaść poniżej zera. Pola prywatne, metody get i set oraz rysunek klasy z plusami i minusami.
+czas: 14
+---
+
+<Cel>Ukrywać pola w sekcji `private` i zmieniać je tylko przez metody, które pilnują zasad.</Cel>
+
+<Pojecia
+  lista={[
+    ["enkapsulacja (hermetyzacja)", "encapsulation"],
+    ["pole prywatne", "private field"],
+    ["getter", "getter"],
+    ["setter", "setter"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `private:` | to, co jest niżej, widać **tylko w metodach klasy** |
+| `int getZycie() { return zycie; }` | getter: odczyt pola |
+| `void setZycie(int z) { … }` | setter: zmiana pola ze sprawdzeniem |
+| `aria.zycie = -5;` przy polu prywatnym | **błąd kompilacji** |
+| `+` / `-` w rysunku klasy | publiczne / prywatne |
+
+</Sciaga>
+
+## Strażnik pola
+
+Gdy pole `zycie` jest publiczne, każdy fragment programu może wpisać tam cokolwiek, np. −32. **Enkapsulacja** polega na ukryciu pól w sekcji `private:` i udostępnieniu metod, które pilnują zasad:
+
+- **getter** (`getZycie()`) zwraca wartość pola,
+- **setter** (`setZycie(int noweZycie)`) zmienia pole, ale najpierw sprawdza wartość. Ujemne życie zamienia na 0.
+
+Pola prywatne widzą tylko metody tej samej klasy. Próba `aria.zycie = 50;` w `main` kończy się błędem kompilacji „is private within this context”.
+
+<Program plik="lekcja-9/enkapsulacja" />
+
+Przełączaj `+` i `-` przy polach i metodach, dodaj get i set i sprawdź, co powie kompilator:
+
+<DiagramKlasy />
+
+<ZnajdzBlad
+  plik="lekcja-9/prywatne-pole"
+  zlaLinia={43}
+  wyjasnienie="Pole zycie jest prywatne, więc main nie może go zmienić bezpośrednio. Trzeba użyć settera: aria.setZycie(50);."
+  poziom={1}
+  testy={[{ oczekiwane: "Życie: 50", tryb: "dokladnie" }]}
+>
+Program się nie kompiluje. Znajdź linię z błędem i popraw ją bez zmieniania klasy.
+
+<Dlaczego>
+Klasa sama decyduje, jak można zmieniać jej pola. `setZycie` sprawdza wartość, a bezpośredni zapis do pola by to ominął. Dlatego kompilator go blokuje.
+</Dlaczego>
+</ZnajdzBlad>
+
+<NaWykladzie slajd="Kod z wykładu: rectangleEncapsulation.cpp, rectangleEncapsulationGetSet.cpp" pojecie="Enkapsulacja, gettery i settery">
+W przykładzie z wykładu klasa `Rectangle` ma pola `a` i `b` w sekcji `private:`, a konstruktory i metodę `area()` w sekcji `public:`. Druga wersja dodaje metody `getA()`, `getB()`, `setA()` i `setB()`, a `main` po ich użyciu wypisuje „After changing values:”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-9/skarbiec"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "100 30\n", oczekiwane: "W skarbcu: 70", nieOczekiwane: ["Za mało"], opis: "wpłata 100, wypłata 30" },
+    { wejscie: "20 50\n", oczekiwane: ["Za mało złota w skarbcu.", "W skarbcu: 20"], opis: "za duża wypłata" },
+    { wejscie: "40 40\n", oczekiwane: "W skarbcu: 0", opis: "wszystko" },
+  ]}
+  wymagania={{ zawiera: ["class Skarbiec", "private:", "getZloto"] }}
+>
+Napisz klasę `Skarbiec` z prywatnym polem `zloto` (na start 0) i metodami `wplac(int ile)`, `wyplac(int ile)` oraz `getZloto()`. Gdy wypłata jest większa niż stan skarbca, `wyplac` wypisuje „Za mało złota w skarbcu.” i niczego nie zmienia. Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Konstruktor domyślny ustawia `zloto = 0;`. W `wyplac` najpierw `if (ile > zloto)` z komunikatem i `return;`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Pole zycie jest private. Gdzie można go użyć?"
+    odpowiedzi={["Wszędzie", "Tylko w metodach klasy", "Tylko w main"]}
+    poprawna={1}
+    wyjasnienie="Pola prywatne widzą tylko metody tej samej klasy. Z zewnątrz dostęp daje getter i setter."
+  />
+  <Pytanie
+    pytanie="Po co setter, skoro można zrobić pole publiczne?"
+    odpowiedzi={[
+      "Żeby sprawdzić wartość, zanim trafi do pola",
+      "Żeby program działał szybciej",
+      "Bo C++ nie pozwala na pola publiczne",
+    ]}
+    poprawna={0}
+    wyjasnienie="Setter może odrzucić albo poprawić złą wartość, np. ujemne życie."
+  />
+</Quiz>

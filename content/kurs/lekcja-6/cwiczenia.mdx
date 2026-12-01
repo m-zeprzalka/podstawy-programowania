@@ -1,0 +1,143 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Przekątna, cmath, potęga, odbicie obrazka, zwycięska drużyna, ramka mapy, najbliższy wróg i mnożenie macierzy.
+czas: 45
+---
+
+<Cel>Przećwiczyć tablice 2D, macierze i funkcje z `<cmath>`.</Cel>
+
+Przy tablicach 2D zawsze sprawdzaj, **który indeks to wiersz, a który kolumna**, i która pętla jest zewnętrzna.
+
+## 1. Przekątna
+
+<Przewidz
+  plik="lekcja-6/cw-przewidz-przekatna"
+  wynik={"15 7"}
+  poziom={1}
+>
+Pętla dodaje elementy `mapa[i][i]`. Co wypisze program?
+
+<Dlaczego>
+`mapa[i][i]` to przekątna: `mapa[0][0]` = 1, `mapa[1][1]` = 5, `mapa[2][2]` = 9, razem 15. `mapa[2][0]` to ostatni wiersz, pierwsza kolumna: 7.
+</Dlaczego>
+</Przewidz>
+
+## 2. Pierwiastek i potęga
+
+<Przewidz
+  plik="lekcja-6/cw-przewidz-cmath"
+  wynik={"13 8"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`sqrt(16)` to 4, `pow(3, 2)` to 9, razem 13. `abs(-4)` to 4, a 4 · 2 = 8.
+</Dlaczego>
+</Przewidz>
+
+## 3. Pole areny
+
+<ZnajdzBlad
+  plik="lekcja-6/cw-potega"
+  zlaLinia={7}
+  wyjasnienie="Znak ^ w C++ nie jest potęgą, tylko operacją na bitach (XOR). 5 ^ 2 daje 7. Kwadrat to bok * bok albo pow(bok, 2)."
+  poziom={1}
+  testy={[{ oczekiwane: "Pole areny: 25", tryb: "dokladnie" }]}
+>
+Arena jest kwadratem o boku 5, więc pole powinno wynosić 25. Program wypisuje 7.
+
+<Dlaczego>
+W matematyce zapis 5² czasem pisze się jako `5^2`, ale w C++ `^` znaczy coś zupełnie innego. Kompilator nie zgłosi błędu, więc trzeba to po prostu pamiętać.
+</Dlaczego>
+</ZnajdzBlad>
+
+## 4. Odbicie miecza
+
+<Cwiczenie
+  plik="lekcja-6/cw-odbicie"
+  typ="przerob"
+  poziom={2}
+  testy={[{ oczekiwane: "....#.\n######\n....#.\n......", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program rysuje miecz skierowany w prawo. Przerób go tak, żeby rysował miecz odbity w poziomie, czyli skierowany w lewo. Tablicy nie zmieniaj, zmień tylko pętle.
+
+<Podpowiedz>
+Odbicie w poziomie to wypisanie każdego wiersza od końca: pętla po kolumnach od `KOLUMNY - 1` do 0.
+</Podpowiedz>
+
+<Dlaczego>
+Tak działa „Odbij w poziomie” w programie graficznym: wiersze zostają na miejscu, a kolejność pikseli w każdym wierszu się odwraca.
+</Dlaczego>
+</Cwiczenie>
+
+## 5. Zwycięska drużyna
+
+<Cwiczenie
+  plik="lekcja-6/cw-zwyciezca"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Wygrywa drużyna 3 z wynikiem 26", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for", "punkty["] }}
+>
+Tablica zawiera punkty 4 drużyn w 3 rundach (wiersz = drużyna). Policz sumę punktów każdej drużyny i wypisz zwycięzcę: „Wygrywa drużyna N z wynikiem S”. Drużyny numerujemy od 1.
+
+<Podpowiedz>
+To suma wiersza i szukanie maksimum z lekcji 5 naraz. Zapamiętuj najlepszy wynik i indeks drużyny, a przy wypisywaniu dodaj 1 do indeksu.
+</Podpowiedz>
+</Cwiczenie>
+
+## 6. Ramka mapy
+
+<Cwiczenie
+  plik="lekcja-6/cw-ramka"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "########\n#......#\n#......#\n#......#\n########", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["mapa[", "for"] }}
+>
+Wypełnij tablicę znaków `mapa[5][8]`: na brzegach `#`, w środku `.`. Potem wypisz ją wiersz po wierszu.
+
+<Podpowiedz>
+Pole leży na brzegu, gdy spełnia choć jeden warunek: pierwszy lub ostatni wiersz, pierwsza lub ostatnia kolumna: `w == 0 || w == WIERSZE - 1 || k == 0 || k == KOLUMNY - 1`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 7. Najbliższy wróg
+
+<Cwiczenie
+  plik="lekcja-6/cw-najblizszy-wrog"
+  typ="napisz"
+  poziom={3}
+  testy={[{ oczekiwane: "Najbliższy wróg: indeks 1, odległość 1.41421", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["sqrt", "for"] }}
+>
+Tablica `wrogowie[4][2]` zawiera pozycje 4 wrogów: każdy wiersz to para `{x, y}`. Bohater stoi w punkcie (0, 0). Znajdź najbliższego wroga i wypisz: „Najbliższy wróg: indeks I, odległość D”, gdzie I to numer wiersza w tablicy, liczony od 0.
+
+<Podpowiedz>
+Odległość wroga `i` od punktu (0, 0) to `sqrt(wrogowie[i][0] * wrogowie[i][0] + wrogowie[i][1] * wrogowie[i][1])`. Dalej tak jak szukanie minimum.
+</Podpowiedz>
+</Cwiczenie>
+
+## 8. Mnożenie macierzy 2 × 2
+
+<Cwiczenie
+  plik="lekcja-6/cw-mnozenie"
+  typ="uzupelnij"
+  poziom={3}
+  testy={[
+    { wejscie: "1 2 3 4\n5 6 7 8\n", oczekiwane: "19 22\n43 50", opis: "przykład z modułu" },
+    { wejscie: "1 0 0 1\n4 7 2 9\n", oczekiwane: "4 7\n2 9", opis: "macierz jednostkowa razy b" },
+  ]}
+  wymagania={{ zawiera: ["*"] }}
+>
+Program wczytuje dwie macierze 2 × 2 i wypisuje ich iloczyn, ale samo mnożenie jest puste. Dopisz trzecią pętlę.
+
+<Dlaczego>
+Mnożenie przez macierz jednostkową niczego nie zmienia, tak jak mnożenie liczby przez 1. Drugi test to sprawdza.
+</Dlaczego>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: mapę lochu.

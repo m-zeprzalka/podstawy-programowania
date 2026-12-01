@@ -1,0 +1,108 @@
+---
+title: Pętla for
+nav: for
+description: Pasek życia i kolejne tury walki. Pętla, w której początek, warunek i krok stoją w jednej linii.
+czas: 12
+---
+
+<Cel>Pisać pętlę `for` z licznikiem i wiedzieć, ile razy się wykona.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `for (int i = 0; i < 5; i++) { … }` | 5 obrotów: `i` = 0, 1, 2, 3, 4 |
+| `for (int i = 1; i <= 5; i++)` | 5 obrotów: `i` = 1, 2, 3, 4, 5 |
+| `i += 2` | krok co 2 |
+| `i--` | odliczanie w dół |
+| środkowa część | warunek: pętla działa, **dopóki** jest prawdziwy |
+
+</Sciaga>
+
+## Trzy części w jednej linii
+
+Gdy wiadomo, ile razy coś powtórzyć, najwygodniejsza jest pętla **`for`**. W nawiasie ma trzy części oddzielone średnikami:
+
+```cpp
+for (int i = 0; i < 10; i++)
+{
+    // ciało
+}
+```
+
+1. **początek** `int i = 0`: wykonuje się raz, przed pętlą,
+2. **warunek** `i < 10`: sprawdzany przed każdym obrotem. Pętla działa, **dopóki** jest prawdziwy,
+3. **krok** `i++`: wykonuje się po każdym obrocie.
+
+To to samo co `while` z licznikiem, tylko zapisane w jednej linii. Ustaw życie bohatera i zobacz, jak `for` rysuje pasek:
+
+<SchematBlokowy program="for" />
+
+## Ile obrotów?
+
+- `for (int i = 0; i < n; i++)` wykona się **n** razy (od 0 do n−1),
+- `for (int i = 1; i <= n; i++)` też **n** razy (od 1 do n). Liczby „od 1 do n” wymagają `<=`,
+- `i += 2` liczy co dwa, a `i--` w dół.
+
+<Program plik="lekcja-4/parzyste-tury" />
+
+<Przewidz
+  plik="lekcja-4/przewidz-for"
+  wynik={"10 5 0"}
+  poziom={1}
+>
+Pętla liczy w dół co 5. Co wypisze?
+
+<Dlaczego>
+Start od 10, warunek `i >= 0`, krok `i -= 5`: 10, 5, 0. Następna wartość to −5, a ona nie spełnia warunku.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W03, slajdy 12–15" pojecie="Pętla for">
+Na wykładzie składnia `for` ma trzy części: start, warunek i krok („zacznij od start, zmieniaj wartość zmiennej o wielkość kroku”). Przykład (`ForLoopOddEvenNumbers.cpp`) wypisuje kolejne liczby i liczby parzyste (krok `i+=2`).
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-4/pasek-hp"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "4\n", oczekiwane: "[####------]", opis: "4 punkty" },
+    { wejscie: "0\n", oczekiwane: "[----------]", opis: "0 punktów" },
+    { wejscie: "10\n", oczekiwane: "[##########]", opis: "10 punktów" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Narysuj pasek życia o długości 10: tyle znaków `#`, ile punktów życia, a resztę wypełnij znakami `-`. Dla 4 punktów:
+
+```text
+[####------]
+```
+
+<Podpowiedz>
+Potrzebujesz dwóch pętli jedna po drugiej: pierwsza wypisuje `#` od 0 do `zycie`, druga `-` od `zycie` do 10.
+</Podpowiedz>
+
+<Dlaczego>
+Pierwsza pętla wykona się `zycie` razy, a druga `10 - zycie` razy, więc razem zawsze wychodzi 10 znaków. Przy 0 punktach pierwsza pętla nie wykona się ani razu.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile razy wykona się for (int i = 0; i < 4; i++)?"
+    odpowiedzi={["3", "4", "5"]}
+    poprawna={1}
+    wyjasnienie="i przyjmuje wartości 0, 1, 2, 3, czyli 4 obroty."
+  />
+  <Pytanie
+    pytanie="Co znaczy środkowa część pętli for, np. i < 10?"
+    odpowiedzi={[
+      "Pętla działa, dopóki ten warunek jest prawdziwy",
+      "Pętla kończy się, gdy ten warunek jest prawdziwy",
+      "To liczba obrotów",
+    ]}
+    poprawna={0}
+    wyjasnienie="Warunek jest sprawdzany przed każdym obrotem. Gdy staje się fałszywy, pętla się kończy."
+  />
+</Quiz>

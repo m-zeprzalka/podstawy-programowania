@@ -1,0 +1,60 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Znaki, napisy, funkcje znakowe i formatowanie na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o znakach i napisach.</Cel>
+
+<Sciaga tytul="Znaki">
+
+| zapis | co znaczy |
+|---|---|
+| `char c = 'A';` | jeden znak, pojedynczy cudzysłów |
+| `(int)c`, `(char)66` | kod znaku, znak z kodu |
+| `c - 'A'` | numer litery w alfabecie (od 0) |
+| `'A' + (n + k) % 26` | przesunięcie z zawinięciem (Cezar) |
+| `\n \t \" \\` | znaki specjalne |
+| `isdigit`, `isalpha`, `isupper`, `islower` | pytania o znak (`<cctype>`) |
+| `toupper`, `tolower` | zmiana wielkości litery |
+
+</Sciaga>
+
+<Sciaga tytul="Napisy i formatowanie">
+
+| zapis | co znaczy |
+|---|---|
+| `string s = "Smok";` | napis (`<string>`) |
+| `s.length()`, `s.size()` | długość w bajtach (polska litera = 2) |
+| `s[i]`, `s.at(i)` | znak `i` (`at` sprawdza zakres) |
+| `a + b`, `a += b` | sklejanie (nie dwa literały!) |
+| `a == b`, `a < b` | porównanie jak w słowniku |
+| `cin >> s;` | jedno słowo |
+| `getline(cin, s);` | cała linia |
+| `setw(n)` | szerokość pola, tylko najbliższy element (`<iomanip>`) |
+| `left`, `right` | wyrównanie |
+| `fixed << setprecision(2)` | dwie cyfry po przecinku |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["białe znaki", "whitespace"],
+    ["długość napisu", "length"],
+    ["kod ASCII", "ASCII code"],
+    ["konkatenacja (sklejanie)", "concatenation"],
+    ["napis, łańcuch znaków", "string"],
+    ["palindrom", "palindrome"],
+    ["rzutowanie", "cast"],
+    ["szerokość pola", "field width"],
+    ["szyfr Cezara", "Caesar cipher"],
+    ["wyrównanie", "alignment"],
+    ["znak", "character"],
+    ["znak specjalny", "escape sequence"],
+  ]}
+/>

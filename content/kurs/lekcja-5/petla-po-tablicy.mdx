@@ -1,0 +1,78 @@
+---
+title: Pętla po tablicy
+nav: Pętla po tablicy
+description: Wczytywanie łupu do tablicy, wypisywanie, suma, średnia i kopiowanie. Każda z tych operacji to pętla for po indeksach.
+czas: 12
+---
+
+<Cel>Przechodzić pętlą przez wszystkie elementy tablicy: wczytywać je, wypisywać, sumować i kopiować.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `for (int i = 0; i < ROZMIAR; i++)` | przejdź przez wszystkie szuflady |
+| `cin >> lup[i];` | wczytaj do szuflady `i` |
+| `cout << lup[i] << " ";` | wypisz szufladę `i` |
+| `suma += lup[i];` | dodaj szufladę do sumy (suma zaczyna od 0) |
+| `kopia[i] = lup[i];` | kopiuj element po elemencie |
+| `kopia = lup;` | **błąd**: tablic nie da się przypisać |
+
+</Sciaga>
+
+## Jedna pętla, wiele szuflad
+
+Prawie wszystko, co robimy z tablicą, robimy **pętlą `for` po indeksach**: od 0, dopóki `i < ROZMIAR`. W każdym obrocie `lup[i]` to kolejna szuflada.
+
+- **wczytywanie:** `cin >> lup[i];`,
+- **wypisywanie:** `cout << lup[i] << " ";`,
+- **suma:** zmienna `suma` zaczyna od 0, a w każdym obrocie `suma += lup[i];`,
+- **średnia:** suma podzielona przez liczbę elementów. Uwaga na dzielenie całkowite z lekcji 2: `static_cast<double>(suma) / ROZMIAR`,
+- **kopiowanie:** `kopia = lup;` się nie skompiluje. Kopiujemy element po elemencie: `kopia[i] = lup[i];`.
+
+Zobacz, jak suma rośnie szuflada po szufladzie:
+
+<Tablica operacja="suma" />
+
+<Program plik="lekcja-5/wczytaj-lup" podpowiedzKonsoli="Kliknij „Uruchom” i wpisz pięć wartości przedmiotów." />
+
+<NaWykladzie slajd="W04, slajdy 12–16" pojecie="Przetwarzanie tablic">
+Na wykładzie przetwarzanie tablic to: pobranie wartości od użytkownika (`cin >> elements[i]` w pętli), drukowanie tablicy, wypełnienie wartościami losowymi (`elements[i] = rand() % 100;`), kopiowanie („przypisanie arrayTwo = arrayOne jest niedozwolone”, więc kopiujemy w pętli) i sumowanie elementów (`sum += arrayOne[i];`).
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-5/srednie-obrazenia"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "10 7 8 12 9\n", oczekiwane: "Średnie obrażenia: 9.2", opis: "10, 7, 8, 12, 9" },
+    { wejscie: "5 5 5 5 6\n", oczekiwane: "Średnie obrażenia: 5.2", opis: "5, 5, 5, 5, 6" },
+    { wejscie: "4 4 4 4 4\n", oczekiwane: "Średnie obrażenia: 4", opis: "same czwórki" },
+  ]}
+  wymagania={{ zawiera: ["for", "["] }}
+>
+Bohater zadał 5 ciosów. Program wczytuje obrażenia do tablicy, liczy sumę i wypisuje średnią z ułamkiem: „Średnie obrażenia: 9.2”.
+
+<Podpowiedz>
+Dwie pętle: pierwsza wczytuje `obrazenia[i]`, druga dodaje je do `suma`. Średnia: `static_cast<double>(suma) / CIOSY`.
+</Podpowiedz>
+
+<Dlaczego>
+Suma 46 podzielona przez 5 to 9,2. Gdyby dzielić liczby całkowite, wyszłoby 9. Rzutowanie na `double` zachowuje ułamek.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Od jakiej wartości zaczyna zmienna suma przed pętlą sumującą?"
+    odpowiedzi={["Od 0", "Od pierwszego elementu tablicy", "Od 1"]}
+    poprawna={0}
+    wyjasnienie="Suma zaczyna od 0, a pętla dodaje do niej każdy element, także pierwszy."
+  />
+  <Pytanie
+    pytanie="Jak skopiować tablicę a do tablicy b o tym samym rozmiarze?"
+    odpowiedzi={["b = a;", "W pętli: b[i] = a[i];", "Nie da się"]}
+    poprawna={1}
+    wyjasnienie="Tablic nie da się przypisać znakiem =. Kopiujemy element po elemencie."
+  />
+</Quiz>

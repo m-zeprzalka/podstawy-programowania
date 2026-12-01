@@ -1,0 +1,81 @@
+---
+title: "Boss: mapa lochu"
+nav: "Boss: mapa lochu"
+description: Bohater chodzi po mapie ze znaków komendami w, a, s, d, zbiera skarby i szuka wyjścia. Tablica 2D znaków, pętla z wartownikiem, switch i odległość z cmath.
+czas: 35
+---
+
+<Cel>Napisać prostą grę na tablicy 2D: ruch po mapie, kolizje ze ścianami i zbieranie skarbów.</Cel>
+
+## Zadanie
+
+Mapa lochu to tablica znaków 5 × 7: `#` to ściana, `.` podłoga, `@` bohater, `$` skarb, `E` wyjście. Kod startowy ma mapę i pozycję bohatera.
+
+```text
+#######
+#@.$..#
+#.##.$#
+#$...E#
+#######
+```
+
+Program wczytuje komendy po jednym znaku: `w` w górę, `s` w dół, `a` w lewo, `d` w prawo. Kończy, gdy gracz wpisze `q` albo bohater wejdzie na wyjście. Przy każdym ruchu:
+
+1. policz nowe pole (`w` zmniejsza numer wiersza, `d` zwiększa numer kolumny i tak dalej),
+2. jeśli to ściana `#`: wypisz „Ściana!” i nie ruszaj bohatera,
+3. jeśli to skarb `$`: wypisz „Skarb!” i zwiększ licznik skarbów,
+4. jeśli to wyjście `E`: zapamiętaj, że gra się kończy,
+5. przesuń bohatera: na starym polu wpisz `.`, na nowym `@`.
+
+Na końcu wypisz mapę, „Skarby: N” i „Wyjście znalezione!” albo „Odległość do wyjścia: D” (w linii prostej, z `sqrt`).
+
+<Cwiczenie
+  plik="lekcja-6/mapa-lochu"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "d\nd\nd\nq\n",
+      oczekiwane: ["Skarb!", "#...@.#", "Skarby: 1", "Odległość do wyjścia: 2.23607"],
+      nieOczekiwane: ["Ściana!", "Wyjście znalezione!"],
+      opis: "trzy kroki w prawo",
+    },
+    {
+      wejscie: "s\nd\ns\ns\nq\n",
+      oczekiwane: ["Ściana!", "Skarb!", "Ściana!", "#@...E#", "Skarby: 1", "Odległość do wyjścia: 4"],
+      opis: "ściany po drodze",
+    },
+    {
+      wejscie: "d\nd\nd\ns\nd\ns\n",
+      oczekiwane: ["Skarb!", "Skarb!", "#$...@#", "Skarby: 2", "Wyjście znalezione!"],
+      nieOczekiwane: ["Odległość"],
+      opis: "droga do wyjścia",
+    },
+  ]}
+  wymagania={{ zawiera: ["while", "mapa[", "sqrt"] }}
+>
+Zacznij od samego ruchu i wypisania mapy, uruchom program, a potem dodawaj ściany, skarby i wyjście.
+
+<Podpowiedz tytul="Podpowiedź 1: pętla komend">
+```cpp
+char komenda;
+cin >> komenda;
+while (komenda != 'q' && !wyjscie)
+{
+    // ruch…
+    if (!wyjscie)
+    {
+        cin >> komenda;
+    }
+}
+```
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 2: nowe pole">
+Zapisz kandydata na nowe pole w osobnych zmiennych `noweW` i `noweK`. Zmień je w `switch (komenda)`, a dopiero potem sprawdź, co leży w `mapa[noweW][noweK]`. Bohater rusza się tylko wtedy, gdy to nie ściana.
+</Podpowiedz>
+
+<Dlaczego>
+To szkielet każdej gry na kafelkach: mapa to tablica 2D, a ruch to sprawdzenie pola docelowego przed przesunięciem. Ściany dookoła mapy chronią przed wyjściem poza tablicę, bo bohater nigdy nie wejdzie na brzeg. Pętla kończy się na wartowniku `q` albo na wyjściu, więc łączy dwa warunki z lekcji 4.
+</Dlaczego>
+</Cwiczenie>

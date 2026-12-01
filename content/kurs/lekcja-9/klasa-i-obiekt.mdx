@@ -1,0 +1,121 @@
+---
+title: Klasa i obiekt
+nav: Klasa i obiekt
+description: Klasa to przepis, obiekt to konkretny egzemplarz. Pola, metody, sekcja public, dostęp przez kropkę i rysunek klasy.
+czas: 14
+---
+
+<Cel>Definiować klasę z polami i metodami, tworzyć obiekty i odwoływać się do nich przez kropkę.</Cel>
+
+<Pojecia
+  lista={[
+    ["klasa", "class"],
+    ["obiekt", "object"],
+    ["pole (własność)", "field, attribute"],
+    ["metoda", "method"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `class Bohater { … };` | definicja klasy, **średnik** na końcu |
+| `public:` | to, co jest niżej, widać spoza klasy |
+| `string imie;` w klasie | pole: dana, którą ma każdy obiekt |
+| `void przedstawSie() { … }` w klasie | metoda: działanie obiektu |
+| `Bohater aria;` | obiekt klasy `Bohater` |
+| `aria.imie = "Aria";` | pole tego obiektu |
+| `aria.przedstawSie();` | metoda tego obiektu |
+
+</Sciaga>
+
+## Przepis i egzemplarz
+
+**Klasa** to przepis, czyli foremka. Mówi, jakie dane ma każdy bohater (**pola**: imię, życie, atak) i co umie robić (**metody**: przedstawić się, przyjąć obrażenia). **Obiekt** to konkretny bohater zrobiony według przepisu. Z jednej klasy można zrobić dowolnie wiele obiektów, a każdy ma **własne wartości pól**.
+
+```cpp
+class Bohater
+{
+public:
+    string imie;          // pole
+    int zycie;            // pole
+
+    void przedstawSie()   // metoda
+    {
+        cout << "Jestem " << imie << endl;
+    }
+};
+```
+
+- Na końcu klasy stoi **średnik** `};`.
+- `public:` znaczy, że pola i metody są dostępne spoza klasy, np. w `main`.
+- Metoda widzi pola swojego obiektu bez żadnych parametrów: `imie` w `przedstawSie` to imię tego obiektu, na którym metodę wywołano.
+- Do pól i metod obiektu dostajemy się **kropką**: `aria.zycie = 100;`, `aria.przedstawSie();`.
+
+Utwórz kilka obiektów z różnymi wartościami i wywołaj ich metody. Zmienia się tylko ten obiekt, na którym wywołujesz metodę:
+
+<FabrykaObiektow />
+
+<Program plik="lekcja-9/pierwsza-klasa" />
+
+<Przewidz
+  plik="lekcja-9/przewidz-obiekty"
+  wynik={"17 22"}
+  poziom={2}
+>
+Dwie skrzynie to dwa obiekty tej samej klasy. Co wypisze program?
+
+<Dlaczego>
+Każda skrzynia ma własne pole `zloto`. `a.dodaj(7)` zmienia tylko `a`: 10 + 7 = 17. `b.dodaj(a.zloto)` dodaje do `b` wartość 17: 5 + 17 = 22.
+</Dlaczego>
+</Przewidz>
+
+## Rysunek klasy
+
+Klasę opisuje się też rysunkiem: prostokątem z trzema częściami. U góry nazwa klasy, w środku pola, na dole metody, a przy każdym typ po dwukropku. Znak `+` oznacza element publiczny. Tak opisuje klasy prowadząca w komentarzach do przykładów:
+
+```text
+Kolko
+--
++kolor: string
++wielkosc: int
+--
++wyswietlInfo(): void
++skaluj(oIle: double): void
+```
+
+<FabrykaObiektow klasa="Kolko" />
+
+<NaWykladzie slajd="Kod z wykładu: classSquare.cpp, KolkoGraficzne.cpp" pojecie="Klasa, obiekt, metoda">
+W pierwszym przykładzie z wykładu klasa `Square` ma publiczne pole `a` i metodę `area()`, która zwraca `a*a`. W `main` powstają dwa obiekty tej samej klasy, `S1` i `S2`, z różnymi wartościami pola. W przykładzie `KolkoGraficzne.cpp` klasa `Kolko` ma pola `kolor`, `wielkosc` i `kolorObwodki` oraz metody `wyswietlInfo()` i `skaluj(double oIle)`. Pola prowadząca nazywa też „własnościami”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-9/mikstura"
+  typ="napisz"
+  poziom={1}
+  testy={[{ oczekiwane: "Mikstura lecznicza (+20 HP)\nMikstura smocza (+75 HP)", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["class Mikstura", "public:"] }}
+>
+Napisz nad `main` klasę `Mikstura` z publicznymi polami `nazwa` (`string`) i `moc` (`int`) oraz metodą `opis()`, która wypisuje „Mikstura NAZWA (+MOC HP)”. Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Wzoruj się na klasie `Bohater` z programu wyżej. Nie zapomnij o `public:` i o średniku po klamrze klasy.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Mamy dwa obiekty klasy Bohater: aria i borin. Co zmieni aria.zycie = 5;?"
+    odpowiedzi={["Życie obu bohaterów", "Tylko życie obiektu aria", "Wartość w klasie dla przyszłych obiektów"]}
+    poprawna={1}
+    wyjasnienie="Każdy obiekt ma własne pola. Kropka wskazuje, o który obiekt chodzi."
+  />
+  <Pytanie
+    pytanie="Co oznacza + przed polem w rysunku klasy?"
+    odpowiedzi={["Pole liczbowe", "Pole publiczne", "Pole, które się zwiększa"]}
+    poprawna={1}
+    wyjasnienie="+ oznacza element publiczny, dostępny spoza klasy."
+  />
+</Quiz>

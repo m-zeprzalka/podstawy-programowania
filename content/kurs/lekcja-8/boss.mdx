@@ -1,0 +1,65 @@
+---
+title: "Boss: arena 2.0"
+nav: "Boss: arena 2.0"
+description: Arena z lekcji 4 przerobiona na funkcje. pokazPasekHP, wybierzAkcje i nowaTura ze statycznym licznikiem, a walka działa dokładnie tak samo.
+czas: 30
+---
+
+<Cel>Podzielić gotowy program na funkcje tak, żeby działał dokładnie tak samo, ale był czytelniejszy.</Cel>
+
+## Zadanie
+
+Kod startowy to arena z lekcji 4: walka z goblinem w jednym długim `main`. Przerób go na funkcje. **Wynik na ekranie ma się nie zmienić.** Testy są te same co w lekcji 4.
+
+Napisz trzy funkcje i użyj ich w `main`:
+
+1. `void pokazPasekHP(string kto, int zycie)` wypisuje pasek, np. `Bohater ###### 30 HP`,
+2. `int wybierzAkcje()` wypisuje „1. Atak  2. Mikstura: ”, wczytuje wybór i go zwraca,
+3. `int nowaTura()` ma licznik tur jako zmienną `static`. Zwiększa go, wypisuje `--- Tura N ---` i zwraca numer tury.
+
+Takie zmiany, które poprawiają budowę kodu, ale nie zmieniają tego, co program robi, nazywamy **refaktoryzacją**.
+
+<Cwiczenie
+  plik="lekcja-8/arena-2"
+  typ="przerob"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "1\n1\n1\n1\n",
+      oczekiwane: ["--- Tura 1 ---", "Bohater ###### 30 HP", "Zadajesz 8 obrażeń.", "Goblin zadaje 6 obrażeń.", "--- Tura 4 ---", "Wygrana w turze 4!"],
+      nieOczekiwane: ["Przegrana", "Tura 5"],
+      opis: "same ataki",
+    },
+    {
+      wejscie: "2\n2\n2\n1\n1\n1\n1\n",
+      oczekiwane: ["Pijesz miksturę (+10 HP).", "Tracisz turę.", "Wygrana w turze 7!"],
+      opis: "dwie mikstury, trzecia próba bez mikstur, potem ataki",
+    },
+    {
+      wejscie: "3\n3\n3\n3\n3\n",
+      oczekiwane: ["Tracisz turę.", "Przegrana w turze 5."],
+      nieOczekiwane: ["Wygrana"],
+      opis: "bohater nic nie robi",
+    },
+  ]}
+  wymagania={{ zawiera: ["void pokazPasekHP", "int wybierzAkcje", "int nowaTura", "static"] }}
+>
+Przenoś po jednym kawałku: najpierw pasek życia do funkcji, uruchom testy, potem menu, a na końcu licznik tur.
+
+<Podpowiedz tytul="Podpowiedź: nowaTura">
+```cpp
+int nowaTura()
+{
+    static int tura = 0;
+    tura++;
+    cout << "--- Tura " << tura << " ---" << endl;
+    return tura;
+}
+```
+W `main` zostaje `tura = nowaTura();`, bo numer tury jest potrzebny do komunikatu o wygranej.
+</Podpowiedz>
+
+<Dlaczego>
+Po przeróbce `main` czyta się jak opis tury: nowa tura, pasek, wybór akcji, atak goblina. Szczegóły siedzą w funkcjach. `static` w `nowaTura` pamięta numer tury między wywołaniami, więc `main` nie musi go zwiększać, tylko odbiera numer tury, żeby wypisać go po walce.
+</Dlaczego>
+</Cwiczenie>

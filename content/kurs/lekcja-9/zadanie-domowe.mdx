@@ -1,0 +1,48 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Prostokąt, który sam się rysuje, i warstwa z programu graficznego z kryciem od 0 do 100.
+czas: 30
+---
+
+<Cel>Samodzielnie zaprojektować klasę z polami prywatnymi, setterem i kilkoma metodami.</Cel>
+
+## 1. Prostokąt
+
+<Cwiczenie
+  plik="lekcja-9/dom-prostokat"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "####\n####\nPole: 8, obwód: 12\nZły rozmiar.\n###\n###\n###\nPole: 9, obwód: 12", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["class Prostokat", "private:", "setRozmiar"] }}
+>
+Zadanie na podstawie przykładów z prostokątem i kwadratem z wykładu. Napisz klasę `Prostokat` z prywatnymi polami `szerokosc` i `wysokosc`, konstruktorem `Prostokat(int s, int w)` oraz metodami:
+
+- `setRozmiar(int s, int w)` zmienia rozmiar tylko wtedy, gdy oba wymiary są od 1 do 20. W przeciwnym razie wypisuje „Zły rozmiar.”,
+- `pole()` i `obwod()` zwracają pole i obwód,
+- `rysuj()` rysuje prostokąt ze znaków `#`.
+
+Funkcja `main` jest gotowa.
+</Cwiczenie>
+
+## 2. Warstwa
+
+<Cwiczenie
+  plik="lekcja-9/dom-warstwa"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "Tło: krycie 100%, ukryta\nCień: krycie 40%, widoczna\nTło: krycie 0%, widoczna\nCień: krycie 100%, widoczna", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["class Warstwa", "private:", "setKrycie"] }}
+>
+Warstwa jak w programie graficznym. Napisz klasę `Warstwa` z prywatnymi polami `nazwa`, `krycie` (0–100) i `widoczna` (`bool`). Konstruktor `Warstwa(string nowaNazwa)` ustawia krycie na 100, a warstwę jako widoczną (`widoczna = true`). Metody:
+
+- `setKrycie(int k)`: wartości poniżej 0 zamienia na 0, a powyżej 100 na 100,
+- `ukryj()` ustawia `widoczna` na `false`, a `pokaz()` na `true`,
+- `opis()` wypisuje „NAZWA: krycie K%, widoczna” albo „…, ukryta”.
+
+Funkcja `main` jest gotowa.
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

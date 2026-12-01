@@ -1,0 +1,107 @@
+---
+title: Tablice 2D
+nav: Tablice 2D
+description: Plansza gry i obrazek z pikseli. Tablica dwuwymiarowa to wiersze i kolumny, a każdy element ma dwa indeksy. Na koniec tablica 3D, czyli warstwy.
+czas: 14
+---
+
+<Cel>Tworzyć tablice dwuwymiarowe, odczytywać i zmieniać ich elementy po indeksach `[wiersz][kolumna]`.</Cel>
+
+<Pojecia
+  lista={[
+    ["tablica dwuwymiarowa", "two-dimensional array"],
+    ["wiersz", "row"],
+    ["kolumna", "column"],
+    ["tablica wielowymiarowa", "multidimensional array"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `int plansza[3][4];` | 3 wiersze, 4 kolumny |
+| `int t[2][3] = { {1, 2, 3}, {4, 5, 6} };` | tablica z wartościami, wiersz po wierszu |
+| `plansza[w][k]` | element w wierszu `w` i kolumnie `k` |
+| `plansza[0][0]` | lewy górny róg |
+| `plansza[WIERSZE - 1][KOLUMNY - 1]` | prawy dolny róg |
+| `int loch[2][3][3];` | tablica 3D: 2 warstwy po 3 × 3 |
+
+</Sciaga>
+
+## Tablica wierszy
+
+Tablica z lekcji 5 to jeden rząd szuflad. **Tablica dwuwymiarowa** to kilka takich rzędów jeden pod drugim, czyli siatka: plansza, mapa, arkusz, obrazek.
+
+```cpp
+const int WIERSZE = 3;
+const int KOLUMNY = 4;
+int plansza[WIERSZE][KOLUMNY];
+```
+
+Każdy element ma **dwa indeksy**: najpierw **wiersz**, potem **kolumnę**. Oba liczymy od zera. `plansza[1][2]` to wiersz 1 i kolumna 2, czyli drugi wiersz i trzecia kolumna.
+
+Obrazek w pixel arcie to dokładnie taka tablica: każda liczba to kolor jednego piksela. Pomaluj kilka pól i zobacz, jak zmienia się kod. Najedź na pole, żeby zobaczyć jego adres:
+
+<SiatkaPixelArt />
+
+## Inicjalizacja i wypisywanie
+
+Wartości podajemy wiersz po wierszu, każdy wiersz w osobnych klamrach. Do wypisania siatki potrzebne są dwie pętle: zewnętrzna po wierszach, wewnętrzna po kolumnach, a po każdym wierszu `endl`.
+
+<Program plik="lekcja-6/plansza" />
+
+<Przewidz
+  plik="lekcja-6/przewidz-2d"
+  wynik={"3 4 4"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`t[0][2]` to wiersz 0, kolumna 2, czyli 3. `t[1][0]` to wiersz 1, kolumna 0, czyli 4. `t[1][2] - t[0][1]` to 6 − 2 = 4.
+</Dlaczego>
+</Przewidz>
+
+<Cwiczenie
+  plik="lekcja-6/obrazek"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: ".#.#.\n#####\n#####\n.###.\n..#..", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["for", "obrazek["] }}
+>
+Tablica zawiera obrazek z zer i jedynek. Wypisz go: `0` jako `.`, a `1` jako `#`. Każdy wiersz tablicy to jedna linia na ekranie. Co przedstawia obrazek?
+
+<Podpowiedz>
+Dwie pętle `for`: zewnętrzna po `w`, wewnętrzna po `k`. W środku `if (obrazek[w][k] == 1)`. Po pętli wewnętrznej `cout << endl;`.
+</Podpowiedz>
+
+<Dlaczego>
+Tak działa każdy program graficzny: obraz to siatka liczb, a program zamienia każdą liczbę na kolor piksela. Tu kolorami są znaki `.` i `#`.
+</Dlaczego>
+</Cwiczenie>
+
+## Tablica 3D: warstwy
+
+Tablica może mieć więcej wymiarów. Tablica trójwymiarowa to kilka tablic 2D, czyli **warstwy**, jak warstwy w programie graficznym albo piętra lochu. Pierwszy indeks wybiera warstwę, a dwa kolejne wiersz i kolumnę.
+
+<Program plik="lekcja-6/loch-3d" />
+
+<NaWykladzie slajd="W05, slajdy 2–5 i 13–16" pojecie="Tablica dwuwymiarowa, tablica trójwymiarowa">
+Na wykładzie składnia to `Typ nazwa[liczbaWierszy][liczbaKolumn]`. Tablice dwuwymiarowe służą „do grafów, macierzy, przechowywania informacji”. Rysunek pokazuje osie „wiersz” i „kolumna” oraz indeksy od „0,0”. Przy tablicy trójwymiarowej pierwszy wymiar to „warstwy”: `bigArray[numberOfLayers][numberOfRows][numberOfColumns]`.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Ile elementów ma tablica int t[3][5]?"
+    odpowiedzi={["8", "15", "35"]}
+    poprawna={1}
+    wyjasnienie="3 wiersze po 5 kolumn: 3 · 5 = 15 elementów."
+  />
+  <Pytanie
+    pytanie="Który zapis to element w drugim wierszu i pierwszej kolumnie?"
+    odpowiedzi={["t[2][1]", "t[1][0]", "t[0][1]"]}
+    poprawna={1}
+    wyjasnienie="Indeksy liczymy od zera: drugi wiersz ma indeks 1, a pierwsza kolumna 0. Najpierw wiersz, potem kolumna."
+  />
+</Quiz>

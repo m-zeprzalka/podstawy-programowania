@@ -1,0 +1,142 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Wynik funkcji, zasięg, kolejność definicji, rzut kością, temperatura, combo, sklep i średnia z tablicy.
+czas: 45
+---
+
+<Cel>Przećwiczyć definiowanie i wywoływanie funkcji, `return`, parametry, zasięg i `static`.</Cel>
+
+Przy funkcjach sprawdzaj trzy rzeczy: **co funkcja dostaje** (parametry), **co oddaje** (typ zwracany i `return`) i **czy ktoś odbiera wynik**.
+
+## 1. Funkcja w funkcji
+
+<Przewidz
+  plik="lekcja-8/cw-przewidz-return"
+  wynik={"7 7"}
+  poziom={2}
+>
+Co wypisze program?
+
+<Dlaczego>
+`f(3)` to 3 · 2 + 1 = 7. W `f(f(1))` najpierw liczy się wewnętrzne `f(1)` = 3, a potem `f(3)` = 7.
+</Dlaczego>
+</Przewidz>
+
+## 2. Która zmienna x?
+
+<Przewidz
+  plik="lekcja-8/cw-przewidz-zasieg"
+  wynik={"1 5 1"}
+  poziom={2}
+>
+Program ma globalną zmienną `x` i lokalną `x` w funkcji. Co wypisze?
+
+<Dlaczego>
+W `main` widać globalne `x` = 1. W funkcji `pokaz` lokalne `x` = 5 zasłania globalne. Po powrocie do `main` znowu widać globalne, nadal równe 1.
+</Dlaczego>
+</Przewidz>
+
+## 3. Kolejność definicji
+
+<ZnajdzBlad
+  plik="lekcja-8/cw-kolejnosc"
+  zlaLinia={6}
+  wyjasnienie="main wywołuje funkcję powitanie, zanim kompilator ją zobaczył, bo definicja stoi niżej. Przenieś funkcję nad main."
+  poziom={1}
+  testy={[{ oczekiwane: "Witaj w Krainie Kodu!\nGra się zaczyna.", tryb: "dokladnie" }]}
+>
+Program się nie kompiluje: „'powitanie' was not declared in this scope”. Znajdź linię, którą wskazuje kompilator, i popraw program.
+
+<Dlaczego>
+Kompilator czyta plik od góry. W linii 6 nie zna jeszcze słowa `powitanie`. Gdy definicja funkcji stoi nad `main`, wszystko działa.
+</Dlaczego>
+</ZnajdzBlad>
+
+## 4. Kość dowolnego rozmiaru
+
+<Cwiczenie
+  plik="lekcja-8/cw-rzut-koscia"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: ["Najmniejszy: 5", "Największy: 10"], opis: "1000 rzutów od 5 do 10" }]}
+  wymagania={{ zawiera: ["int rzutKoscia", "rand", "return"] }}
+>
+Napisz funkcję `rzutKoscia(min, max)`, która zwraca losową liczbę całkowitą od `min` do `max` włącznie. Funkcja `main` jest gotowa: rzuca 1000 razy `rzutKoscia(5, 10)` i wypisuje najmniejszy oraz największy wynik.
+
+<Podpowiedz>
+Wzór z lekcji 5: `min + rand() % (max - min + 1)`.
+</Podpowiedz>
+
+<Dlaczego>
+`srand(time(NULL))` stoi raz w `main`, a nie w funkcji. Gdyby funkcja ustawiała ziarno przy każdym rzucie, rzuty w tej samej sekundzie dawałyby ten sam wynik.
+</Dlaczego>
+</Cwiczenie>
+
+## 5. Przelicznik temperatur
+
+<Cwiczenie
+  plik="lekcja-8/cw-temperatura"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "100\n-40\n", oczekiwane: ["To 212 °F", "To -40 °C"], opis: "100 °C i -40 °F" },
+    { wejscie: "0\n212\n", oczekiwane: ["To 32 °F", "To 100 °C"], opis: "0 °C i 212 °F" },
+  ]}
+  wymagania={{ zawiera: ["double celsjuszNaFahrenheit", "double fahrenheitNaCelsjusz", "return"] }}
+>
+Zadanie z przykładów do wykładu. Napisz dwie funkcje: `celsjuszNaFahrenheit(c)` zwraca `c * 9 / 5 + 32`, a `fahrenheitNaCelsjusz(f)` zwraca `(f - 32) * 5 / 9`. Obie przyjmują i zwracają `double`. Funkcja `main` jest gotowa.
+</Cwiczenie>
+
+## 6. Licznik combo
+
+<Cwiczenie
+  plik="lekcja-8/cw-combo"
+  typ="przerob"
+  poziom={1}
+  testy={[{ oczekiwane: "Combo x1\nCombo x2\nCombo x3", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["static"] }}
+>
+Licznik combo zawsze pokazuje x1, bo zmienna `combo` startuje od 0 przy każdym ciosie. Popraw jedną linię tak, żeby licznik rósł: x1, x2, x3.
+</Cwiczenie>
+
+## 7. Sklep z mieczami
+
+<Cwiczenie
+  plik="lekcja-8/cw-sklep"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "50\n", oczekiwane: "Za mało złota.", nieOczekiwane: ["Kupujesz"], opis: "50 złota" },
+    { wejscie: "150\n", oczekiwane: "Kupujesz miecz. Zostaje: 50 złota.", opis: "150 złota" },
+    { wejscie: "100\n", oczekiwane: "Kupujesz miecz. Zostaje: 0 złota.", opis: "dokładnie 100" },
+  ]}
+  wymagania={{ zawiera: ["void kupMiecz", "return;"] }}
+>
+Napisz funkcję `void kupMiecz(int zloto)`. Gdy złota jest mniej niż 100, wypisuje „Za mało złota.” i kończy się przez `return;`. W przeciwnym razie wypisuje „Kupujesz miecz. Zostaje: X złota.”.
+
+<Podpowiedz>
+Najpierw `if` z warunkiem „za mało” i `return;` w środku. Linia z zakupem stoi po `if`, bez `else`, bo przy za małej kwocie funkcja już się skończyła.
+</Podpowiedz>
+</Cwiczenie>
+
+## 8. Średnia z tablicy
+
+<Cwiczenie
+  plik="lekcja-8/cw-srednia-tablicy"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "7 8 10 6\n", oczekiwane: "Średnia: 7.75", opis: "7, 8, 10, 6" },
+    { wejscie: "5 5 5 5\n", oczekiwane: "Średnia: 5", opis: "same piątki" },
+  ]}
+  wymagania={{ zawiera: ["double srednia", "return"] }}
+>
+Napisz funkcję `srednia(t, rozmiar)`, która zwraca średnią elementów tablicy jako `double`. Funkcja `main` wczytuje 4 strzały i wypisuje wynik.
+
+<Podpowiedz>
+Policz sumę w pętli, a na końcu `return static_cast<double>(suma) / rozmiar;`. Bez rzutowania dzielenie liczb całkowitych obetnie ułamek.
+</Podpowiedz>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: arenę 2.0.

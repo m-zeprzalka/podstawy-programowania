@@ -1,0 +1,69 @@
+---
+title: "Boss: strażnik zagadek"
+nav: "Boss: strażnik zagadek"
+description: Przygodówka tekstowa. Imię przez getline poprawione na wielką literę, hasło zaszyfrowane szyfrem Cezara, trzy próby i tabela wyników z setw.
+czas: 35
+---
+
+<Cel>Połączyć w jednej grze tekstowej napisy, funkcje znakowe, szyfr Cezara i formatowanie.</Cel>
+
+## Zadanie
+
+Strażnik bramy wpuszcza tylko osoby, które odgadną hasło. Hasło jest zaszyfrowane: każda litera przesunięta o 1 dalej w alfabecie. Zaszyfrowane hasło to `TNPL` (stała `SZYFR` w kodzie startowym).
+
+1. Zapytaj o imię („Jak masz na imię? ”) i wczytaj je przez `getline`. Popraw: pierwsza litera wielka, reszta małe. Wypisz „Witaj, IMIĘ!”, np. „Witaj, Aria!”.
+2. Wypisz zagadkę: „Odszyfruj hasło: TNPL”.
+3. Gracz ma 3 próby. Każdą odpowiedź zamień na wielkie litery, zaszyfruj (+1, po Z wraca A) i porównaj z `SZYFR`. Dobra odpowiedź: „Brama się otwiera!”. Zła: „Źle.”. Po trzech złych: „Brama pozostaje zamknięta.”.
+4. Tabela wyników: nagłówek `Gracz`, `Tury`, `Punkty` i jeden wiersz z imieniem, liczbą wykorzystanych prób (kolumna `Tury`) i punktami. Punkty to `(4 - liczba prób) * 10` przy wygranej i 0 przy przegranej. Szerokości: imię `left` na 10 znaków, próby i punkty `right` na 6 i 8 znaków.
+
+```text
+Gracz       Tury  Punkty
+Aria           2      20
+```
+
+<Cwiczenie
+  plik="lekcja-7/straznik-zagadek"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "aRIA\nelf\nsmok\n",
+      oczekiwane: ["Witaj, Aria!", "Odszyfruj hasło: TNPL", "Źle.", "Brama się otwiera!", "Gracz       Tury  Punkty", "Aria           2      20"],
+      opis: "druga próba udana",
+    },
+    {
+      wejscie: "borin\na\nb\nc\n",
+      oczekiwane: ["Witaj, Borin!", "Źle.", "Źle.", "Źle.", "Brama pozostaje zamknięta.", "Borin          3       0"],
+      nieOczekiwane: ["Brama się otwiera!"],
+      opis: "trzy złe próby",
+    },
+    {
+      wejscie: "CELESTE\nSmOk\n",
+      oczekiwane: ["Witaj, Celeste!", "Brama się otwiera!", "Celeste        1      30"],
+      nieOczekiwane: ["Źle."],
+      opis: "od razu, mieszane litery",
+    },
+  ]}
+  wymagania={{ zawiera: ["getline", "toupper", "setw", "while"] }}
+>
+Zacznij od imienia i zagadki, uruchom program, a potem dopisuj próby i tabelę.
+
+<Podpowiedz tytul="Podpowiedź 1: szyfrowanie odpowiedzi">
+```cpp
+int dlugosc = odpowiedz.length();
+for (int i = 0; i < dlugosc; i++)
+{
+    char litera = toupper(odpowiedz[i]);
+    odpowiedz[i] = 'A' + (litera - 'A' + 1) % 26;
+}
+```
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 2: pętla prób">
+Dwa warunki naraz: `while (proby < PROBY && !wygrana)`. Licznik `proby` zwiększaj po każdej odpowiedzi.
+</Podpowiedz>
+
+<Dlaczego>
+Program nie odszyfrowuje hasła, tylko szyfruje odpowiedź gracza i porównuje szyfry. Tak działają prawdziwe systemy haseł: przechowują hasło w zmienionej postaci i porównują je z odpowiedzią przekształconą w ten sam sposób. `toupper` sprawia, że „smok”, „SMOK” i „SmOk” dają ten sam szyfr.
+</Dlaczego>
+</Cwiczenie>

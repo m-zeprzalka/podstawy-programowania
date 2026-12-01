@@ -1,0 +1,46 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Trzy funkcje statystyczne dla tablicy i magiczne liczby pierwsze.
+czas: 30
+---
+
+<Cel>Samodzielnie napisać kilka funkcji z parametrami i `return`, także dla tablic.</Cel>
+
+## 1. Statystyki drużyny
+
+<Cwiczenie
+  plik="lekcja-8/dom-statystyki"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "4 9 1 7 3 6\n", oczekiwane: ["Minimum: 1", "Maksimum: 9", "Średnia: 5"], opis: "4 9 1 7 3 6" },
+    { wejscie: "10 10 10 10 10 11\n", oczekiwane: ["Minimum: 10", "Maksimum: 11", "Średnia: 10.1667"], opis: "z ułamkiem" },
+  ]}
+  wymagania={{ zawiera: ["int minimum", "int maksimum", "double srednia"] }}
+>
+Napisz trzy funkcje dla tablicy: `minimum`, `maksimum` i `srednia`. Każda dostaje tablicę i rozmiar. Funkcja `main` jest gotowa.
+</Cwiczenie>
+
+## 2. Magiczne liczby
+
+<Cwiczenie
+  plik="lekcja-8/dom-pierwsze"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    { wejscie: "30\n", oczekiwane: "2 3 5 7 11 13 17 19 23 29", opis: "do 30" },
+    { wejscie: "10\n", oczekiwane: "2 3 5 7", nieOczekiwane: ["9", "1 "], opis: "do 10" },
+  ]}
+  wymagania={{ zawiera: ["bool czyPierwsza", "return"] }}
+>
+Liczba pierwsza jest większa od 1 i dzieli się tylko przez 1 i przez samą siebie. Napisz funkcję `bool czyPierwsza(int n)`, a w `main` wypisz w jednej linii wszystkie liczby pierwsze od 2 do granicy podanej przez gracza.
+
+<Podpowiedz>
+W funkcji sprawdź dzielniki od 2 w górę. Gdy któryś dzieli `n` bez reszty, od razu `return false;`. Wystarczy sprawdzać, dopóki `d * d <= n`. Gdy pętla się skończy, `return true;`.
+</Podpowiedz>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

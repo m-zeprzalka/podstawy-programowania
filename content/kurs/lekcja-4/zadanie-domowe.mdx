@@ -1,0 +1,57 @@
+---
+title: Zadanie domowe
+nav: Zadanie domowe
+description: Dwa programy z automatycznym sprawdzaniem. Schody do wieży z pętli zagnieżdżonych i zakupy w sklepie z menu na do-while.
+czas: 30
+---
+
+<Cel>Samodzielnie napisać program z pętlami zagnieżdżonymi i program z pętlą `do-while`.</Cel>
+
+## 1. Schody do wieży
+
+<Cwiczenie
+  plik="lekcja-4/dom-schody"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "3\n", oczekiwane: "1\n12\n123", opis: "3 stopnie" },
+    { wejscie: "5\n", oczekiwane: "1\n12\n123\n1234\n12345", opis: "5 stopni" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Narysuj schody z cyfr o liczbie stopni podanej przez gracza. Dla 3 stopni:
+
+```text
+1
+12
+123
+```
+
+<Podpowiedz>
+Pętla zewnętrzna `i` od 1 do liczby stopni, wewnętrzna `j` od 1 do `i`. Wypisuj `j`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 2. Zakupy w sklepie
+
+<Cwiczenie
+  plik="lekcja-4/dom-zakupy"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1\n2\n2\n0\n", oczekiwane: "Do zapłaty: 180", opis: "miecz i dwie mikstury" },
+    { wejscie: "0\n", oczekiwane: "Do zapłaty: 0", opis: "od razu koniec" },
+    { wejscie: "7\n2\n0\n", oczekiwane: ["Nie ma takiego towaru.", "Do zapłaty: 30"], opis: "zły wybór, potem mikstura" },
+  ]}
+  wymagania={{ zawiera: ["do", "while"] }}
+>
+Sklep pokazuje menu w pętli `do-while`, aż gracz wybierze 0: 1 to miecz (120 złota), 2 to mikstura (30 złota), a inna liczba to „Nie ma takiego towaru.”. Na końcu program wypisuje „Do zapłaty: S”.
+
+<Podpowiedz>
+Menu ma się pokazać co najmniej raz, dlatego `do-while`. Wybór obsłuż przez `switch` albo `if`. Pamiętaj o średniku po `while (wybor != 0)`.
+</Podpowiedz>
+</Cwiczenie>
+
+## Jak oddać
+
+Prowadzący poda sposób oddania na zajęciach. Najprościej: skopiuj kod przyciskiem kopiowania nad edytorem i zapisz w pliku `.cpp`.

@@ -1,0 +1,59 @@
+---
+title: Ściąga i słowniczek
+nav: Ściąga
+description: Tablice 2D, macierze i funkcje z cmath na jednej stronie, do wydrukowania, oraz pojęcia po polsku i angielsku.
+czas: 4
+---
+
+<Cel>Mieć pod ręką wszystkie zapisy z lekcji o tablicach 2D i matematyce.</Cel>
+
+<Sciaga tytul="Tablice 2D i macierze">
+
+| zapis | co znaczy |
+|---|---|
+| `int t[W][K];` | `W` wierszy, `K` kolumn (stałe) |
+| `int t[2][3] = { {1, 2, 3}, {4, 5, 6} };` | inicjalizacja wiersz po wierszu |
+| `int t[W][K] = {};` | same zera |
+| `t[w][k]` | najpierw wiersz, potem kolumna |
+| pętla po `w`, w niej po `k` | przejście wiersz po wierszu |
+| pętla po `k`, w niej po `w` | przejście kolumna po kolumnie |
+| `w == k` | przekątna (macierz jednostkowa) |
+| `c[i][j] += a[i][k] * b[k][j];` | mnożenie macierzy (trzy pętle) |
+| `int t[P][W][K];` | tablica 3D: warstwy |
+
+</Sciaga>
+
+<Sciaga tytul="cmath">
+
+| zapis | co znaczy |
+|---|---|
+| `sqrt(x)`, `pow(a, b)` | pierwiastek, potęga (`^` to nie potęga!) |
+| `abs(x)` | wartość bezwzględna |
+| `round`, `ceil`, `floor` | najbliższa, w górę, w dół |
+| `sin(x)`, `cos(x)` | kąt w radianach: `stopnie * PI / 180` |
+| `sqrt(dx * dx + dy * dy)` | odległość dwóch punktów |
+| `const double PI = 3.14159265358979;` | π jako stała |
+
+</Sciaga>
+
+Ściągę wydrukujesz albo zapiszesz jako PDF skrótem Ctrl+P (na Macu Cmd+P).
+
+## Słowniczek PL–EN
+
+<Slowniczek
+  hasla={[
+    ["kolumna", "column"],
+    ["macierz", "matrix"],
+    ["macierz jednostkowa", "identity matrix"],
+    ["mnożenie macierzy", "matrix multiplication"],
+    ["pierwiastek kwadratowy", "square root"],
+    ["potęga", "power"],
+    ["przekątna", "diagonal"],
+    ["radian", "radian"],
+    ["tablica dwuwymiarowa", "two-dimensional array"],
+    ["tablica wielowymiarowa", "multidimensional array"],
+    ["transpozycja", "transpose"],
+    ["wiersz", "row"],
+    ["zaokrąglenie", "rounding"],
+  ]}
+/>

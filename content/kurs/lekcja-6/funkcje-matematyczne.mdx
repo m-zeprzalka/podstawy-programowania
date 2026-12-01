@@ -1,0 +1,104 @@
+---
+title: Funkcje matematyczne
+nav: Funkcje matematyczne
+description: Odległość do wroga z twierdzenia Pitagorasa, zaokrąglanie obrażeń i ruch po okręgu. Funkcje sqrt, pow, abs, round, ceil, floor, sin i cos z biblioteki cmath.
+czas: 14
+---
+
+<Cel>Używać funkcji z `<cmath>`: pierwiastka, potęgi, zaokrągleń oraz sinusa i cosinusa do ruchu po okręgu.</Cel>
+
+<Pojecia
+  lista={[
+    ["pierwiastek kwadratowy", "square root"],
+    ["potęga", "power"],
+    ["zaokrąglenie", "rounding"],
+    ["radian", "radian"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co robi | przykład |
+|---|---|---|
+| `#include <cmath>` | dołącza funkcje matematyczne | |
+| `sqrt(x)` | pierwiastek kwadratowy | `sqrt(16)` → 4 |
+| `pow(a, b)` | a do potęgi b | `pow(2, 10)` → 1024 |
+| `abs(x)` | wartość bezwzględna | `abs(-7)` → 7 |
+| `round(x)` | do najbliższej całkowitej | `round(2.5)` → 3 |
+| `ceil(x)` | w górę („sufit”) | `ceil(2.1)` → 3 |
+| `floor(x)` | w dół („podłoga”) | `floor(2.9)` → 2 |
+| `sin(x)`, `cos(x)` | kąt `x` w **radianach** | `cos(0)` → 1 |
+| stopnie na radiany | `stopnie * PI / 180` | 180° → π |
+
+</Sciaga>
+
+## Odległość do wroga
+
+Funkcje matematyczne są w bibliotece `<cmath>`. Najczęściej w grach przydaje się **odległość** między dwoma punktami. Liczymy ją z twierdzenia Pitagorasa: różnica współrzędnych x do kwadratu plus różnica y do kwadratu, a z tego pierwiastek.
+
+<Program plik="lekcja-6/odleglosc" />
+
+Uwaga na znak `^`: w C++ to **nie jest potęga**. Kwadrat liczby to `x * x` albo `pow(x, 2)`.
+
+## Zaokrąglanie
+
+Obrażenia z ułamkiem trzeba czasem zamienić na liczbę całkowitą. `round` zaokrągla do najbliższej, `ceil` zawsze w górę, a `floor` zawsze w dół. Przy liczbach ujemnych „w dół” znaczy w stronę minus nieskończoności.
+
+<Przewidz
+  plik="lekcja-6/przewidz-zaokraglanie"
+  wynik={"3 3 2 -3 -3"}
+  poziom={2}
+>
+Co wypisze program?
+
+<Dlaczego>
+`round(2.5)` daje 3, bo połówki idą od zera. `ceil(2.1)` to 3, a `floor(2.9)` to 2. `round(-2.5)` to −3. `floor(-2.1)` to −3, bo −3 leży niżej na osi liczbowej niż −2,1.
+</Dlaczego>
+</Przewidz>
+
+## Ruch po okręgu
+
+Sinus i cosinus kąta dają współrzędne punktu na okręgu: `x = promien * cos(kat)`, `y = promien * sin(kat)`. Tak w grach krąży nietoperz wokół wieży albo orbituje kryształ wokół postaci. Funkcje biorą kąt w **radianach**, więc stopnie trzeba przeliczyć: `kat = stopnie * PI / 180`.
+
+<Okrag />
+
+Liczbę π zapisz jako stałą: `const double PI = 3.14159265358979;`. Stała `M_PI` działa w wielu kompilatorach, ale nie należy do standardu C++.
+
+<Program plik="lekcja-6/ruch-po-okregu" />
+
+<NaWykladzie slajd="W05, slajdy 21–27" pojecie="Funkcje matematyczne">
+Na wykładzie: „Potrzebujemy załączyć bibliotekę: cmath”. Przy funkcjach trygonometrycznych „x podajemy w radianach”. Funkcje do zaokrąglania: `ceil` to „Sufit. Zaokrągla do góry.”, `floor` to „Podłoga. Zaokrągla do dołu.”, a `round` „Zaokrągla do najbliższej liczby całkowitej”. Funkcje odwrotne, np. `asin(x)` i `acos(x)`, przyjmują tylko `x` od −1 do 1 i zwracają kąt w radianach.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-6/zasieg-luku"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "0 0\n3 4\n", oczekiwane: ["Odległość: 5", "Cel w zasięgu!"], opis: "dokładnie 5" },
+    { wejscie: "1 1\n5 7\n", oczekiwane: ["Odległość: 7.2111", "Za daleko."], opis: "za daleko" },
+    { wejscie: "2 2\n2 2\n", oczekiwane: ["Odległość: 0", "Cel w zasięgu!"], opis: "ten sam punkt" },
+  ]}
+  wymagania={{ zawiera: ["sqrt"] }}
+>
+Łucznik ma zasięg 5. Program wczytuje pozycję łucznika i celu. Wypisz odległość („Odległość: …”), a pod spodem „Cel w zasięgu!”, gdy odległość wynosi najwyżej 5, albo „Za daleko.”.
+
+<Podpowiedz>
+`double dx = celX - bohaterX;`, tak samo `dy`, a potem `sqrt(dx * dx + dy * dy)`. Zasięg „najwyżej 5” to `<=`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co oblicza pow(3, 2)?"
+    odpowiedzi={["6", "9", "8"]}
+    poprawna={1}
+    wyjasnienie="pow(a, b) to a do potęgi b: 3 · 3 = 9."
+  />
+  <Pytanie
+    pytanie="Ile wynosi ceil(4.01)?"
+    odpowiedzi={["4", "5", "4.01"]}
+    poprawna={1}
+    wyjasnienie="ceil zaokrągla zawsze w górę, do najbliższej liczby całkowitej, która nie jest mniejsza."
+  />
+</Quiz>

@@ -1,0 +1,101 @@
+---
+title: Liczby losowe
+nav: Liczby losowe
+description: Rzut kością w C++. Funkcja rand, ziarno generatora srand(time(NULL)) i wzór na liczbę z zakresu od a do b.
+czas: 12
+---
+
+<Cel>Losować liczby z wybranego zakresu, np. rzut kością od 1 do 6.</Cel>
+
+<Pojecia
+  lista={[
+    ["generator liczb losowych", "random number generator"],
+    ["ziarno generatora", "seed"],
+    ["liczba pseudolosowa", "pseudo-random number"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `#include <cstdlib>` | `rand` i `srand` |
+| `#include <ctime>` | `time` |
+| `srand(time(NULL));` | ustaw ziarno raz, na początku programu |
+| `rand() % 6` | liczba od 0 do 5 |
+| `1 + rand() % 6` | rzut kością: od 1 do 6 |
+| `a + rand() % (b - a + 1)` | liczba od `a` do `b` |
+
+</Sciaga>
+
+## Jak komputer rzuca kością
+
+Komputer nie ma prawdziwej kości. Ma **generator liczb losowych**: wzór, który z jednej liczby wylicza następną tak, że ciąg wygląda na przypadkowy. Takie liczby nazywamy **pseudolosowymi**. Funkcja `rand()` daje kolejną liczbę z tego ciągu: liczbę całkowitą od 0 do `RAND_MAX`. Ta granica zależy od kompilatora: w Dev-C++ to tylko 32 767, a gdzie indziej ponad 2 miliardy.
+
+Żeby dostać liczbę z małego zakresu, bierzemy **resztę z dzielenia**:
+
+- `rand() % 6` daje resztę z dzielenia przez 6, czyli liczbę od **0 do 5**,
+- `1 + rand() % 6` przesuwa ten zakres o 1: od **1 do 6**, jak kość,
+- ogólnie liczba od `a` do `b` to `a + rand() % (b - a + 1)`. Obrażenia od 5 do 10: `5 + rand() % 6`.
+
+Rzuć kością kilka razy, a potem 10 000 razy i zobacz, jak rozkładają się wyniki:
+
+<RzutKoscia />
+
+## Ziarno generatora
+
+Generator zaczyna od liczby zwanej **ziarnem**. To samo ziarno daje zawsze ten sam ciąg „losowych” liczb. Bez ustawienia ziarna gra przy każdym uruchomieniu wylosowałaby to samo.
+
+Dlatego na początku programu, **raz**, piszemy `srand(time(NULL));`. `time(NULL)` to aktualny czas w sekundach, więc przy każdym uruchomieniu ziarno jest inne.
+
+<Program plik="lekcja-5/rzut-koscia" />
+
+Uruchom program kilka razy, z co najmniej sekundą przerwy: wyniki się zmieniają. `time(NULL)` zmienia się raz na sekundę.
+
+<NaWykladzie slajd="W04, slajdy 2–3" pojecie="Generator liczb losowych, ziarno generatora">
+Na wykładzie generator „generuje liczby, które wyglądają jak losowe” i jest „algorytmem, który ma określony wzór”. Przy `srand(time(NULL));` jest adnotacja: „Ziarno generatora. Jeśli nie umieścimy, to będziemy mieć ciągle te same liczby”. `rand() % range` „generuje liczby z zakresu od 0 do range−1”. Potrzebne biblioteki: `<cstdlib>` (dla `srand` i `rand`) oraz `<ctime>` (dla `time`).
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-5/uczciwa-kosc"
+  typ="uzupelnij"
+  poziom={1}
+  testy={[
+    {
+      oczekiwane: ["^Jedynki: [1-9]\\d*$", "^Szóstki: [1-9]\\d*$", "^Poza zakresem: 0$"],
+      tryb: "regex",
+      opis: "1000 rzutów: wypadają jedynki i szóstki, nic poza zakresem",
+    },
+  ]}
+>
+Program rzuca kością 1000 razy i liczy jedynki, szóstki oraz wyniki spoza zakresu 1–6. Wzór na rzut jest zły: nigdy nie wypada szóstka, za to wypada 0. Popraw go.
+
+<Dlaczego>
+`rand() % 6` daje od 0 do 5. Dopiero `+ 1` przesuwa zakres na 1–6. Test sprawdza, że w 1000 rzutach pojawiają się jedynki i szóstki, a żaden wynik nie wychodzi poza zakres.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Jakie liczby może dać rand() % 10?"
+    odpowiedzi={["Od 1 do 10", "Od 0 do 9", "Od 0 do 10"]}
+    poprawna={1}
+    wyjasnienie="Reszta z dzielenia przez 10 to zawsze liczba od 0 do 9."
+  />
+  <Pytanie
+    pytanie="Co się stanie, gdy program nie wywoła srand(time(NULL))?"
+    odpowiedzi={[
+      "Nie skompiluje się",
+      "Przy każdym uruchomieniu wylosuje te same liczby",
+      "rand() zawsze zwróci 0",
+    ]}
+    poprawna={1}
+    wyjasnienie="Bez nowego ziarna generator zaczyna zawsze od tego samego miejsca, więc ciąg liczb się powtarza."
+  />
+  <Pytanie
+    pytanie="Jak wylosować obrażenia od 3 do 8?"
+    odpowiedzi={["3 + rand() % 8", "3 + rand() % 6", "rand() % 8 + 1"]}
+    poprawna={1}
+    wyjasnienie="Od 3 do 8 jest 8 − 3 + 1 = 6 liczb, więc rand() % 6 daje 0–5, a + 3 przesuwa na 3–8."
+  />
+</Quiz>

@@ -1,0 +1,89 @@
+---
+title: Pętla do-while
+nav: do-while
+description: Menu gry, które pojawia się co najmniej raz. Pętla najpierw wykonuje ciało, a dopiero potem sprawdza warunek. I obowiązkowy średnik na końcu.
+czas: 10
+---
+
+<Cel>Używać pętli `do-while`, gdy ciało ma się wykonać co najmniej raz.</Cel>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `do { … } while (warunek);` | wykonaj ciało, potem sprawdź warunek |
+| co najmniej raz | ciało wykona się nawet przy fałszywym warunku |
+| `;` po `while (…)` | **obowiązkowy** |
+| typowe użycie | menu gry, pytanie powtarzane do skutku |
+
+</Sciaga>
+
+## Najpierw zrób, potem sprawdź
+
+Pętla **`do-while`** działa jak `while`, z jedną różnicą: **najpierw wykonuje ciało, a dopiero potem sprawdza warunek**. Dlatego ciało wykona się zawsze co najmniej raz.
+
+```cpp
+do
+{
+    // ciało: wykona się co najmniej raz
+} while (warunek);
+```
+
+To idealna pętla do menu gry: menu musi się pokazać, zanim gracz cokolwiek wybierze. Ułóż, co wpisze gracz, i obserwuj schemat. Ciało jest **przed** warunkiem:
+
+<SchematBlokowy program="do-while" />
+
+<Program plik="lekcja-4/menu-gry" podpowiedzKonsoli="Kliknij „Uruchom”. Wpisz 1, żeby zagrać, albo 0, żeby wyjść." />
+
+<Przewidz
+  plik="lekcja-4/przewidz-do-while"
+  wynik={"Rzucasz zaklęcie!\nMana: -10"}
+  poziom={2}
+>
+Mag ma 0 punktów many, a warunek pętli to `mana > 0`. Co wypisze program?
+
+<Dlaczego>
+`do-while` najpierw wykonuje ciało, więc zaklęcie rzuca się raz, mimo że many nie było. Potem mana spada do −10, warunek jest fałszywy i pętla się kończy. Ze zwykłym `while` zaklęcie nie rzuciłoby się ani razu, a program wypisałby tylko „Mana: 0”.
+</Dlaczego>
+</Przewidz>
+
+## Średnik na końcu
+
+Po `while (warunek)` w pętli `do-while` stoi **średnik**. To jedyna pętla, która go wymaga, bo warunek jest na samym końcu instrukcji.
+
+<ZnajdzBlad
+  plik="lekcja-4/brak-srednika-do"
+  zlaLinia={11}
+  wyjasnienie="Po while (wybor != 0) w pętli do-while brakuje średnika."
+  poziom={1}
+  testy={[{ wejscie: "3\n0\n", oczekiwane: "Koniec.", opis: "wpisane 3, potem 0" }]}
+>
+Program się nie kompiluje. Znajdź linię z błędem.
+
+<Dlaczego>
+W `do-while` warunek kończy całą instrukcję, więc po nim musi stać średnik: `} while (wybor != 0);`.
+</Dlaczego>
+</ZnajdzBlad>
+
+<NaWykladzie slajd="W03, slajdy 7–11" pojecie="Pętla do-while">
+Na wykładzie `do-while` „działa podobnie jak pętla while, tyle tylko, że wykonuje się przynajmniej raz, nawet gdy warunek jest niespełniony”. Czytamy ją: „wykonuj instrukcje, dopóki warunek jest prawdziwy”. Przykład (`doWhileLoopExample.cpp`) wypisuje liczby od 1 do zakresu podanego przez użytkownika: `do { cout << i; i++; } while (i<=range);`.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Czym różni się do-while od while?"
+    odpowiedzi={[
+      "do-while sprawdza warunek przed ciałem",
+      "do-while wykonuje ciało co najmniej raz, bo sprawdza warunek po nim",
+      "Niczym",
+    ]}
+    poprawna={1}
+    wyjasnienie="W do-while warunek jest na końcu, więc ciało zawsze wykona się przynajmniej raz."
+  />
+  <Pytanie
+    pytanie="Która pętla wymaga średnika po nawiasie z warunkiem?"
+    odpowiedzi={["while", "do-while", "for"]}
+    poprawna={1}
+    wyjasnienie="W do-while instrukcja kończy się na while (warunek), więc stoi tam średnik."
+  />
+</Quiz>

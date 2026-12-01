@@ -1,0 +1,81 @@
+---
+title: return, void i exit
+nav: return, void i exit
+description: Funkcja liczy obrażenia i oddaje wynik przez return. Funkcja void niczego nie zwraca, ale może skończyć się wcześniej, a exit kończy cały program.
+czas: 12
+---
+
+<Cel>Zwracać wynik z funkcji przez `return`, kończyć funkcję `void` wcześniej i rozumieć, co robi `exit`.</Cel>
+
+<Pojecia
+  lista={[
+    ["typ zwracany", "return type"],
+    ["zwracanie wartości", "return value"],
+    ["kod wyjścia", "exit code"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `int obrazenia(int a, int o) { return a - o; }` | funkcja zwraca liczbę całkowitą |
+| `int cios = obrazenia(12, 5);` | wynik zapisany w zmiennej |
+| `cout << obrazenia(12, 5);` | wynik od razu wypisany |
+| `return;` w funkcji `void` | natychmiast zakończ funkcję |
+| `exit(0);` | zakończ **cały program** (`<cstdlib>`), 0 = sukces |
+
+</Sciaga>
+
+## Funkcja zwraca wynik
+
+Typ przed nazwą funkcji mówi, **co funkcja zwraca**: `int` to liczbę całkowitą, `double` liczbę z ułamkiem, `void` nic. Wynik oddajemy słowem kluczowym `return`. Program wraca wtedy w miejsce wywołania, a samo wywołanie zamienia się w zwrócony wynik.
+
+Zwrócony wynik trzeba **wykorzystać**: zapisać w zmiennej, wypisać albo użyć w obliczeniach. Gdy wywołamy funkcję i nic z wynikiem nie zrobimy, przepadnie.
+
+<Program plik="lekcja-8/obrazenia-return" />
+
+<ZnajdzBlad
+  plik="lekcja-8/wynik-ignorowany"
+  zlaLinia={12}
+  wyjasnienie="Funkcja ulecz zwraca nowe życie, ale wynik nie jest nigdzie zapisany. Trzeba napisać zycie = ulecz(zycie);."
+  poziom={2}
+  testy={[{ oczekiwane: "Życie po leczeniu: 70", tryb: "dokladnie" }]}
+>
+Bohater pije miksturę za 20 HP, a życie się nie zmienia.
+
+<Dlaczego>
+`ulecz(zycie)` liczy 70 i zwraca je do `main`, ale ta wartość ginie, bo nikt jej nie odbiera. Zmienna `zycie` w `main` nadal ma 50.
+</Dlaczego>
+</ZnajdzBlad>
+
+## void, return; i exit
+
+Funkcja `void` niczego nie zwraca, więc nie ma w niej `return wynik;`. Może za to mieć samo **`return;`**, które natychmiast kończy funkcję. To wygodne, gdy na początku trzeba sprawdzić warunek, np. „brak klucza, więc nie otwieraj skrzyni”.
+
+**`exit(kod)`** z biblioteki `<cstdlib>` działa mocniej: kończy **cały program**, a nie tylko funkcję. Kod 0 oznacza, że wszystko poszło dobrze, a inne liczby oznaczają błąd.
+
+<Program plik="lekcja-8/wczesny-return" />
+
+<NaWykladzie slajd="W07, slajdy 5–13" pojecie="Zwracanie wartości, funkcja typu void, exit">
+Na wykładzie: „Do zwracania wartości służy słowo kluczowe return”. Wynik funkcji, która zwraca wartość, wyświetlamy albo przekazujemy dalej do obliczeń. „Funkcja void to jest funkcja, która nie zwraca wartości.” W funkcji `void` „możemy użyć return jeśli chcemy natychmiast zakończyć działanie funkcji”. Funkcja `exit(int kodBledu)` przyjmuje liczbę całkowitą, „standardowo 0 oznacza sukces”, i kończy działanie całego programu.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co zwraca funkcja typu void?"
+    odpowiedzi={["0", "Nic", "Wartość ostatniej zmiennej"]}
+    poprawna={1}
+    wyjasnienie="void znaczy, że funkcja nie zwraca żadnej wartości."
+  />
+  <Pytanie
+    pytanie="Czym różni się return; od exit(0); w funkcji void?"
+    odpowiedzi={[
+      "Niczym",
+      "return; kończy funkcję, exit(0); kończy cały program",
+      "return; kończy program, exit(0); tylko funkcję",
+    ]}
+    poprawna={1}
+    wyjasnienie="return; wraca do miejsca wywołania. exit natychmiast kończy cały program."
+  />
+</Quiz>

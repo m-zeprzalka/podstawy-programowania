@@ -1,0 +1,79 @@
+---
+title: Parametry
+nav: Parametry
+description: Funkcja dostaje kopię wartości. Przekazywanie argumentów przez wartość, kolejność argumentów i parametry różnych typów.
+czas: 12
+---
+
+<Cel>Rozumieć, że parametr to kopia argumentu, i pisać funkcje z kilkoma parametrami.</Cel>
+
+<Pojecia
+  lista={[
+    ["przekazywanie przez wartość", "pass by value"],
+    ["stos wywołań", "call stack"],
+  ]}
+/>
+
+<Sciaga>
+
+| zasada | przykład |
+|---|---|
+| parametr to **kopia** argumentu | zmiana `zycie` w funkcji nie zmienia `zycie` w `main` |
+| kolejność argumentów = kolejność parametrów | `obrazenia(12, 5)`: `atak = 12`, `obrona = 5` |
+| parametry mogą mieć różne typy | `void opis(string imie, int poziom, double celnosc)` |
+| żeby zmienić zmienną w `main` | zwróć wynik i zapisz go: `zycie = ulecz(zycie);` |
+
+</Sciaga>
+
+## Kopia, a nie oryginał
+
+Przy wywołaniu argumenty **kopiują się** do parametrów: pierwszy argument do pierwszego parametru, drugi do drugiego. Funkcja dostaje własne pudełka z kopiami wartości i pracuje tylko na nich. To **przekazywanie przez wartość**.
+
+Dlatego zmiana parametru w funkcji nie zmienia zmiennej w `main`, nawet gdy obie mają tę samą nazwę. To dwie różne zmienne.
+
+Przejdź program krok po kroku i obserwuj stos: każde wywołanie dostaje własną ramkę z własnymi zmiennymi, a po `return` ramka znika.
+
+<StosWywolan program="kopia" programy={["kopia", "zwracanie", "zagniezdzone"]} />
+
+W przełączniku nad stosem są jeszcze dwa programy: „zwracanie”, w którym wynik wraca przez `return`, i „zagnieżdżone”, w którym jedna funkcja woła drugą. Wtedy na stosie są naraz trzy ramki.
+
+<Program plik="lekcja-8/kopia" />
+
+<Przewidz
+  plik="lekcja-8/przewidz-kopia"
+  wynik={"10 5"}
+  poziom={2}
+>
+Co wypisze program?
+
+<Dlaczego>
+`podwoj` dostaje kopię 5, podwaja ją i wypisuje 10. Zmienna `a` w `main` się nie zmienia, więc potem wypisuje się 5.
+</Dlaczego>
+</Przewidz>
+
+<NaWykladzie slajd="W07, slajdy 14–17" pojecie="Przekazywanie argumentów za pomocą wartości">
+Na wykładzie: „Możemy zdefiniować funkcję, z parametrami”. Wywołując taką funkcję, „musimy pamiętać o porządku argumentów, podajemy je w kolejności takiej jaka występuje w definicji”. „Parametrami mogą być dowolne typy używane w c++”: przykłady przekazują `int`, `char` i `double`. Przy przekazywaniu przez wartość funkcja dostaje kopię argumentu.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-8/pasek-hp"
+  typ="napisz"
+  poziom={2}
+  testy={[{ oczekiwane: "[#######---]\n[###--]\n[##########]", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["void pokazPasekHP"] }}
+>
+Napisz funkcję `pokazPasekHP(hp, maks)`, która rysuje pasek życia: jeden znak `#` na każde 10 HP i jeden znak `-` na każde brakujące 10 HP, w nawiasach kwadratowych. `pokazPasekHP(70, 100)` wypisuje `[#######---]`. Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Dwie pętle jedna po drugiej: `hp / 10` razy `#` i `(maks - hp) / 10` razy `-`. Na końcu `]` i `endl`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Funkcja void zmien(int x) { x = 100; } jest wywołana jako zmien(a), gdzie a = 3. Ile wynosi a po wywołaniu?"
+    odpowiedzi={["100", "3", "0"]}
+    poprawna={1}
+    wyjasnienie="x dostaje kopię wartości 3. Zmiana x nie dotyka zmiennej a."
+  />
+</Quiz>

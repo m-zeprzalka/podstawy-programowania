@@ -1,0 +1,32 @@
+---
+title: Scenariusz zajęć
+nav: Scenariusz zajęć
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu.
+czas: 3
+dlaProwadzacego: true
+---
+
+<Ramka tytul="Dla prowadzącego">
+Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
+</Ramka>
+
+## Na sali
+
+| część | co robimy |
+|---|---|
+| Znaki | `'A' + 1` na tablicy, potem szyfr Cezara na komponencie: sala szyfruje swoje imiona |
+| Funkcje znakowe | rozpoznawanie znaku, `toupper` w imieniu |
+| Napisy | szuflady ze znakami, polska litera jako 2 bajty, błąd dwóch literałów |
+| Porównywanie i wczytywanie | „Smok” a „smok”, `cin` a `getline` na przykładzie imienia z przydomkiem |
+| Formatowanie | tabela wyników na komponencie: `setw` tylko dla najbliższego elementu |
+| Ćwiczenia | 1–5 z zestawu końcowego |
+
+## Do domu
+
+Ćwiczenia 6–8, boss „Strażnik zagadek” i dwa zadania domowe.
+
+## Na co uważać
+
+- **`'a'` a `"a"`**: porównanie `char` z napisem w cudzysłowie to błąd kompilacji.
+- **Polskie litery** zajmują 2 bajty: psują `length()`, indeksy i `setw`. W zadaniach z liczeniem znaków używamy słów bez polskich liter.
+- **`cin >>`, a potem `getline`**: `getline` przeczyta pustą resztę linii. Pomaga `getline(cin >> ws, s)`.

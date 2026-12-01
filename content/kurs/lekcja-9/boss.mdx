@@ -1,0 +1,82 @@
+---
+title: "Boss: bohater kontra potwór"
+nav: "Boss: bohater kontra potwór"
+description: Dwie klasy z prywatnym życiem i setterem, który pilnuje zera. Walka w pętli przez metody, aż jedna strona padnie.
+czas: 30
+---
+
+<Cel>Zaprojektować dwie klasy z enkapsulacją i poprowadzić walkę tylko przez ich metody.</Cel>
+
+## Zadanie
+
+Funkcja `main` jest gotowa: wczytuje imię, życie i atak bohatera, tworzy trolla (40 HP, atak 7) i prowadzi walkę. Napisz nad nią dwie klasy, `Bohater` i `Potwor`. Obie mają ten sam zestaw:
+
+- **pola prywatne:** `imie` (`string`), `zycie` (`int`), `atak` (`int`),
+- **konstruktor** `(string noweImie, int noweZycie, int nowyAtak)`, który ustawia życie przez setter,
+- `getImie()` zwraca imię,
+- `setZycie(int noweZycie)`: ujemne życie zamienia na 0,
+- `zadajCios()` zwraca wartość ataku,
+- `otrzymajObrazenia(int ile)` zmniejsza życie przez setter,
+- `czyZyje()` zwraca prawdę, gdy życie jest większe od 0,
+- `pokaz()` wypisuje imię i życie, np. `Aria 23 HP` (bez `endl`).
+
+Rysunek klasy `Bohater` (`Potwor` wygląda tak samo):
+
+```text
+Bohater
+--
+-imie: string
+-zycie: int
+-atak: int
+--
++Bohater(noweImie: string, noweZycie: int, nowyAtak: int)
++getImie(): string
++setZycie(noweZycie: int): void
++zadajCios(): int
++otrzymajObrazenia(ile: int): void
++czyZyje(): bool
++pokaz(): void
+```
+
+<Cwiczenie
+  plik="lekcja-9/bohater-kontra-potwor"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "Aria 30 12\n",
+      oczekiwane: ["Tura 1: Aria 23 HP | Troll 28 HP", "Tura 3: Aria 9 HP | Troll 4 HP", "Tura 4: Aria 9 HP | Troll 0 HP", "Aria wygrywa!"],
+      nieOczekiwane: ["Troll wygrywa."],
+      opis: "Aria: 30 HP, atak 12",
+    },
+    {
+      wejscie: "Borin 20 5\n",
+      oczekiwane: ["Tura 1: Borin 13 HP | Troll 35 HP", "Tura 3: Borin 0 HP | Troll 25 HP", "Troll wygrywa."],
+      nieOczekiwane: ["Borin -1 HP"],
+      opis: "Borin: życie nie spada poniżej 0",
+    },
+    {
+      wejscie: "Celeste 5 50\n",
+      oczekiwane: ["Tura 1: Celeste 5 HP | Troll 0 HP", "Celeste wygrywa!"],
+      opis: "jeden cios",
+    },
+  ]}
+  wymagania={{ zawiera: ["class Bohater", "class Potwor", "private:", "setZycie"] }}
+>
+Zacznij od klasy `Bohater`. Gdy się skompiluje, skopiuj ją jako `Potwor` i zmień nazwę klasy i konstruktora.
+
+<Podpowiedz tytul="Podpowiedź: konstruktor przez setter">
+```cpp
+Bohater(string noweImie, int noweZycie, int nowyAtak)
+{
+    imie = noweImie;
+    atak = nowyAtak;
+    setZycie(noweZycie);   // ten sam strażnik co przy obrażeniach
+}
+```
+</Podpowiedz>
+
+<Dlaczego>
+`main` nie dotyka żadnego pola bezpośrednio: wszystko idzie przez metody. Dzięki temu zasada „życie nie spada poniżej zera” jest w jednym miejscu, w setterze, a drugi test pokazuje, że działa: Borin ma 0 HP, a nie −1. Dwie klasy są prawie identyczne. Na dalszych zajęciach programowania obiektowego poznasz dziedziczenie, które pozwala napisać wspólną część raz.
+</Dlaczego>
+</Cwiczenie>

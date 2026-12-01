@@ -1,0 +1,82 @@
+---
+title: Przetwarzanie tablic 2D
+nav: Przetwarzanie
+description: Punkty drużyn w rundach. Zerowanie, wypisywanie siatki, suma wszystkich elementów oraz sumy w wierszach i kolumnach.
+czas: 12
+---
+
+<Cel>Przechodzić pętlami przez tablicę 2D: zerować ją, wypisywać i liczyć sumy w wierszach i kolumnach.</Cel>
+
+<Sciaga>
+
+| operacja | jak |
+|---|---|
+| zerowanie | `int t[3][4] = {};` albo pętla z `t[w][k] = 0;` |
+| wypisanie siatki | pętla po `w`, w niej po `k`, po wierszu `endl` |
+| suma wszystkich | `suma += t[w][k];` w obu pętlach |
+| suma wiersza | zewnętrzna pętla po wierszach, `suma = 0` przed wewnętrzną |
+| suma kolumny | zewnętrzna pętla po **kolumnach**, wewnętrzna po wierszach |
+| kopiowanie | `kopia[w][k] = t[w][k];` w obu pętlach |
+
+</Sciaga>
+
+## Dwie pętle na wszystko
+
+Każda operacja na tablicy 2D to dwie pętle zagnieżdżone. Ważne jest tylko, **która pętla jest zewnętrzna**:
+
+- **pętla zewnętrzna po wierszach** przechodzi przez tablicę wiersz po wierszu. Tak wypisujemy siatkę i liczymy sumę każdego wiersza,
+- **pętla zewnętrzna po kolumnach** przechodzi kolumna po kolumnie. Tak liczymy sumę każdej kolumny.
+
+Tablica utworzona w funkcji (np. w `main`) nie jest wypełniona zerami: w środku są przypadkowe wartości. Zera dają puste klamry `int t[3][4] = {};` albo pętla, która wpisze 0 do każdego pola.
+
+W tabeli poniżej każdy wiersz to jedna drużyna, a każda kolumna to jedna runda. Suma wiersza to wynik drużyny, a suma kolumny to liczba punktów zdobytych w rundzie:
+
+<Program plik="lekcja-6/punkty-druzyn" />
+
+<ZnajdzBlad
+  plik="lekcja-6/zamienione-indeksy"
+  zlaLinia={17}
+  wyjasnienie="Indeksy są zamienione: mapa[k][w] zamiast mapa[w][k]. Tablica ma 2 wiersze, więc mapa[2][…] leży poza nią."
+  poziom={2}
+  testy={[{ oczekiwane: "1 2 3\n4 5 6", tryb: "dokladnie" }]}
+>
+Mapa ma 2 wiersze i 3 kolumny, ale program wypisuje dziwne liczby.
+
+<Dlaczego>
+Pierwszy indeks to zawsze wiersz, drugi kolumna. W pętli `k` dochodzi do 2, a wierszy są tylko 2 (indeksy 0 i 1). `mapa[2][0]` czyta pamięć za tablicą, stąd przypadkowe liczby.
+</Dlaczego>
+</ZnajdzBlad>
+
+<NaWykladzie slajd="W05, slajdy 6–12" pojecie="Przetwarzanie tablic dwuwymiarowych">
+Na wykładzie przetwarzanie to: „Inicjalizacja tablicy zerami”, wypełnianie wartościami losowymi, „Wyświetlanie tablicy jako macierzy”, „Suma wszystkich elementów tablicy”, „Kopiowanie tablic” i „Sumowanie elementów w kolumnach”. Przy wypisywaniu `"\n"` po każdym wierszu to „przejście do nowej linii (jak wciśnięcie entera po napisaniu wiersza)”. Prowadząca podkreśla też, że pusta tablica w C++ „nie jest wypełniona zerami”.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-6/suma-rund"
+  typ="uzupelnij"
+  poziom={2}
+  testy={[
+    { wejscie: "10 5 8 12\n7 9 9 6\n12 3 10 4\n", oczekiwane: ["Runda 1: 29", "Runda 2: 17", "Runda 3: 27", "Runda 4: 22"], opis: "punkty z przykładu" },
+    { wejscie: "1 1 1 1\n2 2 2 2\n3 3 3 3\n", oczekiwane: ["Runda 1: 6", "Runda 4: 6"], nieOczekiwane: ["Runda 5"], opis: "równe rundy" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program wczytuje punkty 3 drużyn w 4 rundach. Policz, ile punktów zdobyły wszystkie drużyny razem w każdej rundzie, czyli sumę każdej kolumny.
+
+<Podpowiedz>
+Pętla zewnętrzna po rundach (`r` od 0 do 3), a w niej `suma = 0` i pętla wewnętrzna po drużynach. Wypisz sumę po pętli wewnętrznej.
+</Podpowiedz>
+
+<Dlaczego>
+Suma kolumny wymaga, żeby pętla zewnętrzna szła po kolumnach. Wtedy wewnętrzna przechodzi w dół jednej kolumny i dodaje wszystkie jej wiersze.
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Co zawiera tablica int t[2][2]; utworzona w main, bez klamer?"
+    odpowiedzi={["Same zera", "Przypadkowe wartości", "Same jedynki"]}
+    poprawna={1}
+    wyjasnienie="Tablica bez inicjalizacji ma w środku przypadkowe wartości. Zera dają puste klamry {} albo pętla."
+  />
+</Quiz>

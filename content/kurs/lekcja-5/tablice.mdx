@@ -1,0 +1,107 @@
+---
+title: Tablice
+nav: Tablice
+description: Plecak jako rząd szuflad. Deklaracja tablicy, indeksy od zera, inicjalizacja i co się dzieje, gdy sięgniesz poza ostatnią szufladę.
+czas: 12
+---
+
+<Cel>Tworzyć tablice, odczytywać i zmieniać ich elementy po indeksie i nie wychodzić poza tablicę.</Cel>
+
+<Pojecia
+  lista={[
+    ["tablica", "array"],
+    ["element", "element"],
+    ["indeks", "index"],
+    ["rozmiar tablicy", "array size"],
+    ["inicjalizacja", "initialization"],
+  ]}
+/>
+
+<Sciaga>
+
+| zapis | co znaczy |
+|---|---|
+| `const int ROZMIAR = 4;` | rozmiar tablicy jako stała |
+| `int plecak[ROZMIAR];` | tablica 4 liczb całkowitych |
+| `int plecak[4] = {12, 5, 30, 8};` | tablica z wartościami |
+| `int z[5] = {7, 3};` | reszta elementów to zera |
+| `int z[] = {1, 2, 3};` | rozmiar policzy kompilator (3) |
+| `plecak[0]` | pierwszy element |
+| `plecak[ROZMIAR - 1]` | ostatni element |
+| `plecak[ROZMIAR]` | **poza tablicą!** |
+
+</Sciaga>
+
+## Rząd szuflad
+
+Gdy bohater ma 4 przedmioty, można zrobić 4 osobne zmienne. Przy 40 przedmiotach to już niewygodne. **Tablica** to jedna zmienna, która przechowuje wiele wartości **tego samego typu**, jak rząd szuflad. Każda szuflada ma numer, czyli **indeks**.
+
+```cpp
+const int ROZMIAR = 4;
+int plecak[ROZMIAR] = {12, 5, 30, 8};
+```
+
+Najważniejsza zasada: **indeksy liczymy od zera**. Tablica 4 elementów ma szuflady 0, 1, 2 i 3. Ostatnia ma indeks `ROZMIAR - 1`. Poniżej jest tablica `lup` z 6 szufladami (indeksy 0–5). Kliknij szuflady i sprawdź, co jest pod `lup[6]`:
+
+<Tablica />
+
+## Deklaracja i inicjalizacja
+
+- `int plecak[4];` tworzy tablicę 4 liczb. Bez wartości początkowych w szufladach leżą przypadkowe śmieci.
+- `int plecak[4] = {12, 5, 30, 8};` od razu wypełnia szuflady.
+- Gdy wartości jest mniej niż szuflad, reszta to zera: `int z[5] = {7, 3};` daje `7 3 0 0 0`.
+- Puste klamry `{}` dają same zera: `int z[5] = {};`.
+- Rozmiar podajemy jako **stałą** (`const int ROZMIAR = 4;`). Wtedy łatwo go zmienić w jednym miejscu. Rozmiaru ze zwykłej zmiennej (`int t[n];`) standard C++ nie dopuszcza, choć niektóre kompilatory, np. Dev-C++, go przyjmują.
+
+Element tablicy działa jak zwykła zmienna: `plecak[1] = 50;`, `plecak[2]++;`, `cout << plecak[0];`.
+
+<Program plik="lekcja-5/plecak" />
+
+<Przewidz
+  plik="lekcja-5/przewidz-indeksy"
+  wynik={"2,2,4"}
+  poziom={1}
+>
+Tablica ma trzy szuflady ze strzałami. Co wypisze program?
+
+<Dlaczego>
+`strzaly[0]++` zmienia 1 na 2. Potem `strzaly[2]` dostaje sumę `strzaly[0] + strzaly[1]`, czyli 2 + 2 = 4. W środkowej szufladzie nadal jest 2.
+</Dlaczego>
+</Przewidz>
+
+## Poza tablicą
+
+C++ **nie sprawdza**, czy indeks mieści się w tablicy. Kompilator nie zatrzyma `plecak[4]` w tablicy 4 elementów, a skutek jest nieprzewidywalny. Przy odczycie zwykle pojawia się przypadkowa liczba, a zapis może zepsuć inną zmienną albo zakończyć program błędem.
+
+<ZnajdzBlad
+  plik="lekcja-5/poza-tablica"
+  zlaLinia={9}
+  wyjasnienie="Warunek i <= ROZMIAR wykonuje obrót także dla i = 4, a druzyna[4] leży poza tablicą. Ostatni indeks to ROZMIAR - 1, więc warunek to i < ROZMIAR."
+  poziom={2}
+  testy={[{ oczekiwane: "30 25 40 18", tryb: "dokladnie" }]}
+>
+Program miał wypisać życie czterech członków drużyny, ale na końcu pojawia się dziwna piąta liczba.
+
+<Dlaczego>
+Pętla po tablicy o rozmiarze `ROZMIAR` przechodzi przez indeksy od 0 do `ROZMIAR - 1`, więc warunek to `i < ROZMIAR`. Z `<=` pętla robi jeden obrót za dużo i czyta szufladę, której nie ma.
+</Dlaczego>
+</ZnajdzBlad>
+
+<NaWykladzie slajd="W04, slajdy 4–10" pojecie="Tablice jednowymiarowe">
+Na wykładzie tablice „przechowują wartości jednego typu”, a „aby się dostać do elementu w tablicy, potrzebujemy indeksu”. Składnia deklaracji: `typ nazwaTablicy[rozmiar];`, a inicjalizacji: `typ nazwaTablicy[rozmiar] = {v0, v1, …};`. Można pominąć rozmiar albo podać mniej wartości niż szuflad. Rysunki „Rozmiar a indeks” pokazują, że tablica `int numbers[3]` ma indeksy 0, 1 i 2.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Jaki indeks ma ostatni element tablicy int t[10]?"
+    odpowiedzi={["10", "9", "11"]}
+    poprawna={1}
+    wyjasnienie="Indeksy liczymy od 0, więc 10 elementów ma indeksy od 0 do 9."
+  />
+  <Pytanie
+    pytanie="Co zawiera tablica int z[4] = {5};?"
+    odpowiedzi={["5 5 5 5", "5 0 0 0", "5 i trzy przypadkowe liczby"]}
+    poprawna={1}
+    wyjasnienie="Gdy podasz mniej wartości niż rozmiar, pozostałe elementy są zerami."
+  />
+</Quiz>

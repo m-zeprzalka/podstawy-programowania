@@ -1,0 +1,70 @@
+---
+title: Formatowanie wydruku
+nav: Formatowanie
+description: Tabela najlepszych wyników w konsoli. Szerokość pola setw, wyrównanie left i right oraz liczba cyfr po przecinku z fixed i setprecision.
+czas: 12
+---
+
+<Cel>Wypisywać równe tabele w konsoli za pomocą `<iomanip>`.</Cel>
+
+<Sciaga>
+
+| zapis | co robi | jak długo działa |
+|---|---|---|
+| `#include <iomanip>` | dołącza manipulatory | |
+| `setw(10)` | pole o szerokości 10 znaków | **tylko** najbliższy element |
+| `left`, `right` | wyrównanie w polu | do zmiany |
+| `fixed` | zapis z kropką, bez `e+05` | do zmiany |
+| `setprecision(2)` | z `fixed`: 2 cyfry po przecinku | do zmiany |
+| `setfill('.')` | czym wypełnić puste miejsce | do zmiany |
+
+</Sciaga>
+
+## Równe kolumny
+
+Tabela wyników wygląda dobrze tylko wtedy, gdy kolumny są równe. Biblioteka `<iomanip>` daje **manipulatory**, które wkładamy do `cout` tak jak tekst:
+
+- `setw(n)` ustawia szerokość pola **dla najbliższego elementu**. Krótszy tekst zostanie dopełniony spacjami. Dla każdej kolumny trzeba więc pisać `setw` od nowa,
+- `left` i `right` wybierają, do której strony dosunąć tekst w polu. Tekst zwykle wyrównujemy do lewej, a liczby do prawej,
+- `fixed` razem z `setprecision(2)` wypisuje zawsze dokładnie 2 cyfry po przecinku. Bez `fixed` liczba w `setprecision` to łączna liczba cyfr przed przecinkiem i po nim: `setprecision(2)` wypisze 87.456 jako 87.
+
+Wszystko poza `setw` działa aż do zmiany. Zmieniaj ustawienia i patrz, jak zmienia się konsola i kod:
+
+<TabelaWynikow />
+
+<Program plik="lekcja-7/tabela-wynikow" />
+
+`setw` liczy bajty, a nie litery. Polska litera zajmuje dwa bajty, więc wiersz z „Żmija” przesunie się o jedno miejsce. W tabelach lepiej używać słów bez polskich znaków.
+
+<NaWykladzie slajd="W06, slajdy 23–24" pojecie="Formatowanie wydruku">
+Na wykładzie: „Jak poprawić wygląd wyników wyświetlanych w konsoli?”. `setw` „ustala szerokość wyświetlanego pola (np. w tablicach)”, `setprecision` „określa na ilu polach wypisać liczbę”, a `left` i `right` „wyrównują do lewej/prawej”. Wszystkie wymagają biblioteki `<iomanip>`.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-7/rachunek"
+  typ="przerob"
+  poziom={2}
+  testy={[{ oczekiwane: "Gulasz       28.50\nKompot        6.00\nRazem        34.50", tryb: "dokladnie" }]}
+  wymagania={{ zawiera: ["setw", "fixed", "setprecision"] }}
+>
+Rachunek z karczmy wypisuje się w jednym ciągu. Przerób go: nazwa wyrównana do lewej w polu na 10 znaków, cena do prawej w polu na 8 znaków, zawsze z dwiema cyframi po przecinku.
+
+```text
+Gulasz       28.50
+Kompot        6.00
+Razem        34.50
+```
+
+<Podpowiedz>
+Raz na początku: `cout << fixed << setprecision(2);`. W każdej linii: `left << setw(10) << nazwa << right << setw(8) << cena`.
+</Podpowiedz>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie={"Co wypisze cout << fixed << setprecision(1) << 2.27 << \" \" << 7.0;?"}
+    odpowiedzi={["2.3 7", "2.3 7.0", "2.27 7"]}
+    poprawna={1}
+    wyjasnienie="fixed z setprecision(1) daje zawsze jedną cyfrę po przecinku, także przy 7.0, i działa dla obu liczb, bo zostaje włączone aż do zmiany."
+  />
+</Quiz>

@@ -1,0 +1,163 @@
+---
+title: "Ćwiczenia: zestaw końcowy"
+nav: Ćwiczenia
+description: Osiem zadań z automatycznym sprawdzaniem. Kody znaków, sklejanie, znak czy napis, samogłoski, szyfr Cezara, palindrom, imię wielką literą i komendy gracza.
+czas: 45
+---
+
+<Cel>Przećwiczyć znaki, napisy, funkcje znakowe i porównywanie napisów.</Cel>
+
+Przy napisach pamiętaj: znaki liczymy od 0, ostatni ma indeks `length() - 1`, a pojedynczy cudzysłów `'a'` to znak, podwójny `"a"` to napis.
+
+## 1. Kody znaków
+
+<Przewidz
+  plik="lekcja-7/cw-przewidz-kody"
+  wynik={"d 3"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`'a' + 3` to kod litery `d`, a rzutowanie na `char` wypisuje ją jako znak. `'D' - 'A'` to 68 − 65 = 3, czyli pozycja litery D w alfabecie, licząc od zera.
+</Dlaczego>
+</Przewidz>
+
+## 2. Podwójny mag
+
+<Przewidz
+  plik="lekcja-7/cw-przewidz-sklejanie"
+  wynik={"MagMag 6 a"}
+  poziom={1}
+>
+Co wypisze program?
+
+<Dlaczego>
+`s + s` skleja napis z samym sobą: `MagMag`, czyli 6 znaków. `s[4]` to piąty znak: M, a, g, M, **a**.
+</Dlaczego>
+</Przewidz>
+
+## 3. Znak czy napis?
+
+<ZnajdzBlad
+  plik="lekcja-7/cw-znak-czy-napis"
+  zlaLinia={10}
+  wyjasnienie={"Zmienna odpowiedz jest typu char, a \"t\" to napis. Znak zapisujemy w pojedynczym cudzysłowie: 't'."}
+  poziom={1}
+  testy={[
+    { wejscie: "t\n", oczekiwane: "Wchodzisz w ciemność...", opis: "t" },
+    { wejscie: "n\n", oczekiwane: "Zostajesz w karczmie.", opis: "n" },
+  ]}
+>
+Program się nie kompiluje. Znajdź linię z błędem i popraw ją.
+
+<Dlaczego>
+Znaku nie da się porównać z napisem. `'t'` to jeden znak (liczba 116), a `"t"` to napis z jedną literą.
+</Dlaczego>
+</ZnajdzBlad>
+
+## 4. Samogłoski w zaklęciu
+
+<Cwiczenie
+  plik="lekcja-7/cw-samogloski"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "Abrakadabra\n", oczekiwane: "Samogłoski: 5", opis: "Abrakadabra" },
+    { wejscie: "Hokus Pokus\n", oczekiwane: "Samogłoski: 4", opis: "dwa słowa" },
+    { wejscie: "Brr\n", oczekiwane: "Samogłoski: 0", opis: "bez samogłosek" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Policz samogłoski (a, e, i, o, u, y) w zaklęciu wpisanym przez gracza. Wielkie i małe litery liczą się tak samo. Wypisz „Samogłoski: N”.
+
+<Podpowiedz>
+W pętli po wszystkich znakach zamień znak na małą literę (`tolower`) i porównaj go z sześcioma samogłoskami połączonymi `||`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 5. Szyfr Cezara
+
+<Cwiczenie
+  plik="lekcja-7/cw-cezar"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "SMOK\n", oczekiwane: "Szyfr: VPRN", opis: "SMOK" },
+    { wejscie: "XYZ\n", oczekiwane: "Szyfr: ABC", opis: "zawinięcie za Z" },
+    { wejscie: "ZAMEK\n", oczekiwane: "Szyfr: CDPHN", opis: "ZAMEK" },
+  ]}
+  wymagania={{ zawiera: ["%", "for"] }}
+>
+Zaszyfruj tekst z wielkich liter szyfrem Cezara z przesunięciem 3: A → D, B → E, a po Z wracamy na początek (X → A, Y → B, Z → C). Wypisz „Szyfr: …”.
+
+<Podpowiedz>
+Dla każdego znaku: numer litery w alfabecie to `tekst[i] - 'A'` (od 0 do 25). Dodaj przesunięcie, weź resztę z dzielenia przez 26 i zamień z powrotem: `'A' + numer`.
+</Podpowiedz>
+
+<Dlaczego>
+Reszta z dzielenia przez 26 „zawija” alfabet: 23 + 3 = 26, a 26 % 26 = 0, czyli X → A. Bez `% 26` po Z pojawiłyby się znaki `[`, `\` i `]`, które w tablicy ASCII leżą zaraz za Z.
+</Dlaczego>
+</Cwiczenie>
+
+## 6. Palindrom
+
+<Cwiczenie
+  plik="lekcja-7/cw-palindrom"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "kajak\n", oczekiwane: "To palindrom!", opis: "kajak" },
+    { wejscie: "smok\n", oczekiwane: "To nie palindrom.", opis: "smok" },
+    { wejscie: "abba\n", oczekiwane: "To palindrom!", opis: "parzysta długość" },
+    { wejscie: "abca\n", oczekiwane: "To nie palindrom.", opis: "różnica w środku" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Palindrom czyta się tak samo od przodu i od tyłu, np. „kajak”. Sprawdź słowo wpisane przez gracza i wypisz „To palindrom!” albo „To nie palindrom.”.
+
+<Podpowiedz>
+Porównaj pierwszy znak z ostatnim, drugi z przedostatnim i tak dalej, do połowy słowa: `slowo[i]` i `slowo[n - 1 - i]`. Wystarczy jedna różnica, żeby to nie był palindrom.
+</Podpowiedz>
+</Cwiczenie>
+
+## 7. Imię wielką literą
+
+<Cwiczenie
+  plik="lekcja-7/cw-wielka-litera"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "aRIA\n", oczekiwane: "Bohater: Aria", opis: "aRIA" },
+    { wejscie: "borin\n", oczekiwane: "Bohater: Borin", opis: "same małe" },
+    { wejscie: "X\n", oczekiwane: "Bohater: X", opis: "jedna litera" },
+  ]}
+  wymagania={{ zawiera: ["toupper", "tolower"] }}
+>
+Gracze wpisują imiona byle jak. Popraw imię: pierwsza litera wielka, reszta małe. Wypisz „Bohater: …”.
+
+<Podpowiedz>
+`imie[0] = toupper(imie[0]);`, a potem pętla od 1 do końca z `tolower`.
+</Podpowiedz>
+</Cwiczenie>
+
+## 8. Komendy gracza
+
+<Cwiczenie
+  plik="lekcja-7/cw-komendy"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "idz\nskok\natak\nkoniec\n", oczekiwane: ["Idziesz dalej.", "Nieznana komenda: skok", "Atakujesz!", "Do zobaczenia!"], opis: "trzy komendy" },
+    { wejscie: "koniec\n", oczekiwane: "Do zobaczenia!", nieOczekiwane: ["Idziesz", "Atakujesz"], opis: "od razu koniec" },
+  ]}
+  wymagania={{ zawiera: ["while", "=="] }}
+>
+Program wczytuje komendy, aż gracz wpisze „koniec”. Na „idz” odpowiada „Idziesz dalej.”, na „atak” odpowiada „Atakujesz!”, a na inne „Nieznana komenda: …” z wpisanym słowem. Na koniec wypisuje „Do zobaczenia!”.
+
+<Podpowiedz>
+Pętla z wartownikiem z lekcji 4: wczytaj komendę przed pętlą, warunek `komenda != "koniec"`, a na końcu ciała wczytaj następną. W środku łańcuch `if` / `else if` porównujący napisy.
+</Podpowiedz>
+</Cwiczenie>
+
+Gotowe? Czas na bossa: strażnika zagadek.

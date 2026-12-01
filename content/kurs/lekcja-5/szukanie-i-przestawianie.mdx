@@ -1,0 +1,104 @@
+---
+title: Szukanie i przestawianie
+nav: Szukanie i przestawianie
+description: Najcenniejszy przedmiot w plecaku, odwrócona kolejka, tasowanie talii i przesuwanie kolejki tur.
+czas: 14
+---
+
+<Cel>Szukać największego elementu tablicy i przestawiać elementy: odwracać, tasować i przesuwać.</Cel>
+
+<Pojecia
+  lista={[
+    ["maksimum", "maximum"],
+    ["zamiana elementów", "swap"],
+    ["tasowanie", "shuffle"],
+    ["przesunięcie cykliczne", "rotation"],
+  ]}
+/>
+
+<Sciaga>
+
+| operacja | jak |
+|---|---|
+| maksimum | `maks = t[0];` potem pętla od 1: `if (t[i] > maks) { maks = t[i]; indeks = i; }` |
+| zamiana dwóch elementów | `int tmp = t[a]; t[a] = t[b]; t[b] = tmp;` |
+| odwracanie | zamieniaj `t[i]` z `t[ROZMIAR - 1 - i]` do połowy tablicy |
+| tasowanie | dla każdego `i` zamień `t[i]` z losową szufladą od `i` do końca |
+| przesunięcie w lewo | zapamiętaj `t[0]`, przesuń resztę o jedno miejsce, pierwszy na koniec |
+
+</Sciaga>
+
+## Najcenniejszy przedmiot
+
+Żeby znaleźć największą wartość, zaczynamy od założenia, że największy jest **pierwszy element**. Potem przechodzimy przez resztę tablicy i za każdym razem, gdy trafimy na coś większego, zapamiętujemy nowy rekord i jego indeks. Przy remisie zostaje pierwszy znaleziony, bo porównujemy `>`, a nie `>=`.
+
+<Tablica operacja="maksimum" />
+
+## Zamiana: trzeci kubek
+
+Żeby zamienić zawartość dwóch szuflad, potrzebna jest **zmienna pomocnicza**. To jak zamiana soku i wody w dwóch kubkach: bez trzeciego, pustego kubka się nie da.
+
+```cpp
+int tmp = t[a];   // odłóż zawartość a
+t[a] = t[b];      // przełóż b do a
+t[b] = tmp;       // włóż odłożone do b
+```
+
+Bez `tmp` pierwsza linia nadpisałaby `t[a]` i jego wartość by przepadła.
+
+Zamiana to podstawa odwracania i tasowania. Przesunięcie też korzysta ze zmiennej pomocniczej:
+
+- **odwracanie:** zamieniamy pierwszy z ostatnim, drugi z przedostatnim i tak dalej, do połowy tablicy,
+- **tasowanie:** dla każdej pozycji `i` losujemy szufladę od `i` do końca i zamieniamy. Tak tasuje się talię kart,
+- **przesunięcie w lewo** (kolejka tur): pierwszy idzie na koniec, a wszyscy pozostali przesuwają się o jedno miejsce.
+
+Przełącz operację na „Odwracanie” albo „Przesunięcie” i prześledź je krok po kroku:
+
+<Tablica operacja="odwracanie" />
+
+<Program plik="lekcja-5/tasowanie" />
+
+<NaWykladzie slajd="W04, slajdy 17–19" pojecie="Indeks największego elementu, losowe mieszanie, przesuwanie">
+Na wykładzie: szukanie indeksu największego elementu (`max = arrayOne[0]`, pętla od 1, `if (arrayOne[i] > max)`), losowe mieszanie (`index = i + rand() % (size - i)` i zamiana przez `temp`) oraz przesuwanie elementów (`temp = arrayOne[0]`, przesunięcie w pętli do `size - 1`, a na koniec `arrayOne[size - 1] = temp`). Pętla przesuwająca kończy się na `size - 1`, żeby `i + 1` nie wyszło poza tablicę.
+</NaWykladzie>
+
+<Cwiczenie
+  plik="lekcja-5/najcenniejszy"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "12 5 30 8 30 1\n", oczekiwane: "Najcenniejszy: 30 (szuflada 2)", opis: "remis: pierwszy wygrywa" },
+    { wejscie: "99 5 30 8 7 1\n", oczekiwane: "Najcenniejszy: 99 (szuflada 0)", opis: "największy na początku" },
+    { wejscie: "1 2 3 4 5 60\n", oczekiwane: "Najcenniejszy: 60 (szuflada 5)", opis: "największy na końcu" },
+  ]}
+  wymagania={{ zawiera: ["for", "if"] }}
+>
+Program wczytuje wartości 6 przedmiotów. Znajdź najcenniejszy i jego szufladę. Dla `12 5 30 8 30 1` program wypisuje „Najcenniejszy: 30 (szuflada 2)”. Przy remisie podaj pierwszą szufladę.
+
+<Podpowiedz>
+`int maks = lup[0]; int indeksMaks = 0;`, a potem pętla od `i = 1` z `if (lup[i] > maks)`.
+</Podpowiedz>
+
+<Dlaczego>
+Testy sprawdzają przypadki brzegowe: największy element na początku (pętla nic nie zmienia), na końcu (zmiana w ostatnim obrocie) i remis (`>` nie podmienia rekordu na równy).
+</Dlaczego>
+</Cwiczenie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Po co zmienna tmp przy zamianie dwóch elementów?"
+    odpowiedzi={[
+      "Żeby nie stracić wartości, którą nadpiszemy jako pierwszą",
+      "Bo C++ wymaga trzech zmiennych",
+      "Żeby przyspieszyć program",
+    ]}
+    poprawna={0}
+    wyjasnienie="Po t[a] = t[b] stara wartość t[a] by przepadła. tmp przechowuje ją na chwilę."
+  />
+  <Pytanie
+    pytanie="Tablica {4, 9, 2} po przesunięciu w lewo o jedno miejsce to:"
+    odpowiedzi={["{9, 2, 4}", "{2, 4, 9}", "{9, 2, 0}"]}
+    poprawna={0}
+    wyjasnienie="Pierwszy element idzie na koniec, a pozostałe przesuwają się o jedno miejsce w lewo."
+  />
+</Quiz>

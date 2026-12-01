@@ -1,0 +1,130 @@
+---
+title: Pytania o pojęcia
+nav: Pytania o pojęcia
+description: Quiz w terminologii z wykładu. Kompilacja i typy, warunki i pętle, tablice, napisy, funkcje oraz klasy.
+czas: 15
+---
+
+<Cel>Sprawdzić znajomość pojęć z wykładu i ich znaczenia.</Cel>
+
+## Podstawy i warunki (lekcje 2–3)
+
+<Quiz>
+  <Pytanie
+    pytanie="Co robi kompilator?"
+    odpowiedzi={["Wykonuje program linijka po linijce", "Tłumaczy kod źródłowy na kod maszynowy", "Sprawdza tylko literówki"]}
+    poprawna={1}
+    wyjasnienie="Kompilator tłumaczy cały kod źródłowy na kod maszynowy, który procesor potrafi wykonać."
+  />
+  <Pytanie
+    pytanie="Który typ przechowa liczbę 3.75?"
+    odpowiedzi={["int", "double", "bool"]}
+    poprawna={1}
+    wyjasnienie="double przechowuje liczby z ułamkiem. int obciąłby część ułamkową."
+  />
+  <Pytanie
+    pytanie="Kiedy wyrażenie A && B jest prawdziwe?"
+    odpowiedzi={["Gdy prawdziwe jest A lub B", "Gdy prawdziwe są A i B", "Gdy A i B są fałszywe"]}
+    poprawna={1}
+    wyjasnienie="&& (i) wymaga, żeby oba warunki były prawdziwe."
+  />
+  <Pytanie
+    pytanie="Po co break w switch?"
+    odpowiedzi={["Kończy program", "Kończy wykonywanie switch, żeby nie przejść do kolejnego case", "Przechodzi do default"]}
+    poprawna={1}
+    wyjasnienie="Bez break program wykonuje kolejne case, aż trafi na break albo koniec switch."
+  />
+</Quiz>
+
+## Pętle i tablice (lekcje 4–6)
+
+<Quiz>
+  <Pytanie
+    pytanie="Jak nazywa się pętla, która działa, dopóki nie pojawi się określona wartość, np. 0?"
+    odpowiedzi={["Licznikowa", "Z wartownikiem", "Zagnieżdżona"]}
+    poprawna={1}
+    wyjasnienie="Wartość kończąca pętlę to wartownik."
+  />
+  <Pytanie
+    pytanie="Która pętla wykona ciało co najmniej raz?"
+    odpowiedzi={["while", "do-while", "for"]}
+    poprawna={1}
+    wyjasnienie="do-while sprawdza warunek dopiero po wykonaniu ciała."
+  />
+  <Pytanie
+    pytanie="Tablica ma 8 elementów. Jaki jest ostatni indeks?"
+    odpowiedzi={["8", "7", "9"]}
+    poprawna={1}
+    wyjasnienie="Indeksy liczymy od 0, więc ostatni to rozmiar − 1."
+  />
+  <Pytanie
+    pytanie="Po co srand(time(NULL))?"
+    odpowiedzi={["Żeby rand dawał liczby od 0 do 100", "Żeby przy każdym uruchomieniu losowanie było inne", "Żeby program działał szybciej"]}
+    poprawna={1}
+    wyjasnienie="srand ustawia ziarno generatora. time(NULL) daje inne ziarno przy każdym uruchomieniu."
+  />
+  <Pytanie
+    pytanie="Kiedy można pomnożyć macierz A przez macierz B?"
+    odpowiedzi={["Gdy mają takie same wymiary", "Gdy liczba kolumn A równa się liczbie wierszy B", "Zawsze"]}
+    poprawna={1}
+    wyjasnienie="Każdy element wyniku to wiersz A razy kolumna B, więc ich długości muszą się zgadzać."
+  />
+</Quiz>
+
+## Napisy i funkcje (lekcje 7–8)
+
+<Quiz>
+  <Pytanie
+    pytanie="Czym różni się cin >> s od getline(cin, s)?"
+    odpowiedzi={["Niczym", "cin >> czyta do białego znaku, getline całą linię", "getline czyta tylko liczby"]}
+    poprawna={1}
+    wyjasnienie="cin >> kończy na spacji, getline czyta całą linię razem ze spacjami."
+  />
+  <Pytanie
+    pytanie="Jak działa setw(10)?"
+    odpowiedzi={["Ustawia szerokość dla całego dalszego wydruku", "Ustawia szerokość pola tylko dla najbliższego elementu", "Wypisuje 10 spacji"]}
+    poprawna={1}
+    wyjasnienie="setw działa tylko na najbliższy element. Pozostałe manipulatory działają aż do zmiany."
+  />
+  <Pytanie
+    pytanie="Co to są formalne parametry funkcji?"
+    odpowiedzi={["Wartości podane w wywołaniu", "Zmienne w nagłówku funkcji, które dostają wartości argumentów", "Zmienne globalne"]}
+    poprawna={1}
+    wyjasnienie="Parametry są w nagłówku funkcji. Argumenty to wartości podane przy wywołaniu."
+  />
+  <Pytanie
+    pytanie="Co znaczy przekazywanie argumentów przez wartość?"
+    odpowiedzi={["Funkcja dostaje kopię i nie zmienia oryginału", "Funkcja zmienia oryginalną zmienną", "Argument musi być stałą"]}
+    poprawna={0}
+    wyjasnienie="Parametr to kopia wartości argumentu. Wyjątkiem są tablice, które nie są kopiowane."
+  />
+  <Pytanie
+    pytanie="Czym różni się zmienna static w funkcji od zwykłej zmiennej lokalnej?"
+    odpowiedzi={["Jest widoczna wszędzie", "Pamięta wartość między wywołaniami funkcji", "Nie można jej zmieniać"]}
+    poprawna={1}
+    wyjasnienie="static tworzy zmienną raz i zachowuje jej wartość, ale widać ją tylko w tej funkcji."
+  />
+</Quiz>
+
+## Klasy i obiekty (lekcja 9)
+
+<Quiz>
+  <Pytanie
+    pytanie="Jaka jest relacja między klasą a obiektem?"
+    odpowiedzi={["To to samo", "Klasa to przepis, obiekt to konkretny egzemplarz", "Obiekt to przepis, klasa to egzemplarz"]}
+    poprawna={1}
+    wyjasnienie="Klasa opisuje pola i metody, a każdy obiekt ma własne wartości pól."
+  />
+  <Pytanie
+    pytanie="Co wyróżnia konstruktor?"
+    odpowiedzi={["Ma typ void", "Nazywa się jak klasa i nie ma typu zwracanego", "Musi mieć parametry"]}
+    poprawna={1}
+    wyjasnienie="Konstruktor nosi nazwę klasy, nie ma typu zwracanego i uruchamia się przy tworzeniu obiektu."
+  />
+  <Pytanie
+    pytanie="Na czym polega enkapsulacja?"
+    odpowiedzi={["Na ukryciu pól jako private i dostępie przez metody", "Na zapisaniu klasy w osobnym pliku", "Na kopiowaniu obiektów"]}
+    poprawna={0}
+    wyjasnienie="Pola prywatne zmieniamy tylko przez metody, np. setter, który sprawdza wartość."
+  />
+</Quiz>

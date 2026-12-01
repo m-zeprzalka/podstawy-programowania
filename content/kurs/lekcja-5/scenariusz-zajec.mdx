@@ -1,0 +1,31 @@
+---
+title: Scenariusz zajęć
+nav: Scenariusz zajęć
+description: Co pokazać na sali, co studenci robią sami, a co zostaje do domu.
+czas: 3
+dlaProwadzacego: true
+---
+
+<Ramka tytul="Dla prowadzącego">
+Ten moduł opisuje przebieg zajęć na sali. Jeśli uczysz się samodzielnie, możesz go pominąć.
+</Ramka>
+
+## Na sali
+
+| część | co robimy |
+|---|---|
+| Liczby losowe | rzut kością: raz, potem 10 000 razy. Pytanie: „dlaczego `% 6` daje 0–5?” |
+| Tablice | szuflady z indeksami, kliknięcie w szufladę za ostatnią |
+| Pętla po tablicy | suma krok po kroku, potem średnie obrażenia samodzielnie |
+| Szukanie i przestawianie | maksimum i odwracanie na komponencie, zamiana przez `tmp` |
+| Ćwiczenia | 1–5 z zestawu końcowego |
+
+## Do domu
+
+Ćwiczenia 6–8, boss „Skrzynia łupów” i dwa zadania domowe.
+
+## Na co uważać
+
+- **Indeksy od zera** i pętla `i < ROZMIAR` to podstawa całej lekcji. Wyjście poza tablicę nie daje błędu kompilacji, a skutek jest nieprzewidywalny: zwykle dziwne liczby, czasem awaria programu.
+- **Rozmiar ze zmiennej** (`int t[n];` z `n` wczytanym z klawiatury) działa w Dev-C++, ale nie jest standardem C++. W kursie rozmiar zawsze jest stałą.
+- **Losowość w testach:** ćwiczenia z `rand` sprawdzają zakres wyników, a nie konkretne liczby.

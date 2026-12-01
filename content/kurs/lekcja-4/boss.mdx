@@ -1,0 +1,69 @@
+---
+title: "Boss: arena"
+nav: "Boss: arena"
+description: Walka z goblinem w pętli, dopóki jedna strona nie padnie. Licznik tur, wybór akcji, mikstury i pasek życia z liter i znaków.
+czas: 30
+---
+
+<Cel>Napisać pętlę gry: powtarzaj tury, dopóki obie strony żyją, a w każdej turze reaguj na wybór gracza.</Cel>
+
+## Zadanie
+
+Bohater (30 HP, 2 mikstury) walczy z goblinem (25 HP). Walka trwa, **dopóki obaj żyją**. Każda tura wygląda tak:
+
+1. zwiększ licznik tur i wypisz `--- Tura N ---`,
+2. narysuj pasek życia bohatera: `Bohater `, potem jeden znak `#` na każde pełne 5 punktów życia (34 HP to 6 znaków), potem liczba punktów i `HP`, np. `Bohater ###### 30 HP`,
+3. zapytaj „1. Atak  2. Mikstura: ” i wczytaj wybór:
+   - **1**: goblin traci 8 HP, wypisz „Zadajesz 8 obrażeń.”,
+   - **2** i są jeszcze mikstury: bohater zyskuje 10 HP, mikstur jest o jedną mniej, wypisz „Pijesz miksturę (+10 HP).”,
+   - w każdym innym przypadku: „Tracisz turę.”,
+4. jeśli goblin nadal żyje, zadaje 6 obrażeń: „Goblin zadaje 6 obrażeń.”.
+
+Po walce wypisz „Wygrana w turze N!” albo „Przegrana w turze N.”.
+
+<Cwiczenie
+  plik="lekcja-4/arena"
+  typ="napisz"
+  poziom={3}
+  testy={[
+    {
+      wejscie: "1\n1\n1\n1\n",
+      oczekiwane: ["--- Tura 1 ---", "Bohater ###### 30 HP", "Zadajesz 8 obrażeń.", "Goblin zadaje 6 obrażeń.", "--- Tura 4 ---", "Wygrana w turze 4!"],
+      nieOczekiwane: ["Przegrana", "Tura 5"],
+      opis: "same ataki",
+    },
+    {
+      wejscie: "2\n2\n2\n1\n1\n1\n1\n",
+      oczekiwane: ["Pijesz miksturę (+10 HP).", "Tracisz turę.", "Wygrana w turze 7!"],
+      opis: "dwie mikstury, trzecia próba bez mikstur, potem ataki",
+    },
+    {
+      wejscie: "3\n3\n3\n3\n3\n",
+      oczekiwane: ["Tracisz turę.", "Przegrana w turze 5."],
+      nieOczekiwane: ["Wygrana"],
+      opis: "bohater nic nie robi",
+    },
+  ]}
+  wymagania={{ zawiera: ["while", "for", "&&"] }}
+>
+Kod startowy ma już zmienne. Zacznij od pętli z samymi atakami i komunikatem o wygranej, uruchom, a potem dodawaj mikstury i pasek życia.
+
+<Podpowiedz tytul="Podpowiedź 1: warunek pętli">
+Walka trwa, dopóki **oba** życia są większe od zera: `while (zycieBohatera > 0 && zycieGoblina > 0)`.
+</Podpowiedz>
+
+<Podpowiedz tytul="Podpowiedź 2: pasek życia">
+```cpp
+cout << "Bohater ";
+for (int i = 0; i < zycieBohatera / 5; i++)
+{
+    cout << "#";
+}
+cout << " " << zycieBohatera << " HP" << endl;
+```
+</Podpowiedz>
+
+<Dlaczego>
+To typowa pętla gry: warunek sprawdza, czy gra trwa, a ciało to jedna tura. Liczba tur nie jest znana z góry, bo zależy od decyzji gracza, więc to pętla `while`, a nie licznikowa. Pętla `for` w środku rysuje pasek, czyli to pętla zagnieżdżona. Goblin atakuje tylko wtedy, gdy jeszcze żyje, dlatego po zabójczym ciosie bohater nie traci życia.
+</Dlaczego>
+</Cwiczenie>
