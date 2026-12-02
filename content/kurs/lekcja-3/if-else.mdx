@@ -1,11 +1,11 @@
 ---
 title: Instrukcje if i if-else
 nav: if i else
-description: Pułapka w korytarzu i tura gracza. Program wykonuje blok tylko wtedy, gdy warunek jest prawdziwy, albo wybiera jedną z dwóch dróg.
+description: Pułapka w korytarzu i tura naszego gracza. Program wykonuje blok tylko wtedy, gdy warunek jest prawdziwy, albo wybiera jedną z dwóch dróg.
 czas: 14
 ---
 
-<Cel>Sprawić, żeby fragment programu wykonywał się tylko wtedy, gdy warunek jest spełniony, a w przeciwnym razie, żeby wykonał się inny.</Cel>
+<Cel>Sprawić, żeby fragment programu wykonywał się tylko wtedy, gdy warunek jest spełniony, a w przeciwnym razie, żeby wykonał się inny wariant.</Cel>
 
 <Pojecia
   lista={[
@@ -41,11 +41,13 @@ if (warunek)
 
 Warunek stoi w nawiasach okrągłych, blok w klamrach. Po nawiasie z warunkiem **nie ma średnika**.
 
-Na wykładzie każdą instrukcję warunkową pokazuje **schemat blokowy**. Romb to warunek, z którego wychodzą strzałki **T** (tak) i **N** (nie). Bohater uniknie pułapki, gdy ma zręczność co najmniej 7. Ustaw zręczność i zobacz, którą drogą pójdzie program:
+Na wykładzie każdą instrukcję warunkową pokazuje **schemat blokowy**. Romb to warunek, z którego wychodzą strzałki **T** (tak) i **N** (nie).
+
+W korytarzu jest pułapka. Bohater ze zręcznością **poniżej 7** wpada w nią i traci jedną turę. Wtedy warunek `zrecznosc < 7` jest prawdziwy i program wykonuje blok w klamrach. Przy zręczności 7 lub więcej bohater omija pułapkę, a program pomija blok. Ustaw zręczność i zobacz, którą drogą pójdzie program:
 
 <SchematBlokowy program="if" />
 
-Linia „Idziesz dalej.” stoi poza `if`, więc wykonuje się zawsze.
+Linia „Idziesz dalej.” stoi poza `if`, więc wykonuje się zawsze: po pułapce i bez niej.
 
 ## if-else: jedna z dwóch dróg
 
@@ -59,7 +61,7 @@ W grze turowej gracz rusza się w turach parzystych, a potwór w nieparzystych. 
 
 ## Klamry i liczba jako warunek
 
-Gdy blok ma tylko jedną instrukcję, klamry można pominąć, tak zapisane są przykłady na wykładzie. Bez klamer `if` obejmuje jednak **tylko jedną, najbliższą instrukcję**, nawet jeśli następna linia ma takie samo wcięcie. Dlatego radzimy pisać klamry zawsze.
+Gdy blok ma tylko jedną instrukcję, klamry można pominąć, tak zapisane są przykłady na wykładzie. Bez klamer `if` obejmuje jednak **tylko jedną, najbliższą instrukcję**, nawet jeśli następna linia ma takie samo wcięcie. Dlatego radzę pisać klamry zawsze!
 
 Warunkiem może być też liczba: **0 to fałsz, każda inna liczba to prawda**. `if (mana)` znaczy to samo co `if (mana != 0)`.
 

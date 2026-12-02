@@ -1,7 +1,7 @@
 ---
 title: Warunki złożone i przedziały
 nav: Warunki złożone
-description: Zasięg łuku i dziura w moście. Jak zamienić przedział z osi liczbowej na warunek w C++, i kiedy użyć && a kiedy ||.
+description: Zadanie zasięg łuku i dziura w moście. Jak zamienić przedział z osi liczbowej na warunek w C++, i kiedy użyć && a kiedy ||.
 czas: 10
 ---
 
@@ -36,9 +36,9 @@ W grze często pytamy o zakres: czy cel jest w zasięgu łuku, czy bohater stoi 
 
 W polskim zapisie przedziałów `<` albo `>` oznacza, że liczba **należy** do przedziału (w C++ `>=`, `<=`), a nawias okrągły, że **nie należy** (`>`, `<`).
 
-Łuk trafia cele w odległości od 3 do 5 pól, ale 5 to już za daleko: `x ∈ <3, 5)`. Ustawiaj końce przedziału i sprawdzaj punkty na osi:
+Łuk trafia cel, który stoi **co najmniej 3 pola, ale mniej niż 5 pól** od łucznika: `odleglosc ∈ <3, 5)`. Ustawiaj końce przedziału i sprawdzaj punkty na osi:
 
-<OsLiczbowa opis="Łuk trafia cele w odległości od 3 do 5 pól (5 już za daleko)." zmienna="odleglosc" />
+<OsLiczbowa opis="Łuk trafia cel oddalony o co najmniej 3 pola, ale mniej niż 5 pól." zmienna="odleglosc" />
 
 <Uwaga tytul="3 <= x <= 5 nie działa">
 Taki zapis się skompiluje, ale C++ najpierw policzy `3 <= x` (prawda albo fałsz, czyli 1 albo 0), a potem porówna ten wynik z 5. Warunek wyjdzie prawdziwy dla **każdego** x. Zawsze pisz dwa porównania: `3 <= x && x <= 5`.

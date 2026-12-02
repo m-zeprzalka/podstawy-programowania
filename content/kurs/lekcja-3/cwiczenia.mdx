@@ -5,14 +5,14 @@ description: Osiem zadań z automatycznym sprawdzaniem. Łańcuchy warunków, sw
 czas: 45
 ---
 
-<Cel>Przećwiczyć instrukcje warunkowe i nauczyć się testować programy na każdym przypadku.</Cel>
+<Cel>Przećwiczyć instrukcje warunkowe i nauczyć się testować programy.</Cel>
 
 <Ramka tytul="Minimum przed egzaminem">
 
-Mało czasu? Zrób najpierw te ćwiczenia. Najbardziej przypominają zadania z wykładu:
+Masz mało czasu? Zrób najpierw te ćwiczenia. Najbardziej przypominają zadania z wykładu:
 
 - [2. Brakujące break](#2-brakujące-break): `switch` i brakujące `break`
-- [4. Lub zamiast i](#4-lub-zamiast-i): warunek dla przedziału
+- [4. Zasięg łuku](#4-zasięg-łuku): warunek dla przedziału, `&&` czy `||`
 - [5. Bilans walki](#5-bilans-walki): funkcja signum z wykładu
 - [6. Tarcza z trzech desek](#6-tarcza-z-trzech-desek): trójkąt z trzech wartości, zadanie z przykładów do wykładu
 - [7. Podium od najlepszego](#7-podium-od-najlepszego): sortowanie trzech liczb z wykładu
@@ -73,23 +73,36 @@ W mowie mówimy „większe od zera i mniejsze od stu”, ale C++ potrzebuje dw�
 </Dlaczego>
 </ZnajdzBlad>
 
-## 4. Lub zamiast i
+## 4. Zasięg łuku
 
 <ZnajdzBlad
   plik="lekcja-3/cw-lub-zamiast-i"
   zlaLinia={10}
-  wyjasnienie="Z || warunek jest prawdziwy dla każdej liczby: każda jest ≥ 3 lub < 5. „Między” to oba warunki naraz, czyli &&."
+  wyjasnienie="Z || wystarczy, że prawdziwy jest jeden warunek. Każda liczba jest ≥ 3 albo < 5, więc program trafia zawsze. Odległość musi spełniać oba warunki naraz, a to zapisuje &&."
   poziom={2}
   testy={[
-    { wejscie: "4\n", oczekiwane: "Trafiasz z łuku.", opis: "odległość 4" },
-    { wejscie: "1\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 1" },
-    { wejscie: "5\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 5" },
+    { wejscie: "4\n", oczekiwane: "Trafiasz z łuku.", nieOczekiwane: ["poza zasięgiem"], opis: "odległość 4" },
+    { wejscie: "3\n", oczekiwane: "Trafiasz z łuku.", nieOczekiwane: ["poza zasięgiem"], opis: "odległość 3" },
+    { wejscie: "1\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 1 (za blisko)" },
+    { wejscie: "5\n", oczekiwane: "Cel poza zasięgiem łuku.", nieOczekiwane: ["Trafiasz"], opis: "odległość 5 (za daleko)" },
   ]}
 >
-Łuk trafia cele w odległości od 3 do 5 pól (5 już za daleko), ale program twierdzi, że trafia wszystko.
+Łucznik trafia cel, który stoi **co najmniej 3 pola, ale mniej niż 5 pól** od niego. Gdy wróg jest bliżej, łucznik nie zdąży napiąć cięciwy. Z 5 pól i dalej strzała nie doleci.
+
+| odległość | co wypisuje program |
+|---|---|
+| 1 albo 2 | Cel poza zasięgiem łuku. |
+| 3 albo 4 | Trafiasz z łuku. |
+| 5 i więcej | Cel poza zasięgiem łuku. |
+
+Program ma to sprawdzać, ale dla **każdej** odległości wypisuje „Trafiasz z łuku.”, nawet dla 1 i dla 10. Kliknij linię z błędem, a potem popraw program.
+
+<Podpowiedz>
+Porównaj operator między dwoma warunkami z modułem „Warunki złożone”: „między” to `&&`, a „poza odcinkiem” to `||`.
+</Podpowiedz>
 
 <Dlaczego>
-`>= 3` obejmuje wszystko od 3 w prawo, a `< 5` wszystko na lewo od 5. Razem pokrywają całą oś. Przedział „między” to część wspólna, czyli `&&`.
+`odleglosc >= 3` jest prawdziwe dla 3, 4, 5, 6 i dalej, a `odleglosc < 5` dla 4, 3, 2, 1 i mniej. Z `||` wystarczy jeden z nich, więc razem obejmują każdą liczbę. Zasięg łuku to liczby, które spełniają **oba** warunki naraz: 3 i 4. Dlatego `&&`.
 </Dlaczego>
 </ZnajdzBlad>
 

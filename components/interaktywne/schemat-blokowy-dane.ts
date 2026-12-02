@@ -271,7 +271,7 @@ function zakres(nazwa: string, min: number, max: number): Wartosci[] {
   }))
 }
 
-/* ---------- 1. if: pułapka ---------- */
+/* ---------- 1. if: pułapka (blok wykonuje się, gdy bohater w nią wpada) ---------- */
 
 const KOD_IF = [
   "#include <iostream>",
@@ -283,9 +283,9 @@ const KOD_IF = [
   '    cout << "Podaj zręczność: ";',
   "    cin >> zrecznosc;",
   "",
-  "    if (zrecznosc >= 7)",
+  "    if (zrecznosc < 7)",
   "    {",
-  '        cout << "Unikasz pułapki!" << endl;',
+  '        cout << "Pułapka! Tracisz turę." << endl;',
   "    }",
   '    cout << "Idziesz dalej." << endl;',
   "    return 0;",
@@ -312,18 +312,18 @@ function schematIf(): Schemat {
     166,
     188,
     80,
-    ["zrecznosc >= 7"],
+    ["zrecznosc < 7"],
     [nr(kod, "if (")]
   )
-  const unik = wezel(
-    "unik",
+  const pulapka = wezel(
+    "pulapka",
     "wyjscie",
     140,
     258,
-    170,
+    196,
     42,
-    ["wypisz", "„Unikasz pułapki!”"],
-    [nr(kod, "{", 1), nr(kod, "Unikasz"), nr(kod, "}", 1)]
+    ["wypisz", "„Pułapka! Tracisz turę.”"],
+    [nr(kod, "{", 1), nr(kod, "Pułapka!"), nr(kod, "}", 1)]
   )
   const dalej = wezel(
     "dalej",
@@ -341,15 +341,15 @@ function schematIf(): Schemat {
     kod,
     szer: 290,
     wys: 442,
-    wezly: [start, wej, war, unik, dalej, stop],
+    wezly: [start, wej, war, pulapka, dalej, stop],
     krawedzie: [
       pion(start, wej),
       pion(wej, war),
       {
-        ...pion(war, unik, "T"),
+        ...pion(war, pulapka, "T"),
         napisy: [{ tekst: "T", x: 148, y: 222, wyrownanie: "start" }],
       },
-      pion(unik, dalej),
+      pion(pulapka, dalej),
       {
         z: "war",
         do: "dalej",
@@ -368,18 +368,18 @@ function schematIf(): Schemat {
     kropki: [[140, ZLACZE]],
     ramki: [
       {
-        rx: 40,
+        rx: 30,
         ry: 228,
-        rw: 200,
+        rw: 220,
         rh: 60,
         tekst: "blok instrukcji",
-        x: 42,
+        x: 32,
         y: 300,
         wyrownanie: "start",
       },
     ],
     uruchom: ({ zrecznosc: z }) => {
-      const w = z >= 7
+      const w = z < 7
       const kroki: Krok[] = [
         { wezel: "start", opis: "Program startuje od funkcji main." },
         {
@@ -393,20 +393,20 @@ function schematIf(): Schemat {
         {
           wezel: "war",
           opis: w
-            ? `Warunek \`zrecznosc >= 7\`, czyli \`${z} >= 7\`, jest prawdziwy (T). Program wchodzi do bloku instrukcji.`
-            : `Warunek \`zrecznosc >= 7\`, czyli \`${z} >= 7\`, jest fałszywy (N). Program pomija cały blok instrukcji.`,
+            ? `Warunek \`zrecznosc < 7\`, czyli \`${z} < 7\`, jest prawdziwy (T). Bohater wpada w pułapkę, więc program wchodzi do bloku instrukcji.`
+            : `Warunek \`zrecznosc < 7\`, czyli \`${z} < 7\`, jest fałszywy (N). Bohater omija pułapkę, więc program pomija cały blok instrukcji.`,
           warunek: {
-            kod: "zrecznosc >= 7",
-            podstawienia: [`${z} >= 7`],
+            kod: "zrecznosc < 7",
+            podstawienia: [`${z} < 7`],
             wynik: w,
           },
         },
       ]
       if (w)
         kroki.push({
-          wezel: "unik",
-          opis: "Program wypisuje „Unikasz pułapki!”.",
-          wyjscie: [{ rodzaj: "wyjscie", tekst: "Unikasz pułapki!\n" }],
+          wezel: "pulapka",
+          opis: "Program wypisuje „Pułapka! Tracisz turę.”.",
+          wyjscie: [{ rodzaj: "wyjscie", tekst: "Pułapka! Tracisz turę.\n" }],
         })
       kroki.push(
         {
@@ -420,7 +420,7 @@ function schematIf(): Schemat {
         kroki,
         notatka: w
           ? undefined
-          : "Warunek jest fałszywy, więc blok instrukcji w klamrach nie wykonuje się wcale.",
+          : "Warunek jest fałszywy, więc blok instrukcji w klamrach nie wykonuje się wcale. Bohater nie traci tury.",
       }
     },
   }
@@ -594,7 +594,7 @@ function schematIfElse(): Schemat {
   }
 }
 
-/* ---------- 3. if-elseif-else: stan zdrowia ---------- */
+/* ---------- 3. if-else if-else: stan zdrowia ---------- */
 
 const KOD_ELSE_IF = [
   "#include <iostream>",
@@ -778,7 +778,7 @@ function schematElseIf(): Schemat {
           trafiony = i
           kroki.push({
             wezel: p.id2,
-            opis: `Program wypisuje „${p.napis}” i przechodzi za całą instrukcję if-elseif-else.`,
+            opis: `Program wypisuje „${p.napis}” i przechodzi za całą instrukcję if-else if-else.`,
             wyjscie: [{ rodzaj: "wyjscie", tekst: `${p.napis}\n` }],
           })
           break
@@ -2064,7 +2064,7 @@ export const PROGRAMY_SCHEMATU = {
         min: 1,
         max: 10,
         start: 5,
-        podpowiedz: "Pułapkę omija zręczność 7 lub więcej.",
+        podpowiedz: "Bohater ze zręcznością poniżej 7 wpada w pułapkę.",
       },
     ],
     stopka:
@@ -2090,7 +2090,7 @@ export const PROGRAMY_SCHEMATU = {
     dziedzina: zakres("tura", 1, 20),
   },
   "else-if": {
-    tytul: "Instrukcja if-elseif-else: stan zdrowia",
+    tytul: "Instrukcja if-else if-else: stan zdrowia",
     opis: "Program sprawdza warunki od góry. Ustaw życie bohatera i zobacz, który warunek jako pierwszy jest prawdziwy.",
     zmienne: [
       {
@@ -2148,7 +2148,7 @@ export const PROGRAMY_SCHEMATU = {
       opis: "Bez `break` program nie wychodzi ze `switch`, tylko wykonuje dalej instrukcje z następnego `case`.",
     },
     stopka:
-      "Schemat rysuje switch jako łańcuch porównań. Działa to tak samo jak if-elseif-else.",
+      "Schemat rysuje switch jako łańcuch porównań. Działa to tak samo jak if-else if-else.",
     schemat: schematSwitch,
     dziedzina: zakres("wybor", 0, 9),
   },
