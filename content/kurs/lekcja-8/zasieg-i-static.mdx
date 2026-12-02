@@ -63,7 +63,7 @@ Funkcja ma zmienną `static` i zwykłą. Co wypisze program?
 </Przewidz>
 
 <NaWykladzie slajd="W07, slajdy 21–24" pojecie="Zasięg zmiennych, statyczne zmienne lokalne">
-Na wykładzie zasięg, „inaczej zwany widoczność zmiennych”, mówi, gdzie mamy dostęp do zmiennej. Zmienne dzielą się na „lokalne”, „globalne” i „statyczne lokalne”. „Lepiej unikać zmiennych globalnych a jeśli już potrzebujemy to możemy użyć stałych globalnych”, bo „zmienne globalne mogą być zmieniane przez inne funkcje i wtedy może być trudno znaleźć błąd”. „Zmienne lokalne są niszczone po wykonaniu bloku do którego się odnoszą.” „Czasami jednak potrzebujemy zapamiętać wartość ze zmiennej lokalnej i wtedy możemy użyć słowa static.”
+Na wykładzie **zasięg** (widoczność) zmiennej mówi, gdzie można z niej korzystać. Zmienne dzielą się na **lokalne**, **globalne** i **statyczne lokalne**. Zmiennych globalnych lepiej unikać, bo każda funkcja może je zmienić i trudno potem znaleźć błąd. Gdy wartość ma być wspólna, lepiej użyć **stałej globalnej**. Zmienne lokalne znikają po zakończeniu bloku, w którym powstały. Gdy zmienna lokalna ma pamiętać wartość między wywołaniami, dodajemy słowo `static`.
 </NaWykladzie>
 
 <Quiz>

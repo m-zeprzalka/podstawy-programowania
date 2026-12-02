@@ -40,7 +40,7 @@ Gdy obie liczby są całkowite, wynik też jest całkowity, a część ułamkowa
 
 ## Reszta z dzielenia: %
 
-`%` przydaje się w grze ciągle. 17 monet na 5 graczy: `17 / 5` daje 3 monety na gracza, a `17 % 5` daje 2 monety reszty. Z kolei `tura % 2` daje 0 dla tur parzystych i 1 dla nieparzystych. Dzielenie przez zero (`/ 0` i `% 0`) to błąd, który przerywa program.
+`%` przydaje się w grze ciągle. 17 monet na 5 graczy: `17 / 5` daje 3 monety na gracza, a `17 % 5` daje 2 monety reszty. Z kolei `tura % 2` daje 0 dla tur parzystych i 1 dla nieparzystych. Dzielenie przez zero działa różnie w zależności od typu. Dla liczb całkowitych (`/ 0` i `% 0`) to błąd, który przerywa program. Dla liczb z ułamkiem wynikiem jest nieskończoność: `cout << 5.0 / 0;` wypisze `inf`.
 
 <Przewidz
   plik="lekcja-2/przewidz-dzielenie"

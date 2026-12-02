@@ -71,7 +71,7 @@ Język **C** powstał na początku lat 70. w Bell Labs (Dennis Ritchie). Od 1979
 W naszych edytorach działa kompilator **Clang**, przerobiony tak, żeby działał w przeglądarce.<Zrodlo n={13} /> Na wykładzie programy powstają w Dev-C++ z kompilatorem GCC. Komunikaty o błędach różnią się słowami, ale reguły języka są te same.
 
 <NaWykladzie slajd="W01, slajdy 15–17" pojecie="Cykl rozwoju programu w C++">
-Na schemacie z wykładu: kod źródłowy (`*.cpp`) → Preprocesor → Zmodyfikowany kod źródłowy → Kompilator → Kod maszynowy (`*.obj`, `*.o`) → Linker razem z kodem bibliotek → Plik wykonywalny (`*.exe`) → Uruchom → Wynik. Strzałki wracają do kodu źródłowego „jeśli były błędy kompilacji” oraz „jeżeli były błędy przy uruchomieniu lub pojawiły się nieprawidłowe wyniki”.
+Schemat z wykładu prowadzi od kodu źródłowego (`*.cpp`) przez preprocesor i **zmodyfikowany kod źródłowy** do kompilatora, który tworzy **kod maszynowy** (`*.obj`, `*.o`). Linker łączy go z **kodem bibliotek** i tworzy **plik wykonywalny** (`*.exe`), a po uruchomieniu dostajemy wynik. Ze schematu prowadzą dwie drogi z powrotem do kodu źródłowego: po błędach kompilacji oraz po błędach w czasie działania albo złych wynikach.
 </NaWykladzie>
 
 <Quiz>

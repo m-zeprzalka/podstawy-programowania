@@ -53,7 +53,7 @@ Dlatego na początku programu, **raz**, piszemy `srand(time(NULL));`. `time(NULL
 Uruchom program kilka razy, z co najmniej sekundą przerwy: wyniki się zmieniają. `time(NULL)` zmienia się raz na sekundę.
 
 <NaWykladzie slajd="W04, slajdy 2–3" pojecie="Generator liczb losowych, ziarno generatora">
-Na wykładzie generator „generuje liczby, które wyglądają jak losowe” i jest „algorytmem, który ma określony wzór”. Przy `srand(time(NULL));` jest adnotacja: „Ziarno generatora. Jeśli nie umieścimy, to będziemy mieć ciągle te same liczby”. `rand() % range` „generuje liczby z zakresu od 0 do range−1”. Potrzebne biblioteki: `<cstdlib>` (dla `srand` i `rand`) oraz `<ctime>` (dla `time`).
+Na wykładzie **generator liczb losowych** daje liczby, które tylko wyglądają na losowe, bo powstają według ustalonego wzoru. `srand(time(NULL));` ustawia **ziarno generatora**. Bez tej linii program przy każdym uruchomieniu losuje te same liczby. `rand() % range` daje liczby od 0 do `range − 1`. Potrzebne biblioteki: `<cstdlib>` (dla `srand` i `rand`) oraz `<ctime>` (dla `time`).
 </NaWykladzie>
 
 <Cwiczenie

@@ -186,6 +186,13 @@ const REGULY: Regula[] = [
       `Ten warunek jest zawsze ${m[1] === "true" ? "prawdziwy" : "fałszywy"}. Sprawdź operatory i zakres wartości.`,
   },
   {
+    wzor: /'(\w+)' is a private member of '(\w+)'/,
+    podpowiedz: (m) => {
+      const duza = m[1].charAt(0).toUpperCase() + m[1].slice(1)
+      return `Pole \`${m[1]}\` jest prywatne: stoi w sekcji \`private:\` klasy \`${m[2]}\`. Spoza klasy, np. w \`main\`, nie da się go użyć bezpośrednio. Zmienisz je tylko metodą tej klasy, np. setterem \`set${duza}(…)\`, a odczytasz getterem \`get${duza}()\`.`
+    },
+  },
+  {
     wzor: /logical not is only applied to the left hand side/,
     podpowiedz: () =>
       "Operator `!` działa tylko na to, co stoi tuż za nim. `!a > 5` znaczy `(!a) > 5`. Jeśli chodzi o „nie większe niż 5”, napisz `!(a > 5)`.",

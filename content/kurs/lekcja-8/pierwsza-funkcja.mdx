@@ -14,6 +14,8 @@ czas: 12
     ["wywołanie funkcji", "function call"],
     ["parametr", "parameter"],
     ["argument", "argument"],
+    ["nagłówek funkcji", "function header"],
+    ["sygnatura funkcji", "function signature"],
   ]}
 />
 
@@ -26,6 +28,7 @@ czas: 12
 | `pokazMenu();` | wywołanie: nazwa i nawiasy |
 | `powitaj("Aria");` | wywołanie z argumentem `"Aria"` |
 | nagłówek | typ zwracany, nazwa, parametry w nawiasie |
+| sygnatura | nazwa i typy parametrów, np. `powitaj(string)`, **bez** typu zwracanego |
 | ciało | instrukcje w klamrach |
 
 </Sciaga>
@@ -45,6 +48,8 @@ void pokazMenu()      // nagłówek: typ zwracany, nazwa, parametry
 - W nawiasie są **parametry**, czyli dane, które funkcja dostaje. Pusty nawias oznacza funkcję bez parametrów.
 - Wywołanie to nazwa i nawiasy: `pokazMenu();`. Wartości w nawiasie wywołania to **argumenty**: w `powitaj("Aria");` argumentem jest `"Aria"`.
 
+**Nagłówek** to pierwsza linia funkcji: typ zwracany, nazwa i parametry, np. `void powitaj(string imie)`. Węższe pojęcie to **sygnatura funkcji**: sama nazwa i lista parametrów (ich typy), czyli `powitaj(string)`. Typ zwracany do sygnatury nie należy. Dlatego w jednym programie nie mogą być dwie funkcje, które różnią się tylko typem zwracanym, np. `int atak(int sila)` i `double atak(int sila)`: mają tę samą sygnaturę `atak(int)`.
+
 Funkcję definiujemy **przed** `main`, bo kompilator czyta kod od góry. Gdy `main` woła funkcję, która stoi niżej, kompilator jeszcze jej nie zna.
 
 <Program plik="lekcja-8/pierwsza-funkcja" />
@@ -62,7 +67,7 @@ Program wykonuje `main` od góry. Przy każdym wywołaniu `okrzyk()` skacze do f
 </Przewidz>
 
 <NaWykladzie slajd="W07, slajdy 2–4 i 19–20" pojecie="Definicja funkcji">
-Na wykładzie funkcji używamy „do grupowania operacji, które można przenieść do innego programu, dodać do biblioteki, wywołać kilkakrotnie”, „do upraszczania kodu” i „do organizacji kodu”. Wzór definicji: `zwracanyTyp nazwaFunkcji(parametry) { //ciało funkcji }`. Części funkcji to „nagłówek funkcji”, „ciało funkcji”, „zwracany typ”, „nazwa funkcji” i „formalne parametry”. W wywołaniu podajemy „argumenty”. Przy funkcjach bez parametrów: „W wywołaniu będzie tylko nazwa i nawiasy okrągłe.”
+Na wykładzie funkcje służą do grupowania operacji (taki kod można wywołać wiele razy, przenieść do innego programu albo dodać do biblioteki), do upraszczania kodu i do jego porządkowania. Wzór definicji: `zwracanyTyp nazwaFunkcji(parametry) { //ciało funkcji }`. Części funkcji to **nagłówek funkcji**, **ciało funkcji**, **zwracany typ**, **nazwa funkcji** i **formalne parametry**. W wywołaniu podajemy **argumenty**. Funkcję bez parametrów wywołujemy jej nazwą z pustymi nawiasami okrągłymi.
 </NaWykladzie>
 
 <Cwiczenie
@@ -91,5 +96,11 @@ Funkcja `main` jest gotowa i woła `okrzyk("Borin", 2)` oraz `okrzyk("Aria", 1)`
     odpowiedzi={["Przed main", "Po main", "Wewnątrz main"]}
     poprawna={0}
     wyjasnienie="Kompilator czyta kod od góry, więc funkcja musi być znana, zanim main ją wywoła."
+  />
+  <Pytanie
+    pytanie="Jaka jest sygnatura funkcji int obrazenia(int atak, int obrona)?"
+    odpowiedzi={["int obrazenia(int atak, int obrona)", "obrazenia(int, int)", "int obrazenia"]}
+    poprawna={1}
+    wyjasnienie="Sygnatura to nazwa funkcji i typy jej parametrów. Typ zwracany int należy do nagłówka, ale nie do sygnatury."
   />
 </Quiz>

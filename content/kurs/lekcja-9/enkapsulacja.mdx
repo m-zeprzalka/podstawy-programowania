@@ -35,7 +35,7 @@ Gdy pole `zycie` jest publiczne, każdy fragment programu może wpisać tam coko
 - **getter** (`getZycie()`) zwraca wartość pola,
 - **setter** (`setZycie(int noweZycie)`) zmienia pole, ale najpierw sprawdza wartość. Ujemne życie zamienia na 0.
 
-Pola prywatne widzą tylko metody tej samej klasy. Próba `aria.zycie = 50;` w `main` kończy się błędem kompilacji „is private within this context”.
+Pola prywatne widzą tylko metody tej samej klasy. Próba `aria.zycie = 50;` w `main` kończy się błędem kompilacji. Nasz edytor (kompilator Clang) pisze wtedy: „'zycie' is a private member of 'Bohater'”. GCC, z którego korzysta Dev-C++, zgłasza ten sam błąd słowami „'int Bohater::zycie' is private within this context”.
 
 <Program plik="lekcja-9/enkapsulacja" />
 
@@ -58,7 +58,7 @@ Klasa sama decyduje, jak można zmieniać jej pola. `setZycie` sprawdza wartoś�
 </ZnajdzBlad>
 
 <NaWykladzie slajd="Kod z wykładu: rectangleEncapsulation.cpp, rectangleEncapsulationGetSet.cpp" pojecie="Enkapsulacja, gettery i settery">
-W przykładzie z wykładu klasa `Rectangle` ma pola `a` i `b` w sekcji `private:`, a konstruktory i metodę `area()` w sekcji `public:`. Druga wersja dodaje metody `getA()`, `getB()`, `setA()` i `setB()`, a `main` po ich użyciu wypisuje „After changing values:”.
+W przykładzie z wykładu klasa `Rectangle` ma pola `a` i `b` w sekcji `private:`, a konstruktory i metodę `area()` w sekcji `public:`. Druga wersja dodaje metody `getA()`, `getB()`, `setA()` i `setB()`. W `main` boki prostokąta zmieniają się przez settery, a pole liczy się od nowa.
 </NaWykladzie>
 
 <Cwiczenie

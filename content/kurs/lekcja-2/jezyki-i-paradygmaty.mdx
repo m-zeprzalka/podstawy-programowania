@@ -1,0 +1,139 @@
+---
+title: Rodzaje języków i paradygmaty
+nav: Języki i paradygmaty
+description: "Od zer i jedynek do SQL: pięć generacji języków programowania. Paradygmat to sposób myślenia o programie, a C++ łączy kilka paradygmatów."
+czas: 8
+---
+
+<Cel>Znać generacje języków programowania i odróżniać paradygmat od języka.</Cel>
+
+<Pojecia
+  lista={[
+    ["język maszynowy", "machine code"],
+    ["asembler", "assembly language"],
+    ["język wysokiego poziomu", "high-level language"],
+    ["paradygmat programowania", "programming paradigm"],
+    ["programowanie imperatywne", "imperative programming"],
+    ["programowanie deklaratywne", "declarative programming"],
+    ["język wieloparadygmatowy", "multi-paradigm language"],
+  ]}
+/>
+
+<Sciaga>
+
+| pojęcie | w skrócie |
+|---|---|
+| 1GL | język maszynowy: zera i jedynki |
+| 2GL | asembler: skróty rozkazów, np. `add`, `mov` |
+| 3GL | języki wysokiego poziomu: C, C++, Java, JavaScript |
+| 4GL | bliskie językowi ludzkiemu, do konkretnych zadań, np. SQL |
+| 5GL | opisujesz problem i warunki, a rozwiązania szuka system, np. Prolog |
+| paradygmat | sposób myślenia o budowie programu, a nie język |
+| imperatywne | JAK: krok po kroku, zmieniamy zmienne |
+| deklaratywne | CO chcę dostać |
+| C++ | język wieloparadygmatowy |
+
+</Sciaga>
+
+## Pięć generacji
+
+Języki programowania powstawały kolejno, jedne na bazie drugich. Każda następna **generacja** jest dalej od procesora i bliżej człowieka.
+
+| generacja | jak wygląda kod | przykład |
+|---|---|---|
+| **1GL**, język maszynowy | zera i jedynki, które procesor wykonuje bezpośrednio | `10110000 01100001` |
+| **2GL**, asembler | krótkie skróty rozkazów zamiast liczb | `mov al, 97` |
+| **3GL**, języki wysokiego poziomu | słowa i zapisy podobne do matematyki | C, C++, Java, JavaScript |
+| **4GL** | bliskie językowi ludzkiemu, do konkretnego zadania | SQL: `SELECT imie FROM bohaterowie;` |
+| **5GL** | opisujesz problem i warunki, a rozwiązania szuka system | Prolog |
+
+Przykłady z 1GL i 2GL to ten sam rozkaz procesora: „wpisz liczbę 97 do rejestru `al`”. Asembler zamienia tylko liczby na skróty, które człowiek łatwiej zapamięta.
+
+C++ jest językiem trzeciej generacji. Procesor go nie rozumie, dlatego kompilator tłumaczy go na kod maszynowy. Jak to działa, zobaczysz w następnym module.
+
+## Paradygmat to sposób myślenia
+
+**Paradygmat programowania** to sposób myślenia o budowie programu, a nie konkretny język. Ten sam problem można rozwiązać w różnych paradygmatach.
+
+- **Imperatywne** (JAK): program to lista kroków, które po kolei zmieniają wartości zmiennych.
+  - **proceduralny**: kroki grupujemy w procedury, czyli funkcje,
+  - **obiektowy**: dane i funkcje, które na nich działają, łączymy w obiekty.
+- **Deklaratywne** (CO): opisujemy, jaki wynik chcemy dostać, a sposób obliczenia zostawiamy językowi.
+  - **funkcyjny**: program to złożenie funkcji, jak w matematyce, bez zmieniania zmiennych,
+  - **logiczny**: podajemy fakty i reguły, a system sam szuka odpowiedzi (Prolog).
+- **Zdarzeniowy**: program czeka na zdarzenia, np. kliknięcie albo naciśnięcie klawisza, i na nie reaguje. Tak działają gry i strony internetowe.
+
+## Jedna drużyna, trzy style
+
+Zadanie: policz, ile punktów życia (HP) ma razem cała drużyna.
+
+**Proceduralnie** (C++): krok po kroku zmieniamy zmienną `suma`.
+
+```cpp
+int hp[3] = {120, 80, 95};
+int suma = 0;
+for (int i = 0; i < 3; i++)
+{
+    suma = suma + hp[i];
+}
+```
+
+**Obiektowo** (C++): drużyna to obiekt, który trzyma dane bohaterów i sam umie policzyć sumę.
+
+```cpp
+int suma = druzyna.sumaHP();
+```
+
+**Funkcyjnie** (JavaScript): mówimy tylko, że listę trzeba złożyć dodawaniem. Nie ma licznika `i` ani zmiennej, która zmienia się w pętli.
+
+```js
+const hp = [120, 80, 95];
+const suma = hp.reduce((razem, x) => razem + x, 0);
+```
+
+Nie musisz znać JavaScriptu. Wystarczy zauważyć, że każdy zapis rozwiązuje to samo zadanie innym sposobem myślenia.
+
+## C++ łączy kilka paradygmatów
+
+C++ jest językiem **wieloparadygmatowym**: można w nim pisać proceduralnie i obiektowo. W tym kursie lekcje 2–8 to **programowanie proceduralne**: zmienne, warunki, pętle, tablice i funkcje. W lekcji 9 przechodzimy do **programowania obiektowego**: klas i obiektów.
+
+Na wykładzie języki są podzielone na grupy: maszynowe, asemblerowe, proceduralne, obiektowe, funkcyjne, matematyczne, skryptowe, wieloparadygmatowe i specjalne. Część tych grup to paradygmaty, a część wynika z innych kryteriów:
+
+| grupy | kryterium |
+|---|---|
+| proceduralne, obiektowe, funkcyjne | paradygmat, czyli sposób myślenia |
+| wieloparadygmatowe | język łączy kilka paradygmatów |
+| maszynowe, asemblerowe | poziom języka (generacja) |
+| skryptowe | sposób uruchamiania: interpreter czyta kod linijka po linijce, bez osobnej kompilacji |
+| matematyczne, specjalne | zastosowanie, np. obliczenia naukowe albo bazy danych |
+
+<NaWykladzie slajd="W01, slajdy 2–13" pojecie="Generacje języków programowania, klasyfikacja języków programowania">
+Na wykładzie są **generacje języków programowania** od 1GL do 5GL oraz **klasyfikacja języków programowania**: maszynowe, asemblerowe, proceduralne, **zorientowane obiektowo**, funkcyjne, matematyczne, skryptowe, **wieloparadygmatowe** i specjalne. Każda grupa ma krótki przykładowy program. Przykładem języka wieloparadygmatowego jest C++.
+</NaWykladzie>
+
+<Quiz>
+  <Pytanie
+    pytanie="Który zapis należy do języka drugiej generacji (2GL)?"
+    odpowiedzi={["10110000 01100001", "mov al, 97", "SELECT imie FROM bohaterowie;"]}
+    poprawna={1}
+    wyjasnienie="2GL to asembler: skróty rozkazów zamiast zer i jedynek. Zera i jedynki to 1GL, a SQL to 4GL."
+  />
+  <Pytanie
+    pytanie="Czym jest paradygmat programowania?"
+    odpowiedzi={["Konkretnym językiem programowania", "Sposobem myślenia o budowie programu", "Kolejną generacją języków"]}
+    poprawna={1}
+    wyjasnienie="Paradygmat to styl budowania programu. W jednym języku, np. C++, można pisać w kilku paradygmatach."
+  />
+  <Pytanie
+    pytanie="Program liczy sumę w pętli i w każdym kroku zmienia zmienną suma. Jaki to styl?"
+    odpowiedzi={["Imperatywny", "Deklaratywny", "Logiczny"]}
+    poprawna={0}
+    wyjasnienie="Program mówi JAK dojść do wyniku, krok po kroku, i zmienia wartość zmiennej. To styl imperatywny."
+  />
+  <Pytanie
+    pytanie="Dlaczego C++ nazywamy językiem wieloparadygmatowym?"
+    odpowiedzi={["Bo ma wiele typów danych", "Bo można w nim pisać proceduralnie i obiektowo", "Bo działa na wielu systemach"]}
+    poprawna={1}
+    wyjasnienie="C++ pozwala pisać i proceduralnie (lekcje 2–8), i obiektowo (lekcja 9)."
+  />
+</Quiz>

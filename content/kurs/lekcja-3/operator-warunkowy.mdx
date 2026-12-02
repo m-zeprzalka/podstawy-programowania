@@ -84,7 +84,7 @@ Dzięki temu `zloto + 25 >= cena && poziom > 3` działa bez nawiasów. Gdy opera
 **Pułapka:** `!` liczy się przed `>`. Dlatego `!punkty > 90` to `(!punkty) > 90`, czyli 0 albo 1 porównane z 90, co zawsze daje fałsz. Poprawnie: `!(punkty > 90)`.
 
 <NaWykladzie slajd="W02, slajdy 23–27" pojecie="Operator ?, priorytet operatorów i łączność">
-Na wykładzie operator `?` jest „znany jako operator warunkowy lub operator trójargumentowy”, a składnia to `warunek ? zrobJesliPrawdziwy : zrobJesliFalszywy`. Slajd 25 pokazuje jego **równoważność** z instrukcją `if`. Priorytet „pokazuje, które działania są wykonywane najpierw”, a gdy operatory mają ten sam priorytet, „ich łączność decyduje o porządku wykonywania”. Pułapka `!points > 90` jest na slajdzie 17.
+Na wykładzie operator `?` to **operator warunkowy**, nazywany też **operatorem trójargumentowym**. Składnia to `warunek ? zrobJesliPrawdziwy : zrobJesliFalszywy`. Slajd 25 pokazuje jego **równoważność** z instrukcją `if`. **Priorytet operatorów** mówi, które działania wykonują się najpierw, a gdy operatory mają ten sam priorytet, kolejność ustala ich **łączność**. Pułapka `!points > 90` jest na slajdzie 17.
 </NaWykladzie>
 
 <Quiz>

@@ -1,15 +1,19 @@
 ---
 title: Próbny test
 nav: Próbny test
-description: Cztery programy jak na teście, z automatycznym sprawdzaniem. Funkcja na tablicy, liczenie słów, macierz symetryczna i klasa Zegar.
-czas: 60
+description: "Programy jak na teście, z automatycznym sprawdzaniem. Cztery podstawowe: funkcja na tablicy, litera w słowie, macierz symetryczna i klasa Mikstura. Dwa trudniejsze dla chętnych: liczba słów i klasa Zegar."
+czas: 90
 ---
 
 <Cel>Napisać samodzielnie cztery programy łączące materiał z kilku lekcji, w czasie około godziny.</Cel>
 
 Spróbuj bez podpowiedzi i bez zaglądania do lekcji. Każde zadanie łączy co najmniej dwa tematy. Testy sprawdzają też przypadki brzegowe, więc czytaj treść uważnie.
 
-## 1. Wyniki powyżej progu (funkcje i tablice)
+Zadania 1–4 to część podstawowa. Zadania 5 i 6 są trudniejsze, **dla chętnych**: zabierz się za nie, gdy podstawowe przechodzą już testy.
+
+## Część podstawowa
+
+### 1. Wyniki powyżej progu (funkcje i tablice)
 
 <Cwiczenie
   plik="lekcja-10/test-funkcja"
@@ -29,7 +33,73 @@ Licznik od 0, pętla po tablicy, `if (t[i] > prog)`, a na końcu `return`.
 </Podpowiedz>
 </Cwiczenie>
 
-## 2. Liczba słów (napisy i pętle)
+### 2. Litera a w słowie (napisy i pętle)
+
+<Cwiczenie
+  plik="lekcja-10/test-litera"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "abrakadabra\n", oczekiwane: "Litera a: 5", opis: "abrakadabra" },
+    { wejscie: "smok\n", oczekiwane: "Litera a: 0", opis: "bez litery a" },
+    { wejscie: "Arena\n", oczekiwane: "Litera a: 1", opis: "wielkie A się nie liczy" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program wczytuje jedno słowo. Policz, ile razy występuje w nim mała litera `'a'`, i wypisz „Litera a: N”. Wielka litera `'A'` się nie liczy.
+
+<Podpowiedz>
+Licznik od 0, pętla po wszystkich znakach słowa, a w niej `if (slowo[i] == 'a')`. Długość słowa da `slowo.length()`.
+</Podpowiedz>
+</Cwiczenie>
+
+### 3. Macierz symetryczna (tablice 2D)
+
+<Cwiczenie
+  plik="lekcja-10/test-macierz"
+  typ="napisz"
+  poziom={2}
+  testy={[
+    { wejscie: "1 2 3\n2 5 6\n3 6 9\n", oczekiwane: ["Przekątna: 15", "Symetryczna"], nieOczekiwane: ["Niesymetryczna"], opis: "symetryczna" },
+    { wejscie: "1 0 0\n7 1 0\n0 0 1\n", oczekiwane: ["Przekątna: 3", "Niesymetryczna"], opis: "jedna różnica" },
+  ]}
+  wymagania={{ zawiera: ["for"] }}
+>
+Program wczytuje macierz 3 × 3. Wypisz sumę elementów na przekątnej („Przekątna: S”), a pod spodem „Symetryczna”, gdy `t[w][k] == t[k][w]` dla wszystkich par, albo „Niesymetryczna”.
+
+<Podpowiedz>
+Symetrię sprawdzaj zmienną `bool`, która zaczyna od `true` i zmienia się na `false` przy pierwszej różnicy.
+</Podpowiedz>
+</Cwiczenie>
+
+### 4. Mikstura (klasy)
+
+<Cwiczenie
+  plik="lekcja-10/test-mikstura"
+  typ="napisz"
+  poziom={1}
+  testy={[
+    { wejscie: "50 80\n", oczekiwane: "Moc: 50\nMoc: 80", tryb: "dokladnie", opis: "zwykła zmiana" },
+    { wejscie: "30 -10\n", oczekiwane: "Moc: 30\nMoc: 0", tryb: "dokladnie", opis: "ujemna moc" },
+    { wejscie: "10 0\n", oczekiwane: "Moc: 10\nMoc: 0", tryb: "dokladnie", opis: "zero jest dozwolone" },
+  ]}
+  wymagania={{ zawiera: ["class Mikstura", "private:", "getMoc", "setMoc"] }}
+>
+Napisz klasę `Mikstura` z prywatnym polem `moc` (`int`), konstruktorem `Mikstura(int startowaMoc)` i metodami:
+
+- `getMoc()` zwraca moc,
+- `setMoc(int nowaMoc)` zmienia moc, ale ujemną wartość zamienia na 0.
+
+Funkcja `main` jest gotowa.
+
+<Podpowiedz>
+Tak jak `setZycie` w lekcji 9: w setterze `if (nowaMoc < 0)` wpisz 0, a w przeciwnym razie `nowaMoc`. Konstruktor może po prostu wywołać `setMoc(startowaMoc);`.
+</Podpowiedz>
+</Cwiczenie>
+
+## Dla chętnych: zadania trudniejsze
+
+### 5. Liczba słów (napisy i pętle)
 
 <Cwiczenie
   plik="lekcja-10/test-slowa"
@@ -50,26 +120,7 @@ Nie licz spacji, tylko początki słów. Słowo zaczyna się tam, gdzie znak nie
 </Podpowiedz>
 </Cwiczenie>
 
-## 3. Macierz symetryczna (tablice 2D)
-
-<Cwiczenie
-  plik="lekcja-10/test-macierz"
-  typ="napisz"
-  poziom={2}
-  testy={[
-    { wejscie: "1 2 3\n2 5 6\n3 6 9\n", oczekiwane: ["Przekątna: 15", "Symetryczna"], nieOczekiwane: ["Niesymetryczna"], opis: "symetryczna" },
-    { wejscie: "1 0 0\n7 1 0\n0 0 1\n", oczekiwane: ["Przekątna: 3", "Niesymetryczna"], opis: "jedna różnica" },
-  ]}
-  wymagania={{ zawiera: ["for"] }}
->
-Program wczytuje macierz 3 × 3. Wypisz sumę elementów na przekątnej („Przekątna: S”), a pod spodem „Symetryczna”, gdy `t[w][k] == t[k][w]` dla wszystkich par, albo „Niesymetryczna”.
-
-<Podpowiedz>
-Symetrię sprawdzaj zmienną `bool`, która zaczyna od `true` i zmienia się na `false` przy pierwszej różnicy.
-</Podpowiedz>
-</Cwiczenie>
-
-## 4. Zegar w grze (klasy i formatowanie)
+### 6. Zegar w grze (klasy i formatowanie)
 
 <Cwiczenie
   plik="lekcja-10/test-zegar"
