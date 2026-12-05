@@ -32,7 +32,7 @@ czas: 15
 
 ## Działania i ich kolejność
 
-`+`, `-`, `*`, `/` działają jak w matematyce, a `%` daje resztę z dzielenia. **Kolejność** też jest jak w matematyce: najpierw `*`, `/` i `%`, potem `+` i `-`. Nawiasy zmieniają kolejność: `2 + 3 * 4` to 14, a `(2 + 3) * 4` to 20.
+`+`, `-`, `*`, `/` działają jak w matematyce, a `%` daje resztę z dzielenia. **Kolejność** też jest taka jak w matematyce: najpierw `*`, `/` i `%`, potem `+` i `-`. Nawiasy zmieniają kolejność: `2 + 3 * 4` to 14, a `(2 + 3) * 4` to 20.
 
 ## Pułapka: dzielenie całkowite
 
@@ -40,7 +40,7 @@ Gdy obie liczby są całkowite, wynik też jest całkowity, a część ułamkowa
 
 ## Reszta z dzielenia: %
 
-`%` przydaje się w grze ciągle. 17 monet na 5 graczy: `17 / 5` daje 3 monety na gracza, a `17 % 5` daje 2 monety reszty. Z kolei `tura % 2` daje 0 dla tur parzystych i 1 dla nieparzystych. Dzielenie przez zero działa różnie w zależności od typu. Dla liczb całkowitych (`/ 0` i `% 0`) to błąd, który przerywa program. Dla liczb z ułamkiem wynikiem jest nieskończoność: `cout << 5.0 / 0;` wypisze `inf`.
+`%` przydaje się cały czas w różnych grach. 17 monet na 5 graczy: `17 / 5` daje 3 monety na gracza, a `17 % 5` daje 2 monety reszty. Z kolei `tura % 2` daje 0 dla tur parzystych i 1 dla nieparzystych. Dzielenie przez zero działa różnie w zależności od typu. Dla liczb całkowitych (`/ 0` i `% 0`) to błąd, który przerywa program. Dla liczb z ułamkiem wynikiem jest nieskończoność: `cout << 5.0 / 0;` wypisze `inf`.
 
 <Przewidz
   plik="lekcja-2/przewidz-dzielenie"
@@ -77,7 +77,7 @@ Pięć działań, pięć linii wyniku.
   ]}
   wymagania={{ zawiera: ["/", "%"] }}
 >
-Drużyna otworzyła skrzynię. Monety dzielimy po równo, a resztę zabiera karczmarz. Program wczytuje już liczbę monet i graczy. Dopisz obliczenia i wypisz wynik, np. dla 17 monet i 5 graczy:
+Drużyna WSB Merito otworzyła skrzynię. Monety dzielimy po równo, a resztę zabiera karczmarz. Program wczytuje już liczbę monet i graczy. Dopisz obliczenia i wypisz wynik, np. dla 17 monet i 5 graczy:
 
 ```text
 Każdy gracz dostaje: 3
@@ -98,7 +98,7 @@ Drugą liczbę policz tak samo, tylko operatorem `%`.
 
 ## ++ i --
 
-W grze ciągle coś zwiększamy albo zmniejszamy o jeden: numer tury, liczbę strzał. `tura++;` znaczy to samo co `tura = tura + 1;` (**inkrementacja**), a `strzaly--;` to samo co `strzaly = strzaly - 1;` (**dekrementacja**).
+W grze ciągle coś zwiększamy albo zmniejszamy o jeden: numer tury, liczbę strzał. `tura++;` oznacza dokładnie to samo co `tura = tura + 1;` (**inkrementacja**), a `strzaly--;` to samo co `strzaly = strzaly - 1;` (**dekrementacja**).
 
 Każdy z nich ma dwie formy: **prefiksową** (`++tura`) i **postfiksową** (`tura++`). W osobnej linii robią to samo. Różnią się dopiero wtedy, gdy ich wynik od razu do czegoś trafia:
 
